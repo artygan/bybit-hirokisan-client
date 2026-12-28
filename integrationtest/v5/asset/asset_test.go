@@ -117,7 +117,7 @@ func TestGetCoinInfo(t *testing.T) {
 func TestGetAllCoinsBalance(t *testing.T) {
 	client := bybit.NewTestClient().WithAuthFromEnv()
 	res, err := client.V5().Asset().GetAllCoinsBalance(bybit.V5GetAllCoinsBalanceParam{
-		AccountType: bybit.AccountTypeUnified,
+		AccountType: bybit.AccountTypeV5UNIFIED,
 		Coins:       []bybit.Coin{bybit.CoinBTC},
 	})
 	require.NoError(t, err)
