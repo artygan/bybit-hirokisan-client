@@ -96,7 +96,7 @@ func TestExampleClient_WithAuthRSA(t *testing.T) {
 // Verify our helper
 func TestLoadRSAPrivateKeyFromFile(t *testing.T) {
 	// Write to file
-	tmp := os.TempDir()
+	tmp := t.TempDir()
 	err := os.WriteFile(tmp+"/private_key.pem", []byte(TestRSAPrivateKey), 0600)
 	if err != nil {
 		panic(err)

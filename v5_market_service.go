@@ -81,7 +81,7 @@ type V5GetKlineItem struct {
 
 // UnmarshalJSON :
 func (l *V5GetKlineList) UnmarshalJSON(data []byte) error {
-	parsedData := [][]any{}
+	parsedData := [][]string{}
 	if err := json.Unmarshal(data, &parsedData); err != nil {
 		return err
 	}
@@ -90,13 +90,13 @@ func (l *V5GetKlineList) UnmarshalJSON(data []byte) error {
 			return errors.New("so far len(items) must be 7, please check it on documents")
 		}
 		*l = append(*l, V5GetKlineItem{
-			StartTime: d[0].(string),
-			Open:      d[1].(string),
-			High:      d[2].(string),
-			Low:       d[3].(string),
-			Close:     d[4].(string),
-			Volume:    d[5].(string),
-			Turnover:  d[6].(string),
+			StartTime: d[0],
+			Open:      d[1],
+			High:      d[2],
+			Low:       d[3],
+			Close:     d[4],
+			Volume:    d[5],
+			Turnover:  d[6],
 		})
 	}
 	return nil
@@ -155,7 +155,7 @@ type V5GetMarkPriceKlineItem struct {
 
 // UnmarshalJSON :
 func (l *V5GetMarkPriceKlineList) UnmarshalJSON(data []byte) error {
-	parsedData := [][]any{}
+	parsedData := [][]string{}
 	if err := json.Unmarshal(data, &parsedData); err != nil {
 		return err
 	}
@@ -164,11 +164,11 @@ func (l *V5GetMarkPriceKlineList) UnmarshalJSON(data []byte) error {
 			return errors.New("so far len(items) must be 5, please check it on documents")
 		}
 		*l = append(*l, V5GetMarkPriceKlineItem{
-			StartTime: d[0].(string),
-			Open:      d[1].(string),
-			High:      d[2].(string),
-			Low:       d[3].(string),
-			Close:     d[4].(string),
+			StartTime: d[0],
+			Open:      d[1],
+			High:      d[2],
+			Low:       d[3],
+			Close:     d[4],
 		})
 	}
 	return nil
@@ -231,7 +231,7 @@ type V5GetIndexPriceKlineItem struct {
 
 // UnmarshalJSON :
 func (l *V5GetIndexPriceKlineList) UnmarshalJSON(data []byte) error {
-	parsedData := [][]any{}
+	parsedData := [][]string{}
 	if err := json.Unmarshal(data, &parsedData); err != nil {
 		return err
 	}
@@ -240,11 +240,11 @@ func (l *V5GetIndexPriceKlineList) UnmarshalJSON(data []byte) error {
 			return errors.New("so far len(items) must be 5, please check it on documents")
 		}
 		*l = append(*l, V5GetIndexPriceKlineItem{
-			StartTime: d[0].(string),
-			Open:      d[1].(string),
-			High:      d[2].(string),
-			Low:       d[3].(string),
-			Close:     d[4].(string),
+			StartTime: d[0],
+			Open:      d[1],
+			High:      d[2],
+			Low:       d[3],
+			Close:     d[4],
 		})
 	}
 	return nil
@@ -307,7 +307,7 @@ type V5GetPremiumIndexPriceKlineItem struct {
 
 // UnmarshalJSON :
 func (l *V5GetPremiumIndexPriceKlineList) UnmarshalJSON(data []byte) error {
-	parsedData := [][]any{}
+	parsedData := [][]string{}
 	if err := json.Unmarshal(data, &parsedData); err != nil {
 		return err
 	}
@@ -317,11 +317,11 @@ func (l *V5GetPremiumIndexPriceKlineList) UnmarshalJSON(data []byte) error {
 		}
 		logger.Printf("parse v5 get premium index price kline list item: %v", d)
 		*l = append(*l, V5GetPremiumIndexPriceKlineItem{
-			StartTime: d[0].(string),
-			Open:      d[1].(string),
-			High:      d[2].(string),
-			Low:       d[3].(string),
-			Close:     d[4].(string),
+			StartTime: d[0],
+			Open:      d[1],
+			High:      d[2],
+			Low:       d[3],
+			Close:     d[4],
 		})
 	}
 	return nil

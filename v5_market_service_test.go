@@ -227,6 +227,56 @@ func TestV5Market_GetPremiumIndexPriceKline(t *testing.T) {
 	assert.Equal(t, respBody["result"].(map[string]any)["list"].([][]string)[0][4], resp.Result.List[0].Close)
 }
 
+func TestV5Market_KlineList_UnmarshalJSON(t *testing.T) {
+	const (
+		klineItem   = `[["1670608800000","17071","17073","17027","17055.5","268611","15.74462667"]]`
+		klineNumber = `[["1670608800000","17071","17073","17027",17055.5,"268611","15.74462667"]]`
+		priceItem   = `[["1670608800000","17071","17073","17027","17055.5"]]`
+		priceNumber = `[["1670608800000","17071","17073","17027",17055.5]]`
+	)
+	for name, tt := range map[string]struct {
+		list   json.Unmarshaler
+		want   json.Unmarshaler
+		item   string
+		number string
+	}{
+		"kline": {
+			list:   &V5GetKlineList{},
+			want:   &V5GetKlineList{{"1670608800000", "17071", "17073", "17027", "17055.5", "268611", "15.74462667"}},
+			item:   klineItem,
+			number: klineNumber,
+		},
+		"mark price kline": {
+			list:   &V5GetMarkPriceKlineList{},
+			want:   &V5GetMarkPriceKlineList{{"1670608800000", "17071", "17073", "17027", "17055.5"}},
+			item:   priceItem,
+			number: priceNumber,
+		},
+		"index price kline": {
+			list:   &V5GetIndexPriceKlineList{},
+			want:   &V5GetIndexPriceKlineList{{"1670608800000", "17071", "17073", "17027", "17055.5"}},
+			item:   priceItem,
+			number: priceNumber,
+		},
+		"premium index price kline": {
+			list:   &V5GetPremiumIndexPriceKlineList{},
+			want:   &V5GetPremiumIndexPriceKlineList{{"1670608800000", "17071", "17073", "17027", "17055.5"}},
+			item:   priceItem,
+			number: priceNumber,
+		},
+	} {
+		t.Run(name, func(t *testing.T) {
+			require.NoError(t, json.Unmarshal([]byte(tt.item), tt.list))
+			assert.Equal(t, tt.want, tt.list)
+
+			// A value of another type is an error and not a panic.
+			var typeErr *json.UnmarshalTypeError
+			require.ErrorAs(t, json.Unmarshal([]byte(tt.number), tt.list), &typeErr)
+			require.Error(t, json.Unmarshal([]byte(`[["1670608800000"]]`), tt.list))
+		})
+	}
+}
+
 func TestV5Market_GetInstrumentsInfo(t *testing.T) {
 	t.Run("linear", func(t *testing.T) {
 		param := V5GetInstrumentsInfoParam{

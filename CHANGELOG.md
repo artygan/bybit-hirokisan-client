@@ -79,6 +79,7 @@ Hosts:
 - HTTP errors include the response body, and a 400 response matches `ErrBadRequest` with `errors.Is`.
 - `SyncServerTime` uses `/v5/market/time`.
 - Public WebSocket topics are matched by prefix and not by substring.
+- `GetKline`, `GetMarkPriceKline`, `GetIndexPriceKline` and `GetPremiumIndexPriceKline` return an error instead of a panic when an item has a value that is not a string.
 
 ### Deprecated
 
