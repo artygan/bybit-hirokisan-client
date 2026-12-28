@@ -486,7 +486,9 @@ func validateV5BatchSize(category CategoryV5, size int) error {
 	return nil
 }
 
-// V5BatchRetExtInfo : results of the single orders of a batch, in the order of the request
+// V5BatchRetExtInfo : statuses of the single orders of a batch, in the order of the list of the result
+//
+// That order may differ from the order of the request, match the orders by OrderLinkID.
 type V5BatchRetExtInfo struct {
 	List []V5BatchOrderStatus `json:"list"`
 }

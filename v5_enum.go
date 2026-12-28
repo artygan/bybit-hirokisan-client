@@ -1002,3 +1002,15 @@ const (
 	// AnnouncementTypeV5Other :
 	AnnouncementTypeV5Other = AnnouncementTypeV5("other")
 )
+
+// ContractGroupV5 : group of contracts in the adlAlert and insurance WebSocket topics
+type ContractGroupV5 string
+
+const (
+	// ContractGroupV5USDT :
+	ContractGroupV5USDT = ContractGroupV5("USDT")
+	// ContractGroupV5USDC :
+	ContractGroupV5USDC = ContractGroupV5("USDC")
+	// ContractGroupV5Inverse :
+	ContractGroupV5Inverse = ContractGroupV5("inverse")
+)

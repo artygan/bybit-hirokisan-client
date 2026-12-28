@@ -21,8 +21,14 @@ type V5WebsocketTradeServiceI interface {
 	Ping() error
 	Close() error
 
-	CreateOrder(orders []*V5CreateOrderParam) error
-	CancelOrder(orders []*V5CancelOrderParam) error
+	HandleResponse(func(V5WebsocketTradeResponse) error)
+
+	CreateOrder(orders []*V5CreateOrderParam, opts ...V5WebsocketTradeOption) error
+	AmendOrder(param V5AmendOrderParam, opts ...V5WebsocketTradeOption) error
+	CancelOrder(orders []*V5CancelOrderParam, opts ...V5WebsocketTradeOption) error
+	BatchCreateOrder(param V5BatchCreateOrderParam, opts ...V5WebsocketTradeOption) error
+	BatchAmendOrder(param V5BatchAmendOrderParam, opts ...V5WebsocketTradeOption) error
+	BatchCancelOrder(param V5BatchCancelOrderParam, opts ...V5WebsocketTradeOption) error
 }
 
 // V5WebsocketTradeService :
@@ -31,6 +37,8 @@ type V5WebsocketTradeService struct {
 	connection *websocket.Conn
 
 	mu sync.Mutex
+
+	responseFunc func(V5WebsocketTradeResponse) error
 }
 
 const (
@@ -47,6 +55,24 @@ const (
 
 	// V5WebsocketTradeTopicAuth :
 	V5WebsocketTradeTopicAuth V5WebsocketTradeTopic = "auth"
+
+	// V5WebsocketTradeTopicCreateOrder :
+	V5WebsocketTradeTopicCreateOrder V5WebsocketTradeTopic = "order.create"
+
+	// V5WebsocketTradeTopicAmendOrder :
+	V5WebsocketTradeTopicAmendOrder V5WebsocketTradeTopic = "order.amend"
+
+	// V5WebsocketTradeTopicCancelOrder :
+	V5WebsocketTradeTopicCancelOrder V5WebsocketTradeTopic = "order.cancel"
+
+	// V5WebsocketTradeTopicBatchCreateOrder :
+	V5WebsocketTradeTopicBatchCreateOrder V5WebsocketTradeTopic = "order.create-batch"
+
+	// V5WebsocketTradeTopicBatchAmendOrder :
+	V5WebsocketTradeTopicBatchAmendOrder V5WebsocketTradeTopic = "order.amend-batch"
+
+	// V5WebsocketTradeTopicBatchCancelOrder :
+	V5WebsocketTradeTopicBatchCancelOrder V5WebsocketTradeTopic = "order.cancel-batch"
 )
 
 // v5WebsocketTradeAck is the part of the response that all operations have in common.
@@ -150,6 +176,8 @@ func (s *V5WebsocketTradeService) Run() error {
 		if err := s.connection.PongHandler()("pong"); err != nil {
 			return fmt.Errorf("pong: %w", err)
 		}
+	default:
+		return s.handleResponse(message)
 	}
 	return nil
 }

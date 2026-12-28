@@ -25,7 +25,17 @@ type V5WebsocketPrivateServiceI interface {
 		func(V5WebsocketPrivateOrderResponse) error,
 	) (func() error, error)
 
+	SubscribeOrderByCategory(
+		CategoryV5,
+		func(V5WebsocketPrivateOrderResponse) error,
+	) (func() error, error)
+
 	SubscribePosition(
+		func(V5WebsocketPrivatePositionResponse) error,
+	) (func() error, error)
+
+	SubscribePositionByCategory(
+		CategoryV5,
 		func(V5WebsocketPrivatePositionResponse) error,
 	) (func() error, error)
 
@@ -33,9 +43,33 @@ type V5WebsocketPrivateServiceI interface {
 		func(V5WebsocketPrivateExecutionResponse) error,
 	) (func() error, error)
 
+	SubscribeExecutionByCategory(
+		CategoryV5,
+		func(V5WebsocketPrivateExecutionResponse) error,
+	) (func() error, error)
+
 	SubscribeWallet(
 		func(V5WebsocketPrivateWalletResponse) error,
 	) (func() error, error)
+
+	SubscribeFastExecution(
+		func(V5WebsocketPrivateFastExecutionResponse) error,
+	) (func() error, error)
+
+	SubscribeFastExecutionByCategory(
+		CategoryV5,
+		func(V5WebsocketPrivateFastExecutionResponse) error,
+	) (func() error, error)
+
+	SubscribeGreeks(
+		func(V5WebsocketPrivateGreeksResponse) error,
+	) (func() error, error)
+
+	SubscribeStrategy(
+		func(V5WebsocketPrivateStrategyResponse) error,
+	) (func() error, error)
+
+	SubscribeDcp(V5WebsocketPrivateDcpProduct) (func() error, error)
 }
 
 // V5WebsocketPrivateService :
@@ -45,10 +79,13 @@ type V5WebsocketPrivateService struct {
 
 	mu sync.Mutex
 
-	paramOrderMap     map[V5WebsocketPrivateParamKey]func(V5WebsocketPrivateOrderResponse) error
-	paramPositionMap  map[V5WebsocketPrivateParamKey]func(V5WebsocketPrivatePositionResponse) error
-	paramExecutionMap map[V5WebsocketPrivateParamKey]func(V5WebsocketPrivateExecutionResponse) error
-	paramWalletMap    map[V5WebsocketPrivateParamKey]func(V5WebsocketPrivateWalletResponse) error
+	paramOrderMap         map[V5WebsocketPrivateParamKey]func(V5WebsocketPrivateOrderResponse) error
+	paramPositionMap      map[V5WebsocketPrivateParamKey]func(V5WebsocketPrivatePositionResponse) error
+	paramExecutionMap     map[V5WebsocketPrivateParamKey]func(V5WebsocketPrivateExecutionResponse) error
+	paramWalletMap        map[V5WebsocketPrivateParamKey]func(V5WebsocketPrivateWalletResponse) error
+	paramFastExecutionMap map[V5WebsocketPrivateParamKey]func(V5WebsocketPrivateFastExecutionResponse) error
+	paramGreeksMap        map[V5WebsocketPrivateParamKey]func(V5WebsocketPrivateGreeksResponse) error
+	paramStrategyMap      map[V5WebsocketPrivateParamKey]func(V5WebsocketPrivateStrategyResponse) error
 }
 
 const (
@@ -74,6 +111,14 @@ const (
 
 	// V5WebsocketPrivateTopicWallet :
 	V5WebsocketPrivateTopicWallet V5WebsocketPrivateTopic = "wallet"
+	// V5WebsocketPrivateTopicFastExecution :
+	V5WebsocketPrivateTopicFastExecution V5WebsocketPrivateTopic = "execution.fast"
+	// V5WebsocketPrivateTopicGreeks :
+	V5WebsocketPrivateTopicGreeks V5WebsocketPrivateTopic = "greeks"
+	// V5WebsocketPrivateTopicStrategy :
+	V5WebsocketPrivateTopicStrategy V5WebsocketPrivateTopic = "strategy"
+	// V5WebsocketPrivateTopicDcp :
+	V5WebsocketPrivateTopicDcp V5WebsocketPrivateTopic = "dcp"
 )
 
 // V5WebsocketPrivateParamKey :
@@ -81,24 +126,60 @@ type V5WebsocketPrivateParamKey struct {
 	Topic V5WebsocketPrivateTopic
 }
 
-// judgeTopic :
+// v5WebsocketPrivateTopics lists the known topics. A topic that continues another one, such as execution.fast, goes first.
+var v5WebsocketPrivateTopics = []V5WebsocketPrivateTopic{
+	V5WebsocketPrivateTopicOrder,
+	V5WebsocketPrivateTopicPosition,
+	V5WebsocketPrivateTopicFastExecution,
+	V5WebsocketPrivateTopicExecution,
+	V5WebsocketPrivateTopicWallet,
+	V5WebsocketPrivateTopicGreeks,
+	V5WebsocketPrivateTopicStrategy,
+}
+
+// judgeTopic returns the topic of a message without the category, or an empty one when there is nothing to handle.
+// A rejected authentication or subscription is returned as an error.
 func (s *V5WebsocketPrivateService) judgeTopic(respBody []byte) (V5WebsocketPrivateTopic, error) {
-	parsedData := map[string]interface{}{}
+	var parsedData struct {
+		Op    string `json:"op"`
+		Topic string `json:"topic"`
+	}
 	if err := json.Unmarshal(respBody, &parsedData); err != nil {
 		return "", err
 	}
-	if retMsg, ok := parsedData["op"].(string); ok && retMsg == "pong" {
+	if parsedData.Op == "pong" {
 		return V5WebsocketPrivateTopicPong, nil
 	}
-	if topic, ok := parsedData["topic"].(string); ok {
-		return V5WebsocketPrivateTopic(topic), nil
+	if parsedData.Topic == "" {
+		return "", parseV5WebsocketCommandResponse(respBody)
 	}
-	if authStatus, ok := parsedData["success"].(bool); ok {
-		if !authStatus {
-			return "", errors.New("auth failed: " + parsedData["ret_msg"].(string))
+	for _, topic := range v5WebsocketPrivateTopics {
+		if isV5Topic(parsedData.Topic, string(topic)) {
+			return topic, nil
 		}
 	}
 	return "", nil
+}
+
+// withCategory returns the topic that is limited to one category, such as order.linear.
+func (t V5WebsocketPrivateTopic) withCategory(category CategoryV5) V5WebsocketPrivateTopic {
+	return t + "." + V5WebsocketPrivateTopic(category)
+}
+
+// callV5PrivateTopicFunc passes the message to the function that is registered for its topic.
+//
+// The documentation does not show which topic the messages of a subscription such as order.linear have. If it is just
+// order and there is no function for all categories, the function is chosen by the category of the data.
+func callV5PrivateTopicFunc[R any](
+	funcs map[V5WebsocketPrivateParamKey]func(R) error,
+	key V5WebsocketPrivateParamKey,
+	category CategoryV5,
+	resp R,
+) error {
+	if _, exist := funcs[key]; !exist && category != "" {
+		key.Topic = key.Topic.withCategory(category)
+	}
+	return callV5TopicFunc(funcs, key, resp)
 }
 
 // parseResponse :
@@ -199,37 +280,19 @@ func (s *V5WebsocketPrivateService) Run() error {
 		if err := s.parseResponse(message, &resp); err != nil {
 			return err
 		}
-		f, err := s.retrieveOrderFunc(resp.Key())
-		if err != nil {
-			return err
-		}
-		if err := f(resp); err != nil {
-			return err
-		}
+		return callV5PrivateTopicFunc(s.paramOrderMap, resp.Key(), resp.category(), resp)
 	case V5WebsocketPrivateTopicPosition:
 		var resp V5WebsocketPrivatePositionResponse
 		if err := s.parseResponse(message, &resp); err != nil {
 			return err
 		}
-		f, err := s.retrievePositionFunc(resp.Key())
-		if err != nil {
-			return err
-		}
-		if err := f(resp); err != nil {
-			return err
-		}
+		return callV5PrivateTopicFunc(s.paramPositionMap, resp.Key(), resp.category(), resp)
 	case V5WebsocketPrivateTopicExecution:
 		var resp V5WebsocketPrivateExecutionResponse
 		if err := s.parseResponse(message, &resp); err != nil {
 			return err
 		}
-		f, err := s.retrieveExecutionFunc(resp.Key())
-		if err != nil {
-			return err
-		}
-		if err := f(resp); err != nil {
-			return err
-		}
+		return callV5PrivateTopicFunc(s.paramExecutionMap, resp.Key(), resp.category(), resp)
 	case V5WebsocketPrivateTopicWallet:
 		var resp V5WebsocketPrivateWalletResponse
 		if err := s.parseResponse(message, &resp); err != nil {
@@ -242,6 +305,24 @@ func (s *V5WebsocketPrivateService) Run() error {
 		if err := f(resp); err != nil {
 			return err
 		}
+	case V5WebsocketPrivateTopicFastExecution:
+		var resp V5WebsocketPrivateFastExecutionResponse
+		if err := s.parseResponse(message, &resp); err != nil {
+			return err
+		}
+		return callV5PrivateTopicFunc(s.paramFastExecutionMap, resp.Key(), resp.category(), resp)
+	case V5WebsocketPrivateTopicGreeks:
+		var resp V5WebsocketPrivateGreeksResponse
+		if err := s.parseResponse(message, &resp); err != nil {
+			return err
+		}
+		return callV5TopicFunc(s.paramGreeksMap, resp.Key(), resp)
+	case V5WebsocketPrivateTopicStrategy:
+		var resp V5WebsocketPrivateStrategyResponse
+		if err := s.parseResponse(message, &resp); err != nil {
+			return err
+		}
+		return callV5TopicFunc(s.paramStrategyMap, resp.Key(), resp)
 	}
 
 	return nil
@@ -266,6 +347,15 @@ func (s *V5WebsocketPrivateService) Close() error {
 		return err
 	}
 	return nil
+}
+
+// sendTopicCommand : op is subscribe or unsubscribe
+func (s *V5WebsocketPrivateService) sendTopicCommand(op string, topic string) error {
+	buf, err := buildV5TopicCommand(op, topic)
+	if err != nil {
+		return err
+	}
+	return s.writeMessage(websocket.TextMessage, buf)
 }
 
 func (s *V5WebsocketPrivateService) writeMessage(messageType int, body []byte) error {

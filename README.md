@@ -92,7 +92,7 @@ if err != nil {
 	// handle subscription error
 }
 
-err = svc.SubscribePosition(func(position bybit.V5WebsocketPrivatePositionResponse) error {
+_, err = svc.SubscribePosition(func(position bybit.V5WebsocketPrivatePositionResponse) error {
 	// handle new position information
 })
 if err != nil {
@@ -108,6 +108,42 @@ errHandler := func(isWebsocketClosed bool, err error) {
 err = svc.Start(context.Background(), errHandler)
 if err != nil {
 	// handle reconnection (ping issue, etc.). Probably can be ignored as the errHandler would be notified too
+}
+```
+
+V5 order entry
+```golang
+import "github.com/hirokisan/bybit/v2"
+
+wsClient := bybit.NewWebsocketClient().WithAuth("key", "secret")
+svc, err := wsClient.V5().Trade()
+if err != nil {
+	// handle dialing error
+}
+
+// The methods below only send a request. Its result comes here.
+svc.HandleResponse(func(resp bybit.V5WebsocketTradeResponse) error {
+	if err := resp.Err(); err != nil {
+		// Bybit has rejected the request with the ID resp.ReqID, or some orders of a batch
+	}
+	return nil // an error closes the connection
+})
+
+if err := svc.Login(); err != nil {
+	// handle sending error
+}
+
+go svc.Start(context.Background(), errHandler)
+
+err = svc.CreateOrder([]*bybit.V5CreateOrderParam{{
+	Category:  bybit.CategoryV5Linear,
+	Symbol:    bybit.SymbolV5BTCUSDT,
+	Side:      bybit.SideBuy,
+	OrderType: bybit.OrderTypeMarket,
+	Qty:       "0.001",
+}}, bybit.WithReqID("my-request-1"))
+if err != nil {
+	// the request is not sent
 }
 ```
 
@@ -494,6 +530,10 @@ The following API endpoints have been implemented
 - [Trade](https://bybit-exchange.github.io/docs/v5/websocket/public/trade)
 - [Liquidation (Deprecated)](https://bybit-exchange.github.io/docs/v5/websocket/public/liquidation)
 - [AllLiquidation](https://bybit-exchange.github.io/docs/v5/websocket/public/all-liquidation)
+- [Full Orderbook](https://bybit-exchange.github.io/docs/v5/websocket/public/full-ob)
+- [ADL Alert](https://bybit-exchange.github.io/docs/v5/websocket/public/adl-alert)
+- [Insurance Pool](https://bybit-exchange.github.io/docs/v5/websocket/public/insurance-pool)
+- [Order Price Limit](https://bybit-exchange.github.io/docs/v5/websocket/public/order-price-limit)
 
 #### Private Topics V5
 
@@ -501,11 +541,21 @@ The following API endpoints have been implemented
 - [Order](https://bybit-exchange.github.io/docs/v5/websocket/private/order)
 - [Wallet](https://bybit-exchange.github.io/docs/v5/websocket/private/wallet)
 - [Execution](https://bybit-exchange.github.io/docs/v5/websocket/private/execution)
+- [Fast Execution](https://bybit-exchange.github.io/docs/v5/websocket/private/fast-execution)
+- [Greeks](https://bybit-exchange.github.io/docs/v5/websocket/private/greek)
+- [DCP](https://bybit-exchange.github.io/docs/v5/websocket/private/dcp)
+- [Strategy](https://bybit-exchange.github.io/docs/v5/websocket/private/strategy)
+
+Position, Order, Execution and Fast Execution also have topics of one category, for example `SubscribeOrderByCategory`.
 
 #### [Trade V5](https://bybit-exchange.github.io/docs/v5/websocket/trade/guideline)
 
 - Create
+- Amend
 - Cancel
+- Batch Create
+- Batch Amend
+- Batch Cancel
 
 #### [deprecated] [Spot v1](https://bybit-exchange.github.io/docs/spot/v1/#t-websocket)
 

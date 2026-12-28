@@ -1,54 +1,28 @@
 package bybit
 
-import (
-	"encoding/json"
-	"errors"
-
-	"github.com/gorilla/websocket"
-)
-
-// SubscribeOrder :
+// SubscribeOrder : changes of the orders of all categories
 func (s *V5WebsocketPrivateService) SubscribeOrder(
 	f func(V5WebsocketPrivateOrderResponse) error,
 ) (func() error, error) {
-	key := V5WebsocketPrivateParamKey{
-		Topic: V5WebsocketPrivateTopicOrder,
-	}
-	if err := s.addParamOrderFunc(key, f); err != nil {
-		return nil, err
-	}
-	param := struct {
-		Op   string        `json:"op"`
-		Args []interface{} `json:"args"`
-	}{
-		Op:   "subscribe",
-		Args: []interface{}{V5WebsocketPrivateTopicOrder},
-	}
-	buf, err := json.Marshal(param)
-	if err != nil {
-		return nil, err
-	}
-	if err := s.writeMessage(websocket.TextMessage, buf); err != nil {
-		return nil, err
-	}
-	return func() error {
-		param := struct {
-			Op   string        `json:"op"`
-			Args []interface{} `json:"args"`
-		}{
-			Op:   "unsubscribe",
-			Args: []interface{}{V5WebsocketPrivateTopicOrder},
-		}
-		buf, err := json.Marshal(param)
-		if err != nil {
-			return err
-		}
-		if err := s.writeMessage(websocket.TextMessage, []byte(buf)); err != nil {
-			return err
-		}
-		s.removeParamOrderFunc(key)
-		return nil
-	}, nil
+	return s.subscribeOrder(V5WebsocketPrivateTopicOrder, f)
+}
+
+// SubscribeOrderByCategory : the same for one category only: spot, linear, inverse or option
+//
+// Bybit does not accept the general topic and the topics of the categories in one request. Every Subscribe method sends
+// its own request.
+func (s *V5WebsocketPrivateService) SubscribeOrderByCategory(
+	category CategoryV5,
+	f func(V5WebsocketPrivateOrderResponse) error,
+) (func() error, error) {
+	return s.subscribeOrder(V5WebsocketPrivateTopicOrder.withCategory(category), f)
+}
+
+func (s *V5WebsocketPrivateService) subscribeOrder(
+	topic V5WebsocketPrivateTopic,
+	f func(V5WebsocketPrivateOrderResponse) error,
+) (func() error, error) {
+	return subscribeV5Topic(s.paramOrderMap, V5WebsocketPrivateParamKey{Topic: topic}, f, string(topic), s.sendTopicCommand)
 }
 
 // V5WebsocketPrivateOrderResponse :
@@ -125,25 +99,10 @@ func (r *V5WebsocketPrivateOrderResponse) Key() V5WebsocketPrivateParamKey {
 	}
 }
 
-// addParamOrderFunc :
-func (s *V5WebsocketPrivateService) addParamOrderFunc(param V5WebsocketPrivateParamKey, f func(V5WebsocketPrivateOrderResponse) error) error {
-	if _, exist := s.paramOrderMap[param]; exist {
-		return errors.New("already registered for this param")
+// category returns the category of the data, which is the same in the whole message of a topic of one category.
+func (r *V5WebsocketPrivateOrderResponse) category() CategoryV5 {
+	if len(r.Data) == 0 {
+		return ""
 	}
-	s.paramOrderMap[param] = f
-	return nil
-}
-
-// removeParamOrderFunc :
-func (s *V5WebsocketPrivateService) removeParamOrderFunc(key V5WebsocketPrivateParamKey) {
-	delete(s.paramOrderMap, key)
-}
-
-// retrieveOrderFunc :
-func (s *V5WebsocketPrivateService) retrieveOrderFunc(key V5WebsocketPrivateParamKey) (func(V5WebsocketPrivateOrderResponse) error, error) {
-	f, exist := s.paramOrderMap[key]
-	if !exist {
-		return nil, errors.New("func not found")
-	}
-	return f, nil
+	return CategoryV5(r.Data[0].Category)
 }

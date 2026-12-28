@@ -42,6 +42,11 @@ type WebSocketClient struct {
 	privateKey *rsa.PrivateKey
 
 	dialer *websocket.Dialer
+
+	// V5 only
+	referer       string
+	recvWindow    time.Duration
+	maxActiveTime time.Duration
 }
 
 func (c *WebSocketClient) debugf(format string, v ...interface{}) {
@@ -123,6 +128,28 @@ func (c *WebSocketClient) WithBaseURL(url string) *WebSocketClient {
 // WithDialer :
 func (c *WebSocketClient) WithDialer(dialer *websocket.Dialer) *WebSocketClient {
 	c.dialer = dialer
+
+	return c
+}
+
+// WithReferer sets the referer identifier of an API broker for the V5 trade channel.
+func (c *WebSocketClient) WithReferer(referer string) *WebSocketClient {
+	c.referer = referer
+
+	return c
+}
+
+// WithRecvWindow sets how long an order request of the V5 trade channel is valid. The default is 8 seconds.
+func (c *WebSocketClient) WithRecvWindow(recvWindow time.Duration) *WebSocketClient {
+	c.recvWindow = recvWindow
+
+	return c
+}
+
+// WithMaxActiveTime sets when Bybit closes an idle connection of the V5 private and trade channels: from 30 seconds
+// to 10 minutes, which is the default. The precision is about 30 seconds.
+func (c *WebSocketClient) WithMaxActiveTime(maxActiveTime time.Duration) *WebSocketClient {
+	c.maxActiveTime = maxActiveTime
 
 	return c
 }
