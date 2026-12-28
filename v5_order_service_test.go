@@ -91,6 +91,37 @@ func TestV5Order_CreateOrder(t *testing.T) {
 		testhelper.Compare(t, respBody["result"], resp.Result)
 	})
 
+	t.Run("reduce only is sent as reduceOnly", func(t *testing.T) {
+		reduceOnly := true
+		param := V5CreateOrderParam{
+			Category:   CategoryV5Linear,
+			Symbol:     SymbolV5BTCUSDT,
+			Side:       SideSell,
+			OrderType:  OrderTypeMarket,
+			Qty:        "0.01",
+			ReduceOnly: &reduceOnly,
+		}
+
+		var reqBody map[string]interface{}
+		server, teardown := testhelper.NewServer(func(mux *http.ServeMux) {
+			mux.HandleFunc("/v5/order/create", func(w http.ResponseWriter, r *http.Request) {
+				assert.NoError(t, json.NewDecoder(r.Body).Decode(&reqBody))
+				_, _ = w.Write([]byte(`{"result":{}}`))
+			})
+		})
+		defer teardown()
+
+		client := NewTestClient().
+			WithBaseURL(server.URL).
+			WithAuth("test", "test")
+
+		_, err := client.V5().Order().CreateOrder(param)
+		require.NoError(t, err)
+
+		assert.Equal(t, true, reqBody["reduceOnly"])
+		assert.NotContains(t, reqBody, "reduce_only")
+	})
+
 	t.Run("authentication required", func(t *testing.T) {
 		price := "10000.0"
 		param := V5CreateOrderParam{
