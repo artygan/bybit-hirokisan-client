@@ -91,3 +91,125 @@ func TestBatchSetCollateralCoin(t *testing.T) {
 		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
 	}
 }
+
+func TestGetTradeBehaviour(t *testing.T) {
+	client := bybit.NewTestClient().WithAuthFromEnv()
+	res, err := client.V5().Account().GetTradeBehaviour()
+	require.NoError(t, err)
+	{
+		goldenFilename := "./testdata/v5-account-get-trade-behaviour.json"
+		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+	}
+}
+
+func TestGetBorrowHistory(t *testing.T) {
+	client := bybit.NewTestClient().WithAuthFromEnv()
+	res, err := client.V5().Account().GetBorrowHistory(bybit.V5GetBorrowHistoryParam{
+		Currency: testhelper.Ptr(bybit.CoinBTC),
+		Limit:    testhelper.Ptr(1),
+	})
+	require.NoError(t, err)
+	{
+		goldenFilename := "./testdata/v5-account-get-borrow-history.json"
+		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+	}
+}
+
+func TestGetMMPState(t *testing.T) {
+	client := bybit.NewTestClient().WithAuthFromEnv()
+	res, err := client.V5().Account().GetMMPState(bybit.V5GetMMPStateParam{
+		BaseCoin: bybit.CoinBTC,
+	})
+	require.NoError(t, err)
+	{
+		goldenFilename := "./testdata/v5-account-get-mmp-state.json"
+		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+	}
+}
+
+func TestGetDCPInfo(t *testing.T) {
+	client := bybit.NewTestClient().WithAuthFromEnv()
+	res, err := client.V5().Account().GetDCPInfo()
+	require.NoError(t, err)
+	{
+		goldenFilename := "./testdata/v5-account-get-dcp-info.json"
+		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+	}
+}
+
+func TestGetSMPGroup(t *testing.T) {
+	client := bybit.NewTestClient().WithAuthFromEnv()
+	res, err := client.V5().Account().GetSMPGroup()
+	require.NoError(t, err)
+	{
+		goldenFilename := "./testdata/v5-account-get-smp-group.json"
+		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+	}
+}
+
+func TestGetOptionAssetInfo(t *testing.T) {
+	client := bybit.NewTestClient().WithAuthFromEnv()
+	res, err := client.V5().Account().GetOptionAssetInfo()
+	require.NoError(t, err)
+	{
+		goldenFilename := "./testdata/v5-account-get-option-asset-info.json"
+		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+	}
+}
+
+func TestGetPayInfo(t *testing.T) {
+	client := bybit.NewTestClient().WithAuthFromEnv()
+	res, err := client.V5().Account().GetPayInfo(bybit.V5GetPayInfoParam{})
+	require.NoError(t, err)
+	{
+		goldenFilename := "./testdata/v5-account-get-pay-info.json"
+		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+	}
+}
+
+func TestGetTradeInfoForAnalysis(t *testing.T) {
+	client := bybit.NewTestClient().WithAuthFromEnv()
+	res, err := client.V5().Account().GetTradeInfoForAnalysis(bybit.V5GetTradeInfoForAnalysisParam{
+		Symbol: bybit.SymbolV5BTCUSDT,
+	})
+	require.NoError(t, err)
+	{
+		goldenFilename := "./testdata/v5-account-get-trade-info-for-analysis.json"
+		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+	}
+}
+
+func TestGetTransferableAmount(t *testing.T) {
+	client := bybit.NewTestClient().WithAuthFromEnv()
+	res, err := client.V5().Account().GetTransferableAmount(bybit.V5GetTransferableAmountParam{
+		Coins: []bybit.Coin{bybit.CoinBTC, bybit.CoinSOL, bybit.CoinETH, bybit.CoinXRP},
+	})
+	require.NoError(t, err)
+	{
+		goldenFilename := "./testdata/v5-account-get-transferable-amount.json"
+		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+	}
+}
+
+func TestGetInstrumentsInfo(t *testing.T) {
+	client := bybit.NewTestClient().WithAuthFromEnv()
+	res, err := client.V5().Account().GetInstrumentsInfo(bybit.V5GetAccountInstrumentsInfoParam{
+		Category: bybit.CategoryV5Linear,
+		Symbol:   testhelper.Ptr(bybit.SymbolV5BTCUSDT),
+	})
+	require.NoError(t, err)
+	{
+		goldenFilename := "./testdata/v5-account-get-instruments-info.json"
+		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+	}
+}

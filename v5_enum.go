@@ -887,3 +887,15 @@ const (
 	// DcpProductV5Spot :
 	DcpProductV5Spot = DcpProductV5("SPOT")
 )
+
+// RepaymentTypeV5 : which liabilities a manual repayment covers
+type RepaymentTypeV5 string
+
+const (
+	// RepaymentTypeV5All : floating rate first, then fixed rate
+	RepaymentTypeV5All = RepaymentTypeV5("ALL")
+	// RepaymentTypeV5Fixed : fixed rate only
+	RepaymentTypeV5Fixed = RepaymentTypeV5("FIXED")
+	// RepaymentTypeV5Flexible : floating rate only
+	RepaymentTypeV5Flexible = RepaymentTypeV5("FLEXIBLE")
+)
