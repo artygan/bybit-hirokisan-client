@@ -2,8 +2,10 @@ package testhelper
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"os"
+	"path/filepath"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -16,13 +18,13 @@ func Compare(
 	goldenFilename string,
 	got []byte,
 ) {
-	switch _, err := os.Stat(goldenFilename); err {
-	case nil:
+	switch _, err := os.Stat(goldenFilename); {
+	case err == nil:
 		want, err := os.ReadFile(goldenFilename)
 		require.NoError(t, err)
 
 		assert.JSONEq(t, string(want), string(got))
-	case os.ErrNotExist:
+	case errors.Is(err, os.ErrNotExist):
 		// noop
 	default:
 		t.Log(string(got))
@@ -32,6 +34,9 @@ func Compare(
 
 // SaveToFile :
 func SaveToFile(name string, b []byte) error {
+	if err := os.MkdirAll(filepath.Dir(name), 0755); err != nil {
+		return err
+	}
 	return os.WriteFile(name, b, 0644)
 }
 
@@ -52,4 +57,9 @@ func UpdateFile(t *testing.T, filename string, b []byte) {
 		require.NoError(t, SaveToFile(filename, b))
 		t.Log("golden file updated")
 	}
+}
+
+// Ptr returns a pointer to v, for the optional request params.
+func Ptr[T any](v T) *T {
+	return &v
 }

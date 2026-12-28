@@ -14,7 +14,7 @@ func LoadRSAPrivateKeyFromFile(path string) (string, error) {
 	if err != nil {
 		return "", fmt.Errorf("failed to read private key file: %w", err)
 	}
-	
+
 	return string(keyData), nil
 }
 
@@ -24,7 +24,7 @@ func LoadRSAPrivateKeyFromBytes(keyData []byte) (*rsa.PrivateKey, error) {
 	if block == nil {
 		return nil, fmt.Errorf("failed to parse PEM block containing the private key")
 	}
-	
+
 	privateKey, err := x509.ParsePKCS1PrivateKey(block.Bytes)
 	if err != nil {
 		// Try PKCS8 format if PKCS1 fails
@@ -38,6 +38,6 @@ func LoadRSAPrivateKeyFromBytes(keyData []byte) (*rsa.PrivateKey, error) {
 			return nil, fmt.Errorf("not an RSA private key")
 		}
 	}
-	
+
 	return privateKey, nil
 }

@@ -111,3 +111,107 @@ func TestV5Public_Ticker(t *testing.T) {
 		require.NoError(t, svc.Run())
 	}
 }
+
+// runUntil reads messages until the function of the subscription is called: the answer to the subscription may come
+// before the first message of the topic or after it.
+func runUntil(t *testing.T, svc bybit.V5WebsocketPublicServiceI, called *bool) {
+	t.Helper()
+
+	for i := 0; i < 10 && !*called; i++ {
+		require.NoError(t, svc.Run())
+	}
+	require.True(t, *called, "no message of the topic")
+}
+
+func TestV5Public_FullOrderBook(t *testing.T) {
+	svc, err := bybit.NewTestWebsocketClient().V5().Public(bybit.CategoryV5Linear)
+	require.NoError(t, err)
+
+	var called bool
+	_, err = svc.SubscribeFullOrderBook(
+		bybit.V5WebsocketPublicFullOrderBookParamKey{Symbol: bybit.SymbolV5BTCUSDT},
+		func(response bybit.V5WebsocketPublicFullOrderBookResponse) error {
+			called = true
+			goldenFilename := "./testdata/public-v5-full-orderbook.json"
+			testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(response))
+			testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(response))
+			return nil
+		},
+	)
+	require.NoError(t, err)
+
+	runUntil(t, svc, &called)
+}
+
+func TestV5Public_AdlAlert(t *testing.T) {
+	svc, err := bybit.NewTestWebsocketClient().V5().Public(bybit.CategoryV5Inverse)
+	require.NoError(t, err)
+
+	var called bool
+	_, err = svc.SubscribeAdlAlert(
+		bybit.V5WebsocketPublicAdlAlertParamKey{ContractGroup: bybit.ContractGroupV5Inverse},
+		func(response bybit.V5WebsocketPublicAdlAlertResponse) error {
+			called = true
+			goldenFilename := "./testdata/public-v5-adl-alert.json"
+			testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(response))
+			testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(response))
+			return nil
+		},
+	)
+	require.NoError(t, err)
+
+	runUntil(t, svc, &called)
+}
+
+func TestV5Public_Insurance(t *testing.T) {
+	svc, err := bybit.NewTestWebsocketClient().V5().Public(bybit.CategoryV5Inverse)
+	require.NoError(t, err)
+
+	var called bool
+	_, err = svc.SubscribeInsurance(
+		bybit.V5WebsocketPublicInsuranceParamKey{ContractGroup: bybit.ContractGroupV5Inverse},
+		func(response bybit.V5WebsocketPublicInsuranceResponse) error {
+			called = true
+			goldenFilename := "./testdata/public-v5-insurance.json"
+			testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(response))
+			testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(response))
+			return nil
+		},
+	)
+	require.NoError(t, err)
+
+	runUntil(t, svc, &called)
+}
+
+func TestV5Public_PriceLimit(t *testing.T) {
+	svc, err := bybit.NewTestWebsocketClient().V5().Public(bybit.CategoryV5Linear)
+	require.NoError(t, err)
+
+	var called bool
+	_, err = svc.SubscribePriceLimit(
+		bybit.V5WebsocketPublicPriceLimitParamKey{Symbol: bybit.SymbolV5BTCUSDT},
+		func(response bybit.V5WebsocketPublicPriceLimitResponse) error {
+			called = true
+			goldenFilename := "./testdata/public-v5-price-limit.json"
+			testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(response))
+			testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(response))
+			return nil
+		},
+	)
+	require.NoError(t, err)
+
+	runUntil(t, svc, &called)
+}
+
+func TestV5Public_RejectedSubscription(t *testing.T) {
+	svc, err := bybit.NewTestWebsocketClient().V5().Public(bybit.CategoryV5Linear)
+	require.NoError(t, err)
+
+	_, err = svc.SubscribeTicker(
+		bybit.V5WebsocketPublicTickerParamKey{Symbol: "WRONG"},
+		func(bybit.V5WebsocketPublicTickerResponse) error { return nil },
+	)
+	require.NoError(t, err)
+
+	require.ErrorContains(t, svc.Run(), "subscribe failed")
+}

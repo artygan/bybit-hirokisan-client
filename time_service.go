@@ -12,20 +12,22 @@ type TimeServiceI interface {
 
 // GetServerTimeResponse :
 type GetServerTimeResponse struct {
-	CommonResponse `json:",inline"`
-	Result         GetServerTimeResult `json:"result"`
+	CommonV5Response `json:",inline"`
+	Result           GetServerTimeResult `json:"result"`
 }
 
+// GetServerTimeResult :
 type GetServerTimeResult struct {
 	TimeSecond string `json:"timeSecond"`
 	TimeNano   string `json:"timeNano"`
+	TimeMicro  string `json:"timeMicro"`
 }
 
 // GetServerTime :
 func (s *TimeService) GetServerTime() (*GetServerTimeResponse, error) {
 	var res GetServerTimeResponse
 
-	if err := s.client.getPublicly("/v3/public/time", nil, &res); err != nil {
+	if err := s.client.getPublicly("/v5/market/time", nil, &res); err != nil {
 		return nil, err
 	}
 

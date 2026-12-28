@@ -1,15 +1,20 @@
 package bybit
 
 import (
+	"fmt"
+	"time"
+
 	"github.com/gorilla/websocket"
 )
 
 // V5WebsocketServiceI :
 type V5WebsocketServiceI interface {
-	Public(CategoryV5) (V5WebsocketPublicService, error)
-	Private() (V5WebsocketPrivateService, error)
-	Trade() (V5WebsocketTradeService, error)
+	Public(CategoryV5) (V5WebsocketPublicServiceI, error)
+	Private() (V5WebsocketPrivateServiceI, error)
+	Trade() (V5WebsocketTradeServiceI, error)
 }
+
+var _ V5WebsocketServiceI = (*V5WebsocketService)(nil)
 
 // V5WebsocketService :
 type V5WebsocketService struct {
@@ -18,14 +23,7 @@ type V5WebsocketService struct {
 
 // Public :
 func (s *V5WebsocketService) Public(category CategoryV5) (V5WebsocketPublicServiceI, error) {
-	url := s.client.baseURL + V5WebsocketPublicPathFor(category)
-	var c *websocket.Conn
-	var err error
-	if s.client.dialer != nil {
-		c, _, err = s.client.dialer.Dial(url, nil)
-	} else {
-		c, _, err = websocket.DefaultDialer.Dial(url, nil)
-	}
+	c, err := s.dial(V5WebsocketPublicPathFor(category))
 	if err != nil {
 		return nil, err
 	}
@@ -39,42 +37,43 @@ func (s *V5WebsocketService) Public(category CategoryV5) (V5WebsocketPublicServi
 		paramTradeMap:          make(map[V5WebsocketPublicTradeParamKey]func(V5WebsocketPublicTradeResponse) error),
 		paramLiquidationMap:    make(map[V5WebsocketPublicLiquidationParamKey]func(V5WebsocketPublicLiquidationResponse) error),
 		paramAllLiquidationMap: make(map[V5WebsocketPublicAllLiquidationParamKey]func(V5WebsocketPublicAllLiquidationResponse) error),
+		paramFullOrderBookMap:  make(map[V5WebsocketPublicFullOrderBookParamKey]func(V5WebsocketPublicFullOrderBookResponse) error),
+		paramAdlAlertMap:       make(map[V5WebsocketPublicAdlAlertParamKey]func(V5WebsocketPublicAdlAlertResponse) error),
+		paramInsuranceMap:      make(map[V5WebsocketPublicInsuranceParamKey]func(V5WebsocketPublicInsuranceResponse) error),
+		paramPriceLimitMap:     make(map[V5WebsocketPublicPriceLimitParamKey]func(V5WebsocketPublicPriceLimitResponse) error),
 	}, nil
 }
 
 // Private :
 func (s *V5WebsocketService) Private() (V5WebsocketPrivateServiceI, error) {
-	url := s.client.baseURL + V5WebsocketPrivatePath
-	var c *websocket.Conn
-	var err error
-	if s.client.dialer != nil {
-		c, _, err = s.client.dialer.Dial(url, nil)
-	} else {
-		c, _, err = websocket.DefaultDialer.Dial(url, nil)
+	query, err := s.connectionQuery()
+	if err != nil {
+		return nil, err
 	}
+	c, err := s.dial(V5WebsocketPrivatePath + query)
 	if err != nil {
 		return nil, err
 	}
 	return &V5WebsocketPrivateService{
-		client:            s.client,
-		connection:        c,
-		paramOrderMap:     make(map[V5WebsocketPrivateParamKey]func(V5WebsocketPrivateOrderResponse) error),
-		paramPositionMap:  make(map[V5WebsocketPrivateParamKey]func(V5WebsocketPrivatePositionResponse) error),
-		paramExecutionMap: make(map[V5WebsocketPrivateParamKey]func(V5WebsocketPrivateExecutionResponse) error),
-		paramWalletMap:    make(map[V5WebsocketPrivateParamKey]func(V5WebsocketPrivateWalletResponse) error),
+		client:                s.client,
+		connection:            c,
+		paramOrderMap:         make(map[V5WebsocketPrivateParamKey]func(V5WebsocketPrivateOrderResponse) error),
+		paramPositionMap:      make(map[V5WebsocketPrivateParamKey]func(V5WebsocketPrivatePositionResponse) error),
+		paramExecutionMap:     make(map[V5WebsocketPrivateParamKey]func(V5WebsocketPrivateExecutionResponse) error),
+		paramWalletMap:        make(map[V5WebsocketPrivateParamKey]func(V5WebsocketPrivateWalletResponse) error),
+		paramFastExecutionMap: make(map[V5WebsocketPrivateParamKey]func(V5WebsocketPrivateFastExecutionResponse) error),
+		paramGreeksMap:        make(map[V5WebsocketPrivateParamKey]func(V5WebsocketPrivateGreeksResponse) error),
+		paramStrategyMap:      make(map[V5WebsocketPrivateParamKey]func(V5WebsocketPrivateStrategyResponse) error),
 	}, nil
 }
 
 // Trade :
 func (s *V5WebsocketService) Trade() (V5WebsocketTradeServiceI, error) {
-	url := s.client.baseURL + V5WebsocketTradePath
-	var c *websocket.Conn
-	var err error
-	if s.client.dialer != nil {
-		c, _, err = s.client.dialer.Dial(url, nil)
-	} else {
-		c, _, err = websocket.DefaultDialer.Dial(url, nil)
+	query, err := s.connectionQuery()
+	if err != nil {
+		return nil, err
 	}
+	c, err := s.dial(V5WebsocketTradePath + query)
 	if err != nil {
 		return nil, err
 	}
@@ -82,6 +81,33 @@ func (s *V5WebsocketService) Trade() (V5WebsocketTradeServiceI, error) {
 		client:     s.client,
 		connection: c,
 	}, nil
+}
+
+func (s *V5WebsocketService) dial(path string) (*websocket.Conn, error) {
+	dialer := s.client.dialer
+	if dialer == nil {
+		dialer = websocket.DefaultDialer
+	}
+	c, _, err := dialer.Dial(s.client.baseURL+path, nil)
+	return c, err
+}
+
+// Limits of WebSocketClient.WithMaxActiveTime
+const (
+	V5WebsocketMinActiveTime = 30 * time.Second
+	V5WebsocketMaxActiveTime = 600 * time.Second
+)
+
+// connectionQuery returns the query of the private and trade channels, or an empty string when nothing is set.
+func (s *V5WebsocketService) connectionQuery() (string, error) {
+	activeTime := s.client.maxActiveTime
+	if activeTime == 0 {
+		return "", nil
+	}
+	if activeTime < V5WebsocketMinActiveTime || activeTime > V5WebsocketMaxActiveTime {
+		return "", fmt.Errorf("max active time must be from %s to %s, got %s", V5WebsocketMinActiveTime, V5WebsocketMaxActiveTime, activeTime)
+	}
+	return fmt.Sprintf("?max_active_time=%ds", int(activeTime.Seconds())), nil
 }
 
 // V5 :

@@ -1,0 +1,15 @@
+{
+  "list": [
+    {
+      "coin": "USDT",
+      "symbol": "BTCUSDT",
+      "balance": "11032062587.86828",
+      "maxBalance": "",
+      "insurancePnlRatio": "-0.3",
+      "pnlRatio": "0",
+      "adlTriggerThreshold": "10000",
+      "adlStopRatio": "-0.25"
+    }
+  ],
+  "updatedTime": "1798481460000"
+}

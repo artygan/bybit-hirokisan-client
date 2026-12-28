@@ -6,7 +6,6 @@ import (
 	"errors"
 	"os"
 	"os/signal"
-	"strings"
 	"sync"
 	"time"
 
@@ -50,6 +49,7 @@ type V5WebsocketPublicServiceI interface {
 		func(V5WebsocketPublicTradeResponse) error,
 	) (func() error, error)
 
+	// Deprecated: Bybit switched the liquidation topic off on 2025-09-11. Use SubscribeAllLiquidation.
 	SubscribeLiquidation(
 		V5WebsocketPublicLiquidationParamKey,
 		func(V5WebsocketPublicLiquidationResponse) error,
@@ -57,6 +57,26 @@ type V5WebsocketPublicServiceI interface {
 	SubscribeAllLiquidation(
 		V5WebsocketPublicAllLiquidationParamKey,
 		func(V5WebsocketPublicAllLiquidationResponse) error,
+	) (func() error, error)
+
+	SubscribeFullOrderBook(
+		V5WebsocketPublicFullOrderBookParamKey,
+		func(V5WebsocketPublicFullOrderBookResponse) error,
+	) (func() error, error)
+
+	SubscribeAdlAlert(
+		V5WebsocketPublicAdlAlertParamKey,
+		func(V5WebsocketPublicAdlAlertResponse) error,
+	) (func() error, error)
+
+	SubscribeInsurance(
+		V5WebsocketPublicInsuranceParamKey,
+		func(V5WebsocketPublicInsuranceResponse) error,
+	) (func() error, error)
+
+	SubscribePriceLimit(
+		V5WebsocketPublicPriceLimitParamKey,
+		func(V5WebsocketPublicPriceLimitResponse) error,
 	) (func() error, error)
 }
 
@@ -74,6 +94,10 @@ type V5WebsocketPublicService struct {
 	paramTradeMap          map[V5WebsocketPublicTradeParamKey]func(V5WebsocketPublicTradeResponse) error
 	paramLiquidationMap    map[V5WebsocketPublicLiquidationParamKey]func(V5WebsocketPublicLiquidationResponse) error
 	paramAllLiquidationMap map[V5WebsocketPublicAllLiquidationParamKey]func(V5WebsocketPublicAllLiquidationResponse) error
+	paramFullOrderBookMap  map[V5WebsocketPublicFullOrderBookParamKey]func(V5WebsocketPublicFullOrderBookResponse) error
+	paramAdlAlertMap       map[V5WebsocketPublicAdlAlertParamKey]func(V5WebsocketPublicAdlAlertResponse) error
+	paramInsuranceMap      map[V5WebsocketPublicInsuranceParamKey]func(V5WebsocketPublicInsuranceResponse) error
+	paramPriceLimitMap     map[V5WebsocketPublicPriceLimitParamKey]func(V5WebsocketPublicPriceLimitResponse) error
 }
 
 const (
@@ -107,32 +131,53 @@ const (
 
 	// V5WebsocketPublicTopicAllLiquidation :
 	V5WebsocketPublicTopicAllLiquidation = V5WebsocketPublicTopic("allLiquidation")
+
+	// V5WebsocketPublicTopicFullOrderBook :
+	V5WebsocketPublicTopicFullOrderBook = V5WebsocketPublicTopic("orderbook.full")
+
+	// V5WebsocketPublicTopicAdlAlert :
+	V5WebsocketPublicTopicAdlAlert = V5WebsocketPublicTopic("adlAlert")
+
+	// V5WebsocketPublicTopicInsurance :
+	V5WebsocketPublicTopicInsurance = V5WebsocketPublicTopic("insurance")
+
+	// V5WebsocketPublicTopicPriceLimit :
+	V5WebsocketPublicTopicPriceLimit = V5WebsocketPublicTopic("priceLimit")
 )
 
 func (t V5WebsocketPublicTopic) String() string {
 	return string(t)
 }
 
-// judgeTopic :
+// v5WebsocketPublicTopics lists the known topics. A topic that continues another one, such as orderbook.full, goes first.
+var v5WebsocketPublicTopics = []V5WebsocketPublicTopic{
+	V5WebsocketPublicTopicFullOrderBook,
+	V5WebsocketPublicTopicOrderBook,
+	V5WebsocketPublicTopicKline,
+	V5WebsocketPublicTopicTicker,
+	V5WebsocketPublicTopicTrade,
+	V5WebsocketPublicTopicLiquidation,
+	V5WebsocketPublicTopicAllLiquidation,
+	V5WebsocketPublicTopicAdlAlert,
+	V5WebsocketPublicTopicInsurance,
+	V5WebsocketPublicTopicPriceLimit,
+}
+
+// judgeTopic returns the topic of a message, or an empty one when there is nothing to handle.
+// A rejected subscription is returned as an error.
 func (s *V5WebsocketPublicService) judgeTopic(respBody []byte) (V5WebsocketPublicTopic, error) {
-	parsedData := map[string]interface{}{}
+	var parsedData struct {
+		Topic string `json:"topic"`
+	}
 	if err := json.Unmarshal(respBody, &parsedData); err != nil {
 		return "", err
 	}
-	if topic, ok := parsedData["topic"].(string); ok {
-		switch {
-		case strings.Contains(topic, V5WebsocketPublicTopicOrderBook.String()):
-			return V5WebsocketPublicTopicOrderBook, nil
-		case strings.Contains(topic, V5WebsocketPublicTopicKline.String()):
-			return V5WebsocketPublicTopicKline, nil
-		case strings.Contains(topic, V5WebsocketPublicTopicTicker.String()):
-			return V5WebsocketPublicTopicTicker, nil
-		case strings.Contains(topic, V5WebsocketPublicTopicTrade.String()):
-			return V5WebsocketPublicTopicTrade, nil
-		case strings.Contains(topic, V5WebsocketPublicTopicLiquidation.String()):
-			return V5WebsocketPublicTopicLiquidation, nil
-		case strings.Contains(topic, V5WebsocketPublicTopicAllLiquidation.String()):
-			return V5WebsocketPublicTopicAllLiquidation, nil
+	if parsedData.Topic == "" {
+		return "", parseV5WebsocketCommandResponse(respBody)
+	}
+	for _, topic := range v5WebsocketPublicTopics {
+		if isV5Topic(parsedData.Topic, topic.String()) {
+			return topic, nil
 		}
 	}
 	return "", nil
@@ -306,6 +351,30 @@ func (s *V5WebsocketPublicService) Run() error {
 		if err := f(resp); err != nil {
 			return err
 		}
+	case V5WebsocketPublicTopicFullOrderBook:
+		var resp V5WebsocketPublicFullOrderBookResponse
+		if err := s.parseResponse(message, &resp); err != nil {
+			return err
+		}
+		return callV5TopicFunc(s.paramFullOrderBookMap, resp.Key(), resp)
+	case V5WebsocketPublicTopicAdlAlert:
+		var resp V5WebsocketPublicAdlAlertResponse
+		if err := s.parseResponse(message, &resp); err != nil {
+			return err
+		}
+		return callV5TopicFunc(s.paramAdlAlertMap, resp.Key(), resp)
+	case V5WebsocketPublicTopicInsurance:
+		var resp V5WebsocketPublicInsuranceResponse
+		if err := s.parseResponse(message, &resp); err != nil {
+			return err
+		}
+		return callV5TopicFunc(s.paramInsuranceMap, resp.Key(), resp)
+	case V5WebsocketPublicTopicPriceLimit:
+		var resp V5WebsocketPublicPriceLimitResponse
+		if err := s.parseResponse(message, &resp); err != nil {
+			return err
+		}
+		return callV5TopicFunc(s.paramPriceLimitMap, resp.Key(), resp)
 	}
 	return nil
 }
@@ -329,6 +398,15 @@ func (s *V5WebsocketPublicService) Close() error {
 		return err
 	}
 	return nil
+}
+
+// sendTopicCommand : op is subscribe or unsubscribe
+func (s *V5WebsocketPublicService) sendTopicCommand(op string, topic string) error {
+	buf, err := buildV5TopicCommand(op, topic)
+	if err != nil {
+		return err
+	}
+	return s.writeMessage(websocket.TextMessage, buf)
 }
 
 func (s *V5WebsocketPublicService) writeMessage(messageType int, body []byte) error {

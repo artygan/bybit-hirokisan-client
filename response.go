@@ -50,13 +50,17 @@ func checkV3ResponseBody(body []byte) error {
 }
 
 func checkV5ResponseBody(body []byte) error {
-	var commonResponse CommonV5Response
+	var commonResponse struct {
+		CommonV5Response `json:",inline"`
+		Result           json.RawMessage `json:"result"`
+		RetExtInfo       json.RawMessage `json:"retExtInfo"`
+	}
 	if err := json.Unmarshal(body, &commonResponse); err != nil {
 		return err
 	}
 
 	switch {
-	case commonResponse.RetCode == 10006, commonResponse.RetCode == 10018:
+	case commonResponse.RetCode == RetCodeV5TooManyVisits, commonResponse.RetCode == RetCodeV5IPRateLimit:
 		rateLimitError := &RateLimitV5Error{}
 		if err := json.Unmarshal(body, rateLimitError); err != nil {
 			return err
@@ -65,8 +69,10 @@ func checkV5ResponseBody(body []byte) error {
 
 	case commonResponse.RetCode != 0:
 		return &ErrorResponse{
-			RetCode: commonResponse.RetCode,
-			RetMsg:  commonResponse.RetMsg,
+			RetCode:    commonResponse.RetCode,
+			RetMsg:     commonResponse.RetMsg,
+			Result:     commonResponse.Result,
+			RetExtInfo: commonResponse.RetExtInfo,
 		}
 	default:
 		return nil
@@ -105,6 +111,11 @@ type CommonV5Response struct {
 type ErrorResponse struct {
 	RetCode int    `json:"ret_code"`
 	RetMsg  string `json:"ret_msg"`
+
+	// V5 only. Raw parts of the response: some endpoints explain there why the request was refused,
+	// for example SetMarginMode in Result and PreCheckOrder in RetExtInfo.
+	Result     json.RawMessage `json:"-"`
+	RetExtInfo json.RawMessage `json:"-"`
 }
 
 // Error :

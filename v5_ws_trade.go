@@ -21,8 +21,14 @@ type V5WebsocketTradeServiceI interface {
 	Ping() error
 	Close() error
 
-	CreateOrder(orders []*V5CreateOrderParam) error
-	CancelOrder(orders []*V5CancelOrderParam) error
+	HandleResponse(func(V5WebsocketTradeResponse) error)
+
+	CreateOrder(orders []*V5CreateOrderParam, opts ...V5WebsocketTradeOption) error
+	AmendOrder(param V5AmendOrderParam, opts ...V5WebsocketTradeOption) error
+	CancelOrder(orders []*V5CancelOrderParam, opts ...V5WebsocketTradeOption) error
+	BatchCreateOrder(param V5BatchCreateOrderParam, opts ...V5WebsocketTradeOption) error
+	BatchAmendOrder(param V5BatchAmendOrderParam, opts ...V5WebsocketTradeOption) error
+	BatchCancelOrder(param V5BatchCancelOrderParam, opts ...V5WebsocketTradeOption) error
 }
 
 // V5WebsocketTradeService :
@@ -31,6 +37,8 @@ type V5WebsocketTradeService struct {
 	connection *websocket.Conn
 
 	mu sync.Mutex
+
+	responseFunc func(V5WebsocketTradeResponse) error
 }
 
 const (
@@ -44,24 +52,42 @@ type V5WebsocketTradeTopic string
 const (
 	// V5WebsocketTradeTopicPong :
 	V5WebsocketTradeTopicPong V5WebsocketTradeTopic = "pong"
+
+	// V5WebsocketTradeTopicAuth :
+	V5WebsocketTradeTopicAuth V5WebsocketTradeTopic = "auth"
+
+	// V5WebsocketTradeTopicCreateOrder :
+	V5WebsocketTradeTopicCreateOrder V5WebsocketTradeTopic = "order.create"
+
+	// V5WebsocketTradeTopicAmendOrder :
+	V5WebsocketTradeTopicAmendOrder V5WebsocketTradeTopic = "order.amend"
+
+	// V5WebsocketTradeTopicCancelOrder :
+	V5WebsocketTradeTopicCancelOrder V5WebsocketTradeTopic = "order.cancel"
+
+	// V5WebsocketTradeTopicBatchCreateOrder :
+	V5WebsocketTradeTopicBatchCreateOrder V5WebsocketTradeTopic = "order.create-batch"
+
+	// V5WebsocketTradeTopicBatchAmendOrder :
+	V5WebsocketTradeTopicBatchAmendOrder V5WebsocketTradeTopic = "order.amend-batch"
+
+	// V5WebsocketTradeTopicBatchCancelOrder :
+	V5WebsocketTradeTopicBatchCancelOrder V5WebsocketTradeTopic = "order.cancel-batch"
 )
 
-// judgeTopic :
-func (s *V5WebsocketTradeService) judgeTopic(respBody []byte) (V5WebsocketTradeTopic, error) {
-	parsedData := map[string]interface{}{}
-	if err := json.Unmarshal(respBody, &parsedData); err != nil {
-		return "", err
-	}
-	if retMsg, ok := parsedData["op"].(string); ok && retMsg == "pong" {
-		return V5WebsocketTradeTopicPong, nil
-	}
+// v5WebsocketTradeAck is the part of the response that all operations have in common.
+// Unlike the private channel, this one reports failures in retCode and retMsg.
+type v5WebsocketTradeAck struct {
+	Op      V5WebsocketTradeTopic `json:"op"`
+	RetCode int                   `json:"retCode"`
+	RetMsg  string                `json:"retMsg"`
+}
 
-	if authStatus, ok := parsedData["success"].(bool); ok {
-		if !authStatus {
-			return "", errors.New("auth failed: " + parsedData["ret_msg"].(string))
-		}
+func (r v5WebsocketTradeAck) err() error {
+	if r.RetCode == 0 {
+		return nil
 	}
-	return "", nil
+	return &ErrorResponse{RetCode: r.RetCode, RetMsg: r.RetMsg}
 }
 
 // Login : Apply for authentication when establishing a connection.
@@ -137,15 +163,21 @@ func (s *V5WebsocketTradeService) Run() error {
 		return err
 	}
 
-	topic, err := s.judgeTopic(message)
-	if err != nil {
+	var ack v5WebsocketTradeAck
+	if err := json.Unmarshal(message, &ack); err != nil {
 		return err
 	}
-	switch topic {
+	switch ack.Op {
+	case V5WebsocketTradeTopicAuth:
+		if err := ack.err(); err != nil {
+			return fmt.Errorf("auth failed: %w", err)
+		}
 	case V5WebsocketTradeTopicPong:
 		if err := s.connection.PongHandler()("pong"); err != nil {
 			return fmt.Errorf("pong: %w", err)
 		}
+	default:
+		return s.handleResponse(message)
 	}
 	return nil
 }

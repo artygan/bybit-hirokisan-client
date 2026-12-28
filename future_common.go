@@ -9,6 +9,8 @@ import (
 )
 
 // FutureCommonService :
+//
+// Deprecated: this is a previous generation of the API. Use the services of V5().
 type FutureCommonService struct {
 	client *Client
 }

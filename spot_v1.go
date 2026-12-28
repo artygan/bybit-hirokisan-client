@@ -10,6 +10,8 @@ import (
 )
 
 // SpotV1ServiceI :
+//
+// Deprecated: this is a previous generation of the API. Use the services of V5().
 type SpotV1ServiceI interface {
 	// Market Data Endpoints
 	SpotSymbols() (*SpotSymbolsResponse, error)
@@ -36,6 +38,8 @@ type SpotV1ServiceI interface {
 }
 
 // SpotV1Service :
+//
+// Deprecated: this is a previous generation of the API. Use the services of V5().
 type SpotV1Service struct {
 	client *Client
 }

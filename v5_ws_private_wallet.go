@@ -61,17 +61,22 @@ type V5WebsocketPrivateWalletResponse struct {
 
 // V5WebsocketPrivateWalletData :
 type V5WebsocketPrivateWalletData struct {
-	AccountIMRate          string                         `json:"accountIMRate"`
-	AccountMMRate          string                         `json:"accountMMRate"`
-	TotalEquity            string                         `json:"totalEquity"`
-	TotalWalletBalance     string                         `json:"totalWalletBalance"`
-	TotalMarginBalance     string                         `json:"totalMarginBalance"`
-	TotalAvailableBalance  string                         `json:"totalAvailableBalance"`
-	TotalPerpUPL           string                         `json:"totalPerpUPL"`
-	TotalInitialMargin     string                         `json:"totalInitialMargin"`
-	TotalMaintenanceMargin string                         `json:"totalMaintenanceMargin"`
-	AccountType            AccountTypeV5                  `json:"accountType"`
-	Coins                  []V5WebsocketPrivateWalletCoin `json:"coin"`
+	AccountIMRate              string                         `json:"accountIMRate"`
+	AccountMMRate              string                         `json:"accountMMRate"`
+	TotalEquity                string                         `json:"totalEquity"`
+	TotalWalletBalance         string                         `json:"totalWalletBalance"`
+	TotalMarginBalance         string                         `json:"totalMarginBalance"`
+	TotalAvailableBalance      string                         `json:"totalAvailableBalance"`
+	TotalPerpUPL               string                         `json:"totalPerpUPL"`
+	TotalInitialMargin         string                         `json:"totalInitialMargin"`
+	TotalMaintenanceMargin     string                         `json:"totalMaintenanceMargin"`
+	AccountType                AccountTypeV5                  `json:"accountType"`
+	Coins                      []V5WebsocketPrivateWalletCoin `json:"coin"`
+	AccountIMRateByMp          string                         `json:"accountIMRateByMp"`
+	AccountMMRateByMp          string                         `json:"accountMMRateByMp"`
+	TotalInitialMarginByMp     string                         `json:"totalInitialMarginByMp"`
+	TotalMaintenanceMarginByMp string                         `json:"totalMaintenanceMarginByMp"`
+	AccountLTV                 string                         `json:"accountLTV"`
 }
 
 // V5WebsocketPrivateWalletCoin :
@@ -89,6 +94,14 @@ type V5WebsocketPrivateWalletCoin struct {
 	TotalPositionMM     string `json:"totalPositionMM"`
 	UnrealisedPnl       string `json:"unrealisedPnl"`
 	CumRealisedPnl      string `json:"cumRealisedPnl"`
+	Locked              string `json:"locked"`
+	SpotHedgingQuantity string `json:"spotHedgingQty"`
+	Bonus               string `json:"bonus"`
+	CollateralSwitch    bool   `json:"collateralSwitch"`
+	MarginCollateral    bool   `json:"marginCollateral"`
+	ColRes              string `json:"colRes"`
+	SpotBorrow          string `json:"spotBorrow"`
+	Free                string `json:"free"`
 }
 
 // Key :

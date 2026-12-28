@@ -16,14 +16,16 @@ func TestWebsocketV5Public_Trade(t *testing.T) {
 		"ts":    1672304486868,
 		"data": []map[string]interface{}{
 			{
-				"T":  1672304486865,
-				"s":  "BTCUSDT",
-				"S":  "Buy",
-				"v":  "0.001",
-				"p":  "16578.50",
-				"L":  "PlusTick",
-				"i":  "20f43950-d8dd-5b31-9112-a178eb6023af",
-				"BT": false,
+				"T":   1672304486865,
+				"s":   "BTCUSDT",
+				"S":   "Buy",
+				"v":   "0.001",
+				"p":   "16578.50",
+				"L":   "PlusTick",
+				"i":   "20f43950-d8dd-5b31-9112-a178eb6023af",
+				"BT":  false,
+				"RPI": true,
+				"seq": 1783284617,
 			},
 		},
 	}
@@ -50,6 +52,7 @@ func TestWebsocketV5Public_Trade(t *testing.T) {
 			},
 			func(response V5WebsocketPublicTradeResponse) error {
 				assert.Equal(t, respBody["topic"], response.Topic)
+				testhelper.Compare(t, respBody["data"], response.Data)
 				return nil
 			},
 		)

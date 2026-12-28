@@ -218,3 +218,88 @@ func TestCancelAllOrders(t *testing.T) {
 		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
 	}
 }
+
+func TestBatchOrders(t *testing.T) {
+	client := bybit.NewTestClient().WithAuthFromEnv()
+	category := bybit.CategoryV5Linear
+	symbol := bybit.SymbolV5BTCUSDT
+
+	created, err := client.V5().Order().BatchCreateOrder(bybit.V5BatchCreateOrderParam{
+		Category: category,
+		Request: []bybit.V5BatchCreateOrderItem{
+			{Symbol: symbol, Side: bybit.SideBuy, OrderType: bybit.OrderTypeLimit, Qty: "0.01", Price: testhelper.Ptr("10000")},
+			{Symbol: symbol, Side: bybit.SideBuy, OrderType: bybit.OrderTypeLimit, Qty: "0.01", Price: testhelper.Ptr("9000")},
+		},
+	})
+	require.NoError(t, err)
+	require.NoError(t, created.RetExtInfo.Err())
+	require.Len(t, created.Result.List, 2)
+	{
+		goldenFilename := "./testdata/v5-batch-create-order.json"
+		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(created.Result))
+		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(created.Result))
+	}
+
+	amended, err := client.V5().Order().BatchAmendOrder(bybit.V5BatchAmendOrderParam{
+		Category: category,
+		Request: []bybit.V5BatchAmendOrderItem{
+			{Symbol: symbol, OrderID: &created.Result.List[0].OrderID, Price: testhelper.Ptr("8000")},
+			{Symbol: symbol, OrderID: &created.Result.List[1].OrderID, Price: testhelper.Ptr("7000")},
+		},
+	})
+	require.NoError(t, err)
+	require.NoError(t, amended.RetExtInfo.Err())
+	{
+		goldenFilename := "./testdata/v5-batch-amend-order.json"
+		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(amended.Result))
+		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(amended.Result))
+	}
+
+	cancelled, err := client.V5().Order().BatchCancelOrder(bybit.V5BatchCancelOrderParam{
+		Category: category,
+		Request: []bybit.V5BatchCancelOrderItem{
+			{Symbol: symbol, OrderID: &created.Result.List[0].OrderID},
+			{Symbol: symbol, OrderID: &created.Result.List[1].OrderID},
+		},
+	})
+	require.NoError(t, err)
+	require.NoError(t, cancelled.RetExtInfo.Err())
+	{
+		goldenFilename := "./testdata/v5-batch-cancel-order.json"
+		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(cancelled.Result))
+		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(cancelled.Result))
+	}
+}
+
+func TestPreCheckOrder(t *testing.T) {
+	client := bybit.NewTestClient().WithAuthFromEnv()
+	res, err := client.V5().Order().PreCheckOrder(bybit.V5CreateOrderParam{
+		Category:  bybit.CategoryV5Linear,
+		Symbol:    bybit.SymbolV5BTCUSDT,
+		Side:      bybit.SideBuy,
+		OrderType: bybit.OrderTypeLimit,
+		Qty:       "0.01",
+		Price:     testhelper.Ptr("10000"),
+	})
+	require.NoError(t, err)
+	{
+		goldenFilename := "./testdata/v5-pre-check-order.json"
+		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+	}
+}
+
+func TestGetSpotBorrowQuota(t *testing.T) {
+	client := bybit.NewTestClient().WithAuthFromEnv()
+	res, err := client.V5().Order().GetSpotBorrowQuota(bybit.V5GetSpotBorrowQuotaParam{
+		Category: bybit.CategoryV5Spot,
+		Symbol:   bybit.SymbolV5BTCUSDT,
+		Side:     bybit.SideBuy,
+	})
+	require.NoError(t, err)
+	{
+		goldenFilename := "./testdata/v5-get-spot-borrow-quota.json"
+		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+	}
+}

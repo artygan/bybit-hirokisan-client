@@ -1,6 +1,8 @@
 package bybit
 
 // DerivativeContractServiceI :
+//
+// Deprecated: this is a previous generation of the API. Use the services of V5().
 type DerivativeContractServiceI interface {
 	// Market Data Endpoints
 	DerivativesOrderBook(DerivativesOrderBookParam) (*DerivativesOrderBookResponse, error)
@@ -14,6 +16,8 @@ type DerivativeContractServiceI interface {
 }
 
 // DerivativeContractService :
+//
+// Deprecated: this is a previous generation of the API. Use the services of V5().
 type DerivativeContractService struct {
 	client *Client
 

@@ -36,12 +36,17 @@ type WebSocketClient struct {
 	baseURL string
 	key     string
 	secret  string
-	
+
 	// RSA signing support
 	useRSA     bool
 	privateKey *rsa.PrivateKey
-	
-	dialer  *websocket.Dialer
+
+	dialer *websocket.Dialer
+
+	// V5 only
+	referer       string
+	recvWindow    time.Duration
+	maxActiveTime time.Duration
 }
 
 func (c *WebSocketClient) debugf(format string, v ...interface{}) {
@@ -87,13 +92,13 @@ func (c *WebSocketClient) WithAuth(key string, secret string) *WebSocketClient {
 func (c *WebSocketClient) WithAuthRSA(key string, privateKeyPEM string) *WebSocketClient {
 	c.key = key
 	c.useRSA = true
-	
+
 	// Parse the private key
 	block, _ := pem.Decode([]byte(privateKeyPEM))
 	if block == nil {
 		panic("failed to parse PEM block containing the private key")
 	}
-	
+
 	privateKey, err := x509.ParsePKCS1PrivateKey(block.Bytes)
 	if err != nil {
 		// Try PKCS8 format if PKCS1 fails
@@ -107,9 +112,9 @@ func (c *WebSocketClient) WithAuthRSA(key string, privateKeyPEM string) *WebSock
 			panic("not an RSA private key")
 		}
 	}
-	
+
 	c.privateKey = privateKey
-	
+
 	return c
 }
 
@@ -127,8 +132,33 @@ func (c *WebSocketClient) WithDialer(dialer *websocket.Dialer) *WebSocketClient 
 	return c
 }
 
+// WithReferer sets the referer identifier of an API broker for the V5 trade channel.
+func (c *WebSocketClient) WithReferer(referer string) *WebSocketClient {
+	c.referer = referer
+
+	return c
+}
+
+// WithRecvWindow sets how long an order request of the V5 trade channel is valid. The default is 8 seconds.
+func (c *WebSocketClient) WithRecvWindow(recvWindow time.Duration) *WebSocketClient {
+	c.recvWindow = recvWindow
+
+	return c
+}
+
+// WithMaxActiveTime sets when Bybit closes an idle connection of the V5 private and trade channels: from 30 seconds
+// to 10 minutes, which is the default. The precision is about 30 seconds.
+func (c *WebSocketClient) WithMaxActiveTime(maxActiveTime time.Duration) *WebSocketClient {
+	c.maxActiveTime = maxActiveTime
+
+	return c
+}
+
 // hasAuth : check has auth key and secret
 func (c *WebSocketClient) hasAuth() bool {
+	if c.useRSA {
+		return c.key != "" && c.privateKey != nil
+	}
 	return c.key != "" && c.secret != ""
 }
 
@@ -139,7 +169,7 @@ func (c *WebSocketClient) buildAuthParam() ([]byte, error) {
 
 	expires := time.Now().Unix()*1000 + 10000
 	req := fmt.Sprintf("GET/realtime%d", expires)
-	
+
 	var signature string
 	if c.useRSA {
 		// For RSA signatures
@@ -157,7 +187,7 @@ func (c *WebSocketClient) buildAuthParam() ([]byte, error) {
 		}
 		signature = hex.EncodeToString(s.Sum(nil))
 	}
-	
+
 	param := struct {
 		Op   string        `json:"op"`
 		Args []interface{} `json:"args"`

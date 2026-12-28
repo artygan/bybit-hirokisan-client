@@ -7,10 +7,14 @@ type V5ServiceI interface {
 	Position() V5PositionServiceI
 	Execution() V5ExecutionServiceI
 	Account() V5AccountServiceI
+	// Deprecated: Bybit removed leveraged tokens on 2025-07-04, there is no replacement.
 	SpotLeverageToken() V5SpotLeverageTokenServiceI
 	SpotMarginTrade() V5SpotMarginTradeServiceI
 	Asset() V5AssetServiceI
 	User() V5UserServiceI
+	RateLimit() V5RateLimitServiceI
+	Announcement() V5AnnouncementServiceI
+	PreUpgrade() V5PreUpgradeServiceI
 }
 
 // V5Service :
@@ -44,6 +48,8 @@ func (s *V5Service) Account() V5AccountServiceI {
 }
 
 // SpotLeverageToken :
+//
+// Deprecated: Bybit removed leveraged tokens on 2025-07-04, there is no replacement.
 func (s *V5Service) SpotLeverageToken() V5SpotLeverageTokenServiceI {
 	return &V5SpotLeverageTokenService{s.client}
 }
@@ -61,6 +67,21 @@ func (s *V5Service) Asset() V5AssetServiceI {
 // User :
 func (s *V5Service) User() V5UserServiceI {
 	return &V5UserService{s.client}
+}
+
+// RateLimit :
+func (s *V5Service) RateLimit() V5RateLimitServiceI {
+	return &V5RateLimitService{s.client}
+}
+
+// Announcement :
+func (s *V5Service) Announcement() V5AnnouncementServiceI {
+	return &V5AnnouncementService{s.client}
+}
+
+// PreUpgrade :
+func (s *V5Service) PreUpgrade() V5PreUpgradeServiceI {
+	return &V5PreUpgradeService{s.client}
 }
 
 // V5 :

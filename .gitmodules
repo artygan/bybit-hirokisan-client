@@ -1,0 +1,5 @@
+[submodule "docs/bybit"]
+	path = docs/bybit
+	url = https://github.com/bybit-exchange/docs.git
+	branch = master
+	shallow = true

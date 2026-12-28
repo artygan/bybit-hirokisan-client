@@ -31,6 +31,7 @@ func TestWebsocketV5Public_OrderBook(t *testing.T) {
 			"u":   642570,
 			"seq": 7995099758,
 		},
+		"cts": 1677322353679,
 	}
 	bytesBody, err := json.Marshal(respBody)
 	require.NoError(t, err)
@@ -56,6 +57,7 @@ func TestWebsocketV5Public_OrderBook(t *testing.T) {
 			},
 			func(response V5WebsocketPublicOrderBookResponse) error {
 				assert.Equal(t, respBody["topic"], response.Topic)
+				assert.EqualValues(t, respBody["cts"], response.MatchingEngineTimestamp)
 				return nil
 			},
 		)

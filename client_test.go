@@ -194,3 +194,37 @@ func TestClient(t *testing.T) {
 		assert.ErrorIs(t, gotErr, bybit.ErrPathNotFound)
 	})
 }
+
+func TestClient_HTTPError(t *testing.T) {
+	const path = "/test"
+
+	for _, tt := range []struct {
+		name   string
+		status int
+		want   error
+	}{
+		{name: "bad request", status: http.StatusBadRequest, want: bybit.ErrBadRequest},
+		{name: "unauthorized", status: http.StatusUnauthorized, want: bybit.ErrInvalidRequest},
+		{name: "forbidden", status: http.StatusForbidden, want: bybit.ErrForbiddenRequest},
+		{name: "not found", status: http.StatusNotFound, want: bybit.ErrPathNotFound},
+		{name: "other status", status: http.StatusBadGateway},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			server, teardown := testhelper.NewServer(
+				testhelper.WithHandlerOption(path, http.MethodGet, tt.status, []byte("reason from the server")),
+			)
+			defer teardown()
+
+			req, err := http.NewRequest(http.MethodGet, server.URL+path, nil)
+			require.NoError(t, err)
+
+			var got interface{}
+			err = bybit.NewTestClient().WithBaseURL(server.URL).Request(req, &got)
+			require.Error(t, err)
+			if tt.want != nil {
+				assert.ErrorIs(t, err, tt.want)
+			}
+			assert.Contains(t, err.Error(), "reason from the server")
+		})
+	}
+}

@@ -9,6 +9,8 @@ import (
 )
 
 // FutureUSDTPerpetualServiceI :
+//
+// Deprecated: this is a previous generation of the API. Use the services of V5().
 type FutureUSDTPerpetualServiceI interface {
 	// Market Data Endpoints
 	OrderBook(SymbolFuture) (*OrderBookResponse, error)
@@ -43,6 +45,8 @@ type FutureUSDTPerpetualServiceI interface {
 }
 
 // FutureUSDTPerpetualService :
+//
+// Deprecated: this is a previous generation of the API. Use the services of V5().
 type FutureUSDTPerpetualService struct {
 	client *Client
 

@@ -1,0 +1,55 @@
+{
+  "indexName": "1000BTTUSDT",
+  "lastPrice": "0.0003971",
+  "updateTime": "1798481488292",
+  "components": [
+    {
+      "exchange": "Bitget",
+      "spotPair": "BTTUSDT",
+      "equivalentPrice": "0.0003936",
+      "multiplier": "1000",
+      "price": "0.0003936",
+      "weight": "0.0313"
+    },
+    {
+      "exchange": "Mexc",
+      "spotPair": "BTTUSDT",
+      "equivalentPrice": "0.0003955",
+      "multiplier": "1000",
+      "price": "0.0003955",
+      "weight": "0.1037"
+    },
+    {
+      "exchange": "GateIO",
+      "spotPair": "BTT_USDT",
+      "equivalentPrice": "0.0003941",
+      "multiplier": "1000",
+      "price": "0.0003941",
+      "weight": "0.1157"
+    },
+    {
+      "exchange": "Binance",
+      "spotPair": "BTTCUSDT",
+      "equivalentPrice": "0.0004",
+      "multiplier": "1000",
+      "price": "0.0004",
+      "weight": "0.4151"
+    },
+    {
+      "exchange": "Bybit",
+      "spotPair": "BTTUSDT",
+      "equivalentPrice": "0.0003953",
+      "multiplier": "1000",
+      "price": "0.0003953",
+      "weight": "0.3306"
+    },
+    {
+      "exchange": "KuCoin",
+      "spotPair": "BTT-USDT",
+      "equivalentPrice": "0.0003921",
+      "multiplier": "1000",
+      "price": "0.0003921",
+      "weight": "0.0036"
+    }
+  ]
+}

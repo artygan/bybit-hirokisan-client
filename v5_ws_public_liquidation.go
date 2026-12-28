@@ -10,6 +10,8 @@ import (
 )
 
 // SubscribeLiquidation :
+//
+// Deprecated: Bybit switched the liquidation topic off on 2025-09-11. Use SubscribeAllLiquidation.
 func (s *V5WebsocketPublicService) SubscribeLiquidation(
 	key V5WebsocketPublicLiquidationParamKey,
 	f func(V5WebsocketPublicLiquidationResponse) error,
@@ -52,6 +54,8 @@ func (s *V5WebsocketPublicService) SubscribeLiquidation(
 }
 
 // V5WebsocketPublicLiquidationParamKey :
+//
+// Deprecated: use V5WebsocketPublicAllLiquidationParamKey.
 type V5WebsocketPublicLiquidationParamKey struct {
 	Symbol SymbolV5
 }
@@ -62,6 +66,8 @@ func (k *V5WebsocketPublicLiquidationParamKey) Topic() string {
 }
 
 // V5WebsocketPublicLiquidationResponse :
+//
+// Deprecated: use V5WebsocketPublicAllLiquidationResponse.
 type V5WebsocketPublicLiquidationResponse struct {
 	Topic     string                           `json:"topic"`
 	Type      string                           `json:"type"`

@@ -66,6 +66,8 @@ const (
 	OrderStatusPartiallyFilled = OrderStatus("PartiallyFilled")
 	// OrderStatusFilled :
 	OrderStatusFilled = OrderStatus("Filled")
+	// OrderStatusPartiallyFilledCanceled : spot only
+	OrderStatusPartiallyFilledCanceled = OrderStatus("PartiallyFilledCanceled")
 	// OrderStatusCancelled :
 	OrderStatusCancelled = OrderStatus("Cancelled")
 	// OrderStatusPendingCancel :
@@ -103,6 +105,18 @@ const (
 	TimeInForceFillOrKill = TimeInForce("FillOrKill")
 	// TimeInForcePostOnly :
 	TimeInForcePostOnly = TimeInForce("PostOnly")
+
+	// Values of the V5 API. GoodTillCancel, ImmediateOrCancel and FillOrKill above are
+	// what the previous API generations use.
+
+	// TimeInForceGTC : GoodTillCancel for V5
+	TimeInForceGTC = TimeInForce("GTC")
+	// TimeInForceIOC : ImmediateOrCancel for V5
+	TimeInForceIOC = TimeInForce("IOC")
+	// TimeInForceFOK : FillOrKill for V5
+	TimeInForceFOK = TimeInForce("FOK")
+	// TimeInForceRPI : Retail Price Improvement, V5 only
+	TimeInForceRPI = TimeInForce("RPI")
 )
 
 // Interval :

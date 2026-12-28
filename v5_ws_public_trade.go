@@ -67,18 +67,25 @@ type V5WebsocketPublicTradeResponse struct {
 	Type      string                       `json:"type"`
 	TimeStamp int64                        `json:"ts"`
 	Data      []V5WebsocketPublicTradeData `json:"data"`
+	ID        string                       `json:"id,omitempty"` // option only
 }
 
 // V5WebsocketPublicTradeData :
 type V5WebsocketPublicTradeData struct {
-	Timestamp  uint64   `json:"T"`  // The timestamp (ms) that the order is filled
-	Symbol     SymbolV5 `json:"s"`  // Symbol name
-	Side       Side     `json:"S"`  // Side of taker. Buy,Sell
-	Value      string   `json:"v"`  // Trade size
-	Trade      string   `json:"p"`  // Trade price
-	Direction  string   `json:"L"`  // Direction of price change. Unique field for future
-	ID         string   `json:"i"`  // Trade ID
-	BlockTrade bool     `json:"BT"` // Whether it is a block trade order or not
+	Timestamp  uint64   `json:"T"`             // The timestamp (ms) that the order is filled
+	Symbol     SymbolV5 `json:"s"`             // Symbol name
+	Side       Side     `json:"S"`             // Side of taker. Buy,Sell
+	Value      string   `json:"v"`             // Trade size
+	Trade      string   `json:"p"`             // Trade price
+	Direction  string   `json:"L"`             // Direction of price change. Unique field for future
+	ID         string   `json:"i"`             // Trade ID
+	BlockTrade bool     `json:"BT"`            // Whether it is a block trade order or not
+	IsRPITrade bool     `json:"RPI"`           // Whether it is a RPI trade or not
+	Seq        int64    `json:"seq"`           // Cross sequence
+	MarkPrice  string   `json:"mP,omitempty"`  // option only
+	IndexPrice string   `json:"iP,omitempty"`  // option only
+	MarkIv     string   `json:"mIv,omitempty"` // option only
+	Iv         string   `json:"iv,omitempty"`  // option only
 }
 
 // Key :

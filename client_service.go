@@ -1,12 +1,16 @@
 package bybit
 
 // SpotServiceI :
+//
+// Deprecated: this is a previous generation of the API. Use the services of V5().
 type SpotServiceI interface {
 	V1() SpotV1ServiceI
 	V3() *SpotV3Service
 }
 
 // SpotService :
+//
+// Deprecated: this is a previous generation of the API. Use the services of V5().
 type SpotService struct {
 	client *Client
 }
@@ -22,16 +26,20 @@ func (s *SpotService) V3() *SpotV3Service {
 }
 
 // Spot :
+//
+// Deprecated: this is a previous generation of the API. Use the services of V5().
 func (c *Client) Spot() SpotServiceI {
 	return &SpotService{c}
 }
 
 // NewTimeService :
 func (c *Client) NewTimeService() TimeServiceI {
-	return &TimeService{c}
+	return &TimeService{c.withCheckResponseBody(checkV5ResponseBody)}
 }
 
 // FutureServiceI :
+//
+// Deprecated: this is a previous generation of the API. Use the services of V5().
 type FutureServiceI interface {
 	InversePerpetual() FutureInversePerpetualServiceI
 	USDTPerpetual() FutureUSDTPerpetualServiceI
@@ -39,6 +47,8 @@ type FutureServiceI interface {
 }
 
 // FutureService :
+//
+// Deprecated: this is a previous generation of the API. Use the services of V5().
 type FutureService struct {
 	client *Client
 }
@@ -68,17 +78,23 @@ func (s *FutureService) InverseFuture() FutureInverseFutureServiceI {
 }
 
 // Future :
+//
+// Deprecated: this is a previous generation of the API. Use the services of V5().
 func (c *Client) Future() FutureServiceI {
 	return &FutureService{c}
 }
 
 // DerivativeServiceI :
+//
+// Deprecated: this is a previous generation of the API. Use the services of V5().
 type DerivativeServiceI interface {
 	UnifiedMargin() DerivativeUnifiedMarginServiceI
 	Contract() DerivativeContractServiceI
 }
 
 // DerivativeService :
+//
+// Deprecated: this is a previous generation of the API. Use the services of V5().
 type DerivativeService struct {
 	client *Client
 }
@@ -100,6 +116,8 @@ func (s *DerivativeService) Contract() DerivativeContractServiceI {
 }
 
 // Derivative :
+//
+// Deprecated: this is a previous generation of the API. Use the services of V5().
 func (c *Client) Derivative() DerivativeServiceI {
 	return &DerivativeService{c.withCheckResponseBody(checkV3ResponseBody)}
 }

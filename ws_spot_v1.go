@@ -5,6 +5,8 @@ import (
 )
 
 // SpotWebsocketV1Service :
+//
+// Deprecated: this is a previous generation of the API. Use the services of V5().
 type SpotWebsocketV1Service struct {
 	client *WebSocketClient
 }
