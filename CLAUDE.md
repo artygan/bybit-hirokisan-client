@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Go client library for the Bybit V5 REST and WebSocket APIs. This checkout is a fork (`artygan/bybit-hirokisan-client`), but the module path is still `github.com/hirokisan/bybit/v2` — keep it in imports.
+Go client library for the Bybit V5 REST and WebSocket APIs. This is a fork of `hirokisan/bybit` with its own module path, `github.com/artygan/bybit-hirokisan-client/v2`; the package name is still `bybit`.
 
 ## Commands
 

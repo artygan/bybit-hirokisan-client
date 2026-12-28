@@ -5,8 +5,8 @@ package integrationtestwsv5
 import (
 	"testing"
 
-	"github.com/hirokisan/bybit/v2"
-	"github.com/hirokisan/bybit/v2/integrationtest-ws/testhelper"
+	"github.com/artygan/bybit-hirokisan-client/v2"
+	"github.com/artygan/bybit-hirokisan-client/v2/integrationtest-ws/testhelper"
 	"github.com/stretchr/testify/require"
 )
 

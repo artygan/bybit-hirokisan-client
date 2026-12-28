@@ -5,8 +5,8 @@ package integrationtestv5spotmargintrade
 import (
 	"testing"
 
-	"github.com/hirokisan/bybit/v2"
-	"github.com/hirokisan/bybit/v2/integrationtest/testhelper"
+	"github.com/artygan/bybit-hirokisan-client/v2"
+	"github.com/artygan/bybit-hirokisan-client/v2/integrationtest/testhelper"
 	"github.com/stretchr/testify/require"
 )
 

@@ -1,6 +1,6 @@
-[![Go Report Card](https://goreportcard.com/badge/github.com/hirokisan/bybit)](https://goreportcard.com/report/github.com/hirokisan/bybit)
-[![golangci-lint](https://github.com/hirokisan/bybit/actions/workflows/golangci-lint.yml/badge.svg)](https://github.com/hirokisan/bybit/actions/workflows/golangci-lint.yml)
-[![test](https://github.com/hirokisan/bybit/actions/workflows/test.yml/badge.svg)](https://github.com/hirokisan/bybit/actions/workflows/test.yml)
+[![Go Report Card](https://goreportcard.com/badge/github.com/artygan/bybit-hirokisan-client)](https://goreportcard.com/report/github.com/artygan/bybit-hirokisan-client)
+[![golangci-lint](https://github.com/artygan/bybit-hirokisan-client/actions/workflows/golangci-lint.yml/badge.svg)](https://github.com/artygan/bybit-hirokisan-client/actions/workflows/golangci-lint.yml)
+[![test](https://github.com/artygan/bybit-hirokisan-client/actions/workflows/test.yml/badge.svg)](https://github.com/artygan/bybit-hirokisan-client/actions/workflows/test.yml)
 
 # bybit
 
@@ -11,7 +11,7 @@ bybit is a bybit client for the Go programming language.
 ### REST API
 
 ```golang
-import "github.com/hirokisan/bybit/v2"
+import "github.com/artygan/bybit-hirokisan-client/v2"
 
 client := bybit.NewClient().WithAuth("your api key", "your api secret")
 res, err := client.V5().Account().GetWalletBalance(bybit.AccountTypeV5UNIFIED, nil)
@@ -41,7 +41,7 @@ A cancelled or timed out request may still have reached Bybit. After such an err
 By default the clients use the mainnet hosts `api.bybit.com` and `stream.bybit.com`. An account of a regional site works only with the hosts of that site. Select them with `WithBaseURL`:
 
 ```golang
-import "github.com/hirokisan/bybit/v2"
+import "github.com/artygan/bybit-hirokisan-client/v2"
 
 client := bybit.NewClient().WithBaseURL(bybit.KazakhstanBaseURL).WithAuth("your api key", "your api secret")
 wsClient := bybit.NewWebsocketClient().WithBaseURL(bybit.KazakhstanWebsocketBaseURL).WithAuth("your api key", "your api secret")
@@ -64,7 +64,7 @@ wsClient := bybit.NewWebsocketClient().WithBaseURL(bybit.KazakhstanWebsocketBase
 
 Public topics
 ```golang
-import "github.com/hirokisan/bybit/v2"
+import "github.com/artygan/bybit-hirokisan-client/v2"
 
 wsClient := bybit.NewWebsocketClient()
 svc, err := wsClient.V5().Public(bybit.CategoryV5Linear)
@@ -85,7 +85,7 @@ err = svc.Start(context.Background(), func(isWebsocketClosed bool, err error) {
 
 Several connections together
 ```golang
-import "github.com/hirokisan/bybit/v2"
+import "github.com/artygan/bybit-hirokisan-client/v2"
 
 wsClient := bybit.NewWebsocketClient()
 
@@ -111,7 +111,7 @@ wsClient.Start(context.Background(), executors)
 
 Private topics
 ```golang
-import "github.com/hirokisan/bybit/v2"
+import "github.com/artygan/bybit-hirokisan-client/v2"
 
 wsClient := bybit.NewWebsocketClient().WithBaseURL(bybit.TestWebsocketBaseURL).WithAuth("key", "secret")
 svc, err := wsClient.V5().Private()
@@ -146,7 +146,7 @@ if err != nil {
 
 Order entry
 ```golang
-import "github.com/hirokisan/bybit/v2"
+import "github.com/artygan/bybit-hirokisan-client/v2"
 
 wsClient := bybit.NewWebsocketClient().WithAuth("key", "secret")
 svc, err := wsClient.V5().Trade()

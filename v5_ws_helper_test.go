@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/artygan/bybit-hirokisan-client/v2/testhelper"
 	"github.com/gorilla/websocket"
-	"github.com/hirokisan/bybit/v2/testhelper"
 	"github.com/stretchr/testify/require"
 )
 
