@@ -24,6 +24,7 @@ func TestV5Public_OrderBook(t *testing.T) {
 			goldenFilename := "./testdata/public-v5-orderbook.json"
 			testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(response))
 			testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(response))
+
 			return nil
 		},
 	)
@@ -46,6 +47,7 @@ func TestV5Public_Kline(t *testing.T) {
 			goldenFilename := "./testdata/public-v5-kline.json"
 			testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(response))
 			testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(response))
+
 			return nil
 		},
 	)
@@ -68,6 +70,7 @@ func TestV5Public_Ticker(t *testing.T) {
 				goldenFilename := "./testdata/public-v5-ticker-inverse.json"
 				testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(response))
 				testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(response))
+
 				return nil
 			},
 		)
@@ -86,6 +89,7 @@ func TestV5Public_Ticker(t *testing.T) {
 				goldenFilename := "./testdata/public-v5-ticker-option.json"
 				testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(response))
 				testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(response))
+
 				return nil
 			},
 		)
@@ -104,6 +108,7 @@ func TestV5Public_Ticker(t *testing.T) {
 				goldenFilename := "./testdata/public-v5-ticker-spot.json"
 				testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(response))
 				testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(response))
+
 				return nil
 			},
 		)
@@ -120,6 +125,7 @@ func runUntil(t *testing.T, svc bybit.V5WebsocketPublicServiceI, called *bool) {
 	for i := 0; i < 10 && !*called; i++ {
 		require.NoError(t, svc.Run())
 	}
+
 	require.True(t, *called, "no message of the topic")
 }
 
@@ -128,6 +134,7 @@ func TestV5Public_FullOrderBook(t *testing.T) {
 	require.NoError(t, err)
 
 	var called bool
+
 	_, err = svc.SubscribeFullOrderBook(
 		bybit.V5WebsocketPublicFullOrderBookParamKey{Symbol: bybit.SymbolV5BTCUSDT},
 		func(response bybit.V5WebsocketPublicFullOrderBookResponse) error {
@@ -135,6 +142,7 @@ func TestV5Public_FullOrderBook(t *testing.T) {
 			goldenFilename := "./testdata/public-v5-full-orderbook.json"
 			testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(response))
 			testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(response))
+
 			return nil
 		},
 	)
@@ -148,6 +156,7 @@ func TestV5Public_AdlAlert(t *testing.T) {
 	require.NoError(t, err)
 
 	var called bool
+
 	_, err = svc.SubscribeAdlAlert(
 		bybit.V5WebsocketPublicAdlAlertParamKey{ContractGroup: bybit.ContractGroupV5Inverse},
 		func(response bybit.V5WebsocketPublicAdlAlertResponse) error {
@@ -155,6 +164,7 @@ func TestV5Public_AdlAlert(t *testing.T) {
 			goldenFilename := "./testdata/public-v5-adl-alert.json"
 			testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(response))
 			testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(response))
+
 			return nil
 		},
 	)
@@ -168,6 +178,7 @@ func TestV5Public_Insurance(t *testing.T) {
 	require.NoError(t, err)
 
 	var called bool
+
 	_, err = svc.SubscribeInsurance(
 		bybit.V5WebsocketPublicInsuranceParamKey{ContractGroup: bybit.ContractGroupV5Inverse},
 		func(response bybit.V5WebsocketPublicInsuranceResponse) error {
@@ -175,6 +186,7 @@ func TestV5Public_Insurance(t *testing.T) {
 			goldenFilename := "./testdata/public-v5-insurance.json"
 			testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(response))
 			testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(response))
+
 			return nil
 		},
 	)
@@ -188,6 +200,7 @@ func TestV5Public_PriceLimit(t *testing.T) {
 	require.NoError(t, err)
 
 	var called bool
+
 	_, err = svc.SubscribePriceLimit(
 		bybit.V5WebsocketPublicPriceLimitParamKey{Symbol: bybit.SymbolV5BTCUSDT},
 		func(response bybit.V5WebsocketPublicPriceLimitResponse) error {
@@ -195,6 +208,7 @@ func TestV5Public_PriceLimit(t *testing.T) {
 			goldenFilename := "./testdata/public-v5-price-limit.json"
 			testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(response))
 			testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(response))
+
 			return nil
 		},
 	)

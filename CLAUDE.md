@@ -39,7 +39,7 @@ make test-spec BYBIT_TEST_METHOD=TestGetKline
 make test BYBIT_TEST_UPDATED=true                    # rewrite testdata/*.json golden files
 ```
 
-After changing exported names, compile-check them without network access: `go vet -tags=integrationtestv5market ./...` (the tag is in the first line of each test file).
+After changing exported names, compile-check them without network access: `go vet -tags=integrationtestv5market ./...` (the tag is in the first line of each test file). `make lint` covers them too: add the tag of a new directory to `run.build-tags` in `.golangci.yml`.
 
 ## Architecture
 

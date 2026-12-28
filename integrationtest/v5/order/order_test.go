@@ -34,6 +34,7 @@ func TestAmendOrder(t *testing.T) {
 
 	category := bybit.CategoryV5Linear
 	symbol := bybit.SymbolV5BTCUSDT
+
 	var orderID string
 	{
 		{
@@ -47,6 +48,7 @@ func TestAmendOrder(t *testing.T) {
 				Price:     &price,
 			})
 			require.NoError(t, err)
+
 			orderID = res.Result.OrderID
 		}
 	}
@@ -66,6 +68,7 @@ func TestAmendOrder(t *testing.T) {
 			testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
 			testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
 		}
+
 		amendedOrderID = res.Result.OrderID
 	}
 
@@ -81,7 +84,9 @@ func TestAmendOrder(t *testing.T) {
 
 func TestCancelOrder(t *testing.T) {
 	client := bybit.NewTestClient().WithAuthFromEnv()
+
 	var orderID string
+
 	category := bybit.CategoryV5Spot
 	symbol := bybit.SymbolV5BTCUSDT
 	{
@@ -95,6 +100,7 @@ func TestCancelOrder(t *testing.T) {
 			Price:     &price,
 		})
 		require.NoError(t, err)
+
 		orderID = res.Result.OrderID
 	}
 
@@ -113,7 +119,9 @@ func TestCancelOrder(t *testing.T) {
 
 func TestGetOpenOrders(t *testing.T) {
 	client := bybit.NewTestClient().WithAuthFromEnv()
+
 	var orderID string
+
 	category := bybit.CategoryV5Spot
 	symbol := bybit.SymbolV5BTCUSDT
 	{
@@ -127,6 +135,7 @@ func TestGetOpenOrders(t *testing.T) {
 			Price:     &price,
 		})
 		require.NoError(t, err)
+
 		orderID = res.Result.OrderID
 	}
 
@@ -153,7 +162,9 @@ func TestGetOpenOrders(t *testing.T) {
 
 func TestGetHistoryOrders(t *testing.T) {
 	client := bybit.NewTestClient().WithAuthFromEnv()
+
 	var orderID string
+
 	category := bybit.CategoryV5Spot
 	symbol := bybit.SymbolV5BTCUSDT
 	{
@@ -167,6 +178,7 @@ func TestGetHistoryOrders(t *testing.T) {
 			Price:     &price,
 		})
 		require.NoError(t, err)
+
 		orderID = res.Result.OrderID
 	}
 

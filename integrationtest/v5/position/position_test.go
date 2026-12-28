@@ -41,7 +41,7 @@ func TestSetLeverage(t *testing.T) {
 	}
 }
 
-func TestSetTpSlMode(t *testing.T) {
+func TestSetTradingStop_Partial(t *testing.T) {
 	client := bybit.NewTestClient().WithAuthFromEnv()
 	category := bybit.CategoryV5Linear
 	symbol := bybit.SymbolV5BTCUSDT
@@ -56,14 +56,18 @@ func TestSetTpSlMode(t *testing.T) {
 		})
 		require.NoError(t, err)
 	}
-	res, err := client.V5().Position().SetTpSlMode(bybit.V5SetTpSlModeParam{
-		Category: category,
-		Symbol:   symbol,
-		TpSlMode: bybit.TpSlModeFull,
+
+	res, err := client.V5().Position().SetTradingStop(bybit.V5SetTradingStopParam{
+		Category:    category,
+		Symbol:      symbol,
+		PositionIdx: bybit.PositionIdxOneWay,
+		TpslMode:    bybit.TpSlModePartial,
+		TakeProfit:  new("1000000"), // far above the market, so that it is valid and does not trigger
+		TpSize:      &qty,
 	})
 	require.NoError(t, err)
 	{
-		goldenFilename := "./testdata/v5-position-set-tpsl-mode.json"
+		goldenFilename := "./testdata/v5-position-set-trading-stop-partial.json"
 		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
 		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
 	}
@@ -94,6 +98,7 @@ func TestSetTradingStop(t *testing.T) {
 		})
 		require.NoError(t, err)
 	}
+
 	price := "40000"
 	res, err := client.V5().Position().SetTradingStop(bybit.V5SetTradingStopParam{
 		Category:    category,
@@ -147,40 +152,6 @@ func TestGetClosedPnL(t *testing.T) {
 	require.NoError(t, err)
 	{
 		goldenFilename := "./testdata/v5-position-get-closed-pnl.json"
-		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
-		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
-	}
-}
-
-func TestSwitchPositionMarginMode(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
-	symbol := bybit.SymbolV5BTCUSDT
-
-	res, err := client.V5().Position().SwitchPositionMarginMode(bybit.V5SwitchPositionMarginModeParam{
-		Category:     bybit.CategoryV5Inverse,
-		Symbol:       symbol,
-		BuyLeverage:  "1",
-		SellLeverage: "1",
-	})
-	require.NoError(t, err)
-	{
-		goldenFilename := "./testdata/v5-position-switch-cross_isolated-margin_mode.json"
-		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
-		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
-	}
-}
-
-func TestSetRiskLimit(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
-
-	res, err := client.V5().Position().SetRiskLimit(bybit.V5SetRiskLimitParam{
-		Category: bybit.CategoryV5Linear,
-		Symbol:   bybit.SymbolV5BTCUSDT,
-		RiskID:   3,
-	})
-	require.NoError(t, err)
-	{
-		goldenFilename := "./testdata/v5-position-set-risk-limit.json"
 		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
 		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
 	}

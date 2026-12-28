@@ -17,7 +17,7 @@ func TestCreateInternalTransfer(t *testing.T) {
 		Coin:            bybit.CoinBTC,
 		Amount:          "0.05",
 		FromAccountType: bybit.AccountTypeV5UNIFIED,
-		ToAccountType:   bybit.AccountTypeV5CONTRACT,
+		ToAccountType:   bybit.AccountTypeV5FUND,
 	})
 	require.NoError(t, err)
 	{

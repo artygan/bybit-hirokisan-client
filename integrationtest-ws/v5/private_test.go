@@ -23,6 +23,7 @@ func TestV5Private_Position(t *testing.T) {
 			goldenFilename := "./testdata/private-v5-position.json"
 			testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(response))
 			testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(response))
+
 			return nil
 		},
 	)
@@ -45,6 +46,7 @@ func TestV5Private_Execution(t *testing.T) {
 			goldenFilename := "./testdata/private-v5-execution.json"
 			testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(response))
 			testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(response))
+
 			return nil
 		},
 	)
@@ -65,6 +67,7 @@ func TestV5Private_Wallet(t *testing.T) {
 			goldenFilename := "./testdata/private-v5-wallet.json"
 			testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(response))
 			testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(response))
+
 			return nil
 		},
 	)

@@ -92,6 +92,19 @@ func TestBatchSetCollateralCoin(t *testing.T) {
 	}
 }
 
+func TestSetMarginMode(t *testing.T) {
+	client := bybit.NewTestClient().WithAuthFromEnv()
+	res, err := client.V5().Account().SetMarginMode(bybit.V5SetMarginModeParam{
+		MarginMode: bybit.MarginModeRegular, // the default one, the mode applies to the whole account
+	})
+	require.NoError(t, err)
+	{
+		goldenFilename := "./testdata/v5-account-set-margin-mode.json"
+		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+	}
+}
+
 func TestGetTradeBehaviour(t *testing.T) {
 	client := bybit.NewTestClient().WithAuthFromEnv()
 	res, err := client.V5().Account().GetTradeBehaviour()
