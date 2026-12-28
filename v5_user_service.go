@@ -66,10 +66,10 @@ type V5SubMember struct {
 
 // V5CreateSubUIDAPIKeyParam :
 type V5CreateSubUIDAPIKeyParam struct {
-	Subuid      int                     `json:"subuid"`
-	ReadOnly    int                     `json:"readOnly"`
-	Note        *string                 `json:"note,omitempty"`
-	Ips         *string                 `json:"ips,omitempty"`
+	Subuid      int                      `json:"subuid"`
+	ReadOnly    int                      `json:"readOnly"`
+	Note        *string                  `json:"note,omitempty"`
+	Ips         *string                  `json:"ips,omitempty"`
 	Permissions V5APIKeyPermissionsParam `json:"permissions"`
 }
 
@@ -94,11 +94,11 @@ type V5CreateSubUIDAPIKeyResponse struct {
 
 // V5CreateSubUIDAPIKeyResult :
 type V5CreateSubUIDAPIKeyResult struct {
-	ID          string `json:"id"`
-	Note        string `json:"note"`
-	APIKey      string `json:"apiKey"`
-	ReadOnly    int    `json:"readOnly"`
-	Secret      string `json:"secret"`
+	ID          string              `json:"id"`
+	Note        string              `json:"note"`
+	APIKey      string              `json:"apiKey"`
+	ReadOnly    int                 `json:"readOnly"`
+	Secret      string              `json:"secret"`
 	Permissions V5APIKeyPermissions `json:"permissions"`
 }
 

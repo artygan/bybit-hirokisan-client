@@ -36,12 +36,12 @@ type WebSocketClient struct {
 	baseURL string
 	key     string
 	secret  string
-	
+
 	// RSA signing support
 	useRSA     bool
 	privateKey *rsa.PrivateKey
-	
-	dialer  *websocket.Dialer
+
+	dialer *websocket.Dialer
 }
 
 func (c *WebSocketClient) debugf(format string, v ...interface{}) {
@@ -87,13 +87,13 @@ func (c *WebSocketClient) WithAuth(key string, secret string) *WebSocketClient {
 func (c *WebSocketClient) WithAuthRSA(key string, privateKeyPEM string) *WebSocketClient {
 	c.key = key
 	c.useRSA = true
-	
+
 	// Parse the private key
 	block, _ := pem.Decode([]byte(privateKeyPEM))
 	if block == nil {
 		panic("failed to parse PEM block containing the private key")
 	}
-	
+
 	privateKey, err := x509.ParsePKCS1PrivateKey(block.Bytes)
 	if err != nil {
 		// Try PKCS8 format if PKCS1 fails
@@ -107,9 +107,9 @@ func (c *WebSocketClient) WithAuthRSA(key string, privateKeyPEM string) *WebSock
 			panic("not an RSA private key")
 		}
 	}
-	
+
 	c.privateKey = privateKey
-	
+
 	return c
 }
 
@@ -142,7 +142,7 @@ func (c *WebSocketClient) buildAuthParam() ([]byte, error) {
 
 	expires := time.Now().Unix()*1000 + 10000
 	req := fmt.Sprintf("GET/realtime%d", expires)
-	
+
 	var signature string
 	if c.useRSA {
 		// For RSA signatures
@@ -160,7 +160,7 @@ func (c *WebSocketClient) buildAuthParam() ([]byte, error) {
 		}
 		signature = hex.EncodeToString(s.Sum(nil))
 	}
-	
+
 	param := struct {
 		Op   string        `json:"op"`
 		Args []interface{} `json:"args"`
