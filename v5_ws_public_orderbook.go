@@ -150,7 +150,7 @@ func (r *V5WebsocketPublicOrderBookResponse) Key() V5WebsocketPublicOrderBookPar
 // addParamOrderBookFunc :
 func (s *V5WebsocketPublicService) addParamOrderBookFunc(key V5WebsocketPublicOrderBookParamKey, f func(V5WebsocketPublicOrderBookResponse) error) error {
 	if _, exist := s.paramOrderBookMap[key]; exist {
-		return errors.New("already registered for this param")
+		return ErrAlreadyRegistered
 	}
 	s.paramOrderBookMap[key] = f
 	return nil
@@ -165,7 +165,7 @@ func (s *V5WebsocketPublicService) removeParamOrderBookFunc(key V5WebsocketPubli
 func (s *V5WebsocketPublicService) retrieveOrderBookFunc(key V5WebsocketPublicOrderBookParamKey) (func(V5WebsocketPublicOrderBookResponse) error, error) {
 	f, exist := s.paramOrderBookMap[key]
 	if !exist {
-		return nil, errors.New("func not found")
+		return nil, ErrFuncNotFound
 	}
 	return f, nil
 }

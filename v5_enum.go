@@ -788,8 +788,8 @@ const (
 	RejectReasonV5InvalidUserType = RejectReasonV5("EC_InvalidUserType")
 	// RejectReasonV5InvalidMirrorOid :
 	RejectReasonV5InvalidMirrorOid = RejectReasonV5("EC_InvalidMirrorOid")
-	// RejectReasonV5InvalidMirrorUid :
-	RejectReasonV5InvalidMirrorUid = RejectReasonV5("EC_InvalidMirrorUid")
+	// RejectReasonV5InvalidMirrorUID :
+	RejectReasonV5InvalidMirrorUID = RejectReasonV5("EC_InvalidMirrorUid")
 	// RejectReasonV5EcInvalidQty :
 	RejectReasonV5EcInvalidQty = RejectReasonV5("EC_EcInvalidQty")
 	// RejectReasonV5InvalidAmount :

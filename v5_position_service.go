@@ -148,11 +148,11 @@ func (s *V5PositionService) SetLeverage(param V5SetLeverageParam) (*V5SetLeverag
 
 	body, err := json.Marshal(param)
 	if err != nil {
-		return &res, fmt.Errorf("json marshal: %w", err)
+		return nil, fmt.Errorf("json marshal: %w", err)
 	}
 
 	if err := s.client.postV5JSON("/v5/position/set-leverage", body, &res); err != nil {
-		return &res, err
+		return nil, err
 	}
 
 	return &res, nil
@@ -211,11 +211,11 @@ func (s *V5PositionService) SetTradingStop(param V5SetTradingStopParam) (*V5SetT
 
 	body, err := json.Marshal(param)
 	if err != nil {
-		return &res, fmt.Errorf("json marshal: %w", err)
+		return nil, fmt.Errorf("json marshal: %w", err)
 	}
 
 	if err := s.client.postV5JSON("/v5/position/trading-stop", body, &res); err != nil {
-		return &res, err
+		return nil, err
 	}
 
 	return &res, nil
@@ -258,11 +258,11 @@ func (s *V5PositionService) SetTpSlMode(param V5SetTpSlModeParam) (*V5SetTpSlMod
 
 	body, err := json.Marshal(param)
 	if err != nil {
-		return &res, fmt.Errorf("json marshal: %w", err)
+		return nil, fmt.Errorf("json marshal: %w", err)
 	}
 
 	if err := s.client.postV5JSON("/v5/position/set-tpsl-mode", body, &res); err != nil {
-		return &res, err
+		return nil, err
 	}
 
 	return &res, nil
@@ -300,11 +300,11 @@ func (s *V5PositionService) SwitchPositionMode(param V5SwitchPositionModeParam) 
 
 	body, err := json.Marshal(param)
 	if err != nil {
-		return &res, fmt.Errorf("json marshal: %w", err)
+		return nil, fmt.Errorf("json marshal: %w", err)
 	}
 
 	if err := s.client.postV5JSON("/v5/position/switch-mode", body, &res); err != nil {
-		return &res, err
+		return nil, err
 	}
 
 	return &res, nil
@@ -413,11 +413,11 @@ func (s *V5PositionService) SwitchPositionMarginMode(param V5SwitchPositionMargi
 
 	body, err := json.Marshal(param)
 	if err != nil {
-		return &res, fmt.Errorf("json marshal: %w", err)
+		return nil, fmt.Errorf("json marshal: %w", err)
 	}
 
 	if err := s.client.postV5JSON("/v5/position/switch-isolated", body, &res); err != nil {
-		return &res, err
+		return nil, err
 	}
 
 	return &res, nil
@@ -453,11 +453,11 @@ func (s *V5PositionService) SetRiskLimit(param V5SetRiskLimitParam) (*V5SetRiskL
 
 	body, err := json.Marshal(param)
 	if err != nil {
-		return &res, fmt.Errorf("json marshal: %w", err)
+		return nil, fmt.Errorf("json marshal: %w", err)
 	}
 
 	if err := s.client.postV5JSON("/v5/position/set-risk-limit", body, &res); err != nil {
-		return &res, err
+		return nil, err
 	}
 
 	return &res, nil

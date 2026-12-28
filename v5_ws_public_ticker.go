@@ -2,7 +2,6 @@ package bybit
 
 import (
 	"encoding/json"
-	"errors"
 	"fmt"
 	"strings"
 
@@ -198,7 +197,7 @@ func (r *V5WebsocketPublicTickerResponse) Key() V5WebsocketPublicTickerParamKey 
 // addParamTickerFunc :
 func (s *V5WebsocketPublicService) addParamTickerFunc(key V5WebsocketPublicTickerParamKey, f func(V5WebsocketPublicTickerResponse) error) error {
 	if _, exist := s.paramTickerMap[key]; exist {
-		return errors.New("already registered for this key")
+		return ErrAlreadyRegistered
 	}
 	s.paramTickerMap[key] = f
 	return nil
@@ -213,7 +212,7 @@ func (s *V5WebsocketPublicService) removeParamTickerFunc(key V5WebsocketPublicTi
 func (s *V5WebsocketPublicService) retrieveTickerFunc(key V5WebsocketPublicTickerParamKey) (func(V5WebsocketPublicTickerResponse) error, error) {
 	f, exist := s.paramTickerMap[key]
 	if !exist {
-		return nil, errors.New("func not found")
+		return nil, ErrFuncNotFound
 	}
 	return f, nil
 }

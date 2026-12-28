@@ -89,3 +89,13 @@ var (
 	// 2. Category value does not match account mode
 	ErrPathNotFound = errors.New("path not found")
 )
+
+// Errors of the library itself, before or without an answer of Bybit
+var (
+	// ErrAuthRequired : a private endpoint or channel is used without the API key and secret, no request is sent
+	ErrAuthRequired = errors.New("this is private endpoint, please set api key and secret")
+	// ErrAlreadyRegistered : the WebSocket connection already has a function for this topic, unsubscribe first
+	ErrAlreadyRegistered = errors.New("already registered for this key")
+	// ErrFuncNotFound : a WebSocket message has no function, for example it arrived after unsubscribe
+	ErrFuncNotFound = errors.New("func not found")
+)

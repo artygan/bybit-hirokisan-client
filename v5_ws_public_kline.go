@@ -2,7 +2,6 @@ package bybit
 
 import (
 	"encoding/json"
-	"errors"
 	"fmt"
 	"strings"
 
@@ -126,7 +125,7 @@ func (r *V5WebsocketPublicKlineResponse) Key() V5WebsocketPublicKlineParamKey {
 // addParamKlineFunc :
 func (s *V5WebsocketPublicService) addParamKlineFunc(key V5WebsocketPublicKlineParamKey, f func(V5WebsocketPublicKlineResponse) error) error {
 	if _, exist := s.paramKlineMap[key]; exist {
-		return errors.New("already registered for this key")
+		return ErrAlreadyRegistered
 	}
 	s.paramKlineMap[key] = f
 	return nil
@@ -141,7 +140,7 @@ func (s *V5WebsocketPublicService) removeParamKlineFunc(key V5WebsocketPublicKli
 func (s *V5WebsocketPublicService) retrieveKlineFunc(key V5WebsocketPublicKlineParamKey) (func(V5WebsocketPublicKlineResponse) error, error) {
 	f, exist := s.paramKlineMap[key]
 	if !exist {
-		return nil, errors.New("func not found")
+		return nil, ErrFuncNotFound
 	}
 	return f, nil
 }

@@ -36,6 +36,7 @@ Interfaces:
 Behaviour:
 
 - A REST request times out after 30 seconds. Before, there was no limit. Pass your own `http.Client` to `WithHTTPClient` to change that.
+- 13 methods of the order, position and asset services return a nil response with an error, as the other methods do. Before, it was a pointer to an empty response. Check the error before you use the response.
 - `Client.Request` checks the V5 envelope (`retCode`) and not the one of the previous generations (`ret_code`).
 - WebSocket trade: `CreateOrder` and `CancelOrder` return an error unless they get exactly one order, because Bybit accepts only one. Use `BatchCreateOrder` and `BatchCancelOrder`.
 - WebSocket trade: a rejected login is returned by `Run` as an error, so `Start` ends and calls the error handler. Before, it was ignored.
@@ -57,6 +58,7 @@ REST:
 - New groups: `V5().RateLimit()`, `V5().Announcement()` and `V5().PreUpgrade()`.
 - Request parameters, response fields and enum values that Bybit has added since the methods were written.
 - Constants for the error codes of V5 (`RetCodeV5…`).
+- `ErrAuthRequired`, `ErrAlreadyRegistered` and `ErrFuncNotFound` for `errors.Is`.
 - `Client.WithContext` sets the context of the requests, see "Cancellation and timeouts" in the README.
 
 WebSocket:

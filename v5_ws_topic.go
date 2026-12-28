@@ -2,7 +2,6 @@ package bybit
 
 import (
 	"encoding/json"
-	"errors"
 	"fmt"
 	"strings"
 )
@@ -76,7 +75,7 @@ func subscribeV5Topic[K comparable, R any](
 	send func(op string, topic string) error,
 ) (func() error, error) {
 	if _, exist := funcs[key]; exist {
-		return nil, errors.New("already registered for this key")
+		return nil, ErrAlreadyRegistered
 	}
 	funcs[key] = f
 	if err := send("subscribe", topic); err != nil {
@@ -96,7 +95,7 @@ func subscribeV5Topic[K comparable, R any](
 func callV5TopicFunc[K comparable, R any](funcs map[K]func(R) error, key K, resp R) error {
 	f, exist := funcs[key]
 	if !exist {
-		return errors.New("func not found")
+		return ErrFuncNotFound
 	}
 	return f(resp)
 }

@@ -2,7 +2,6 @@ package bybit
 
 import (
 	"encoding/json"
-	"errors"
 
 	"github.com/gorilla/websocket"
 )
@@ -114,7 +113,7 @@ func (r *V5WebsocketPrivateWalletResponse) Key() V5WebsocketPrivateParamKey {
 // addParamWalletFunc :
 func (s *V5WebsocketPrivateService) addParamWalletFunc(param V5WebsocketPrivateParamKey, f func(V5WebsocketPrivateWalletResponse) error) error {
 	if _, exist := s.paramWalletMap[param]; exist {
-		return errors.New("already registered for this param")
+		return ErrAlreadyRegistered
 	}
 	s.paramWalletMap[param] = f
 	return nil
@@ -129,7 +128,7 @@ func (s *V5WebsocketPrivateService) removeParamWalletFunc(key V5WebsocketPrivate
 func (s *V5WebsocketPrivateService) retrieveWalletFunc(key V5WebsocketPrivateParamKey) (func(V5WebsocketPrivateWalletResponse) error, error) {
 	f, exist := s.paramWalletMap[key]
 	if !exist {
-		return nil, errors.New("func not found")
+		return nil, ErrFuncNotFound
 	}
 	return f, nil
 }

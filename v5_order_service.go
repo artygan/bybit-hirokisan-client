@@ -86,11 +86,11 @@ func (s *V5OrderService) CreateOrder(param V5CreateOrderParam) (*V5CreateOrderRe
 
 	body, err := json.Marshal(param)
 	if err != nil {
-		return &res, fmt.Errorf("json marshal: %w", err)
+		return nil, fmt.Errorf("json marshal: %w", err)
 	}
 
 	if err := s.client.postV5JSON("/v5/order/create", body, &res); err != nil {
-		return &res, err
+		return nil, err
 	}
 
 	return &res, nil
@@ -149,11 +149,11 @@ func (s *V5OrderService) AmendOrder(param V5AmendOrderParam) (*V5AmendOrderRespo
 
 	body, err := json.Marshal(param)
 	if err != nil {
-		return &res, fmt.Errorf("json marshal: %w", err)
+		return nil, fmt.Errorf("json marshal: %w", err)
 	}
 
 	if err := s.client.postV5JSON("/v5/order/amend", body, &res); err != nil {
-		return &res, err
+		return nil, err
 	}
 
 	return &res, nil
@@ -191,11 +191,11 @@ func (s *V5OrderService) CancelOrder(param V5CancelOrderParam) (*V5CancelOrderRe
 
 	body, err := json.Marshal(param)
 	if err != nil {
-		return &res, fmt.Errorf("json marshal: %w", err)
+		return nil, fmt.Errorf("json marshal: %w", err)
 	}
 
 	if err := s.client.postV5JSON("/v5/order/cancel", body, &res); err != nil {
-		return &res, err
+		return nil, err
 	}
 
 	return &res, nil
@@ -449,11 +449,11 @@ func (s *V5OrderService) CancelAllOrders(param V5CancelAllOrdersParam) (*V5Cance
 
 	body, err := json.Marshal(param)
 	if err != nil {
-		return &res, fmt.Errorf("json marshal: %w", err)
+		return nil, fmt.Errorf("json marshal: %w", err)
 	}
 
 	if err := s.client.postV5JSON("/v5/order/cancel-all", body, &res); err != nil {
-		return &res, err
+		return nil, err
 	}
 
 	return &res, nil

@@ -12,7 +12,6 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"encoding/pem"
-	"errors"
 	"fmt"
 	"log"
 	"os"
@@ -165,7 +164,7 @@ func (c *WebSocketClient) hasAuth() bool {
 
 func (c *WebSocketClient) buildAuthParam() ([]byte, error) {
 	if !c.hasAuth() {
-		return nil, errors.New("this is private endpoint, please set api key and secret")
+		return nil, ErrAuthRequired
 	}
 
 	expires := time.Now().Unix()*1000 + 10000

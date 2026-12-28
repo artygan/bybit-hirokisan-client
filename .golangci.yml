@@ -11,6 +11,7 @@ linters:
     - musttag
     - nilerr
     - nilnesserr
+    - nilnil
     - noctx
     - nolintlint
     - perfsprint
@@ -24,6 +25,9 @@ linters:
   settings:
     errcheck:
       check-type-assertions: true
+    nilnil:
+      # Also an error together with a value: a method returns either a response or an error.
+      detect-opposite: true
     nolintlint:
       require-explanation: true
       require-specific: true
@@ -44,10 +48,11 @@ linters:
     paths:
       - sandbox
     rules:
-      # Tests may panic on a wrong type and send requests without a context.
+      # Tests may panic on a wrong type, send requests without a context and return a nil value with a nil error.
       - path: _test\.go$
         linters:
           - forcetypeassert
+          - nilnil
           - noctx
       # The message of check-type-assertions. Other errcheck findings have the name of the function.
       - path: _test\.go$

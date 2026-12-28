@@ -2,7 +2,6 @@ package bybit
 
 import (
 	"encoding/json"
-	"errors"
 	"fmt"
 	"strings"
 
@@ -104,7 +103,7 @@ func (r *V5WebsocketPublicTradeResponse) Key() V5WebsocketPublicTradeParamKey {
 // addParamTradeFunc :
 func (s *V5WebsocketPublicService) addParamTradeFunc(key V5WebsocketPublicTradeParamKey, f func(V5WebsocketPublicTradeResponse) error) error {
 	if _, exist := s.paramTradeMap[key]; exist {
-		return errors.New("already registered for this key")
+		return ErrAlreadyRegistered
 	}
 	s.paramTradeMap[key] = f
 	return nil
@@ -119,7 +118,7 @@ func (s *V5WebsocketPublicService) removeParamTradeFunc(key V5WebsocketPublicTra
 func (s *V5WebsocketPublicService) retrieveTradeFunc(key V5WebsocketPublicTradeParamKey) (func(V5WebsocketPublicTradeResponse) error, error) {
 	f, exist := s.paramTradeMap[key]
 	if !exist {
-		return nil, errors.New("func not found")
+		return nil, ErrFuncNotFound
 	}
 	return f, nil
 }

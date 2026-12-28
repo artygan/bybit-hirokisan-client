@@ -2,7 +2,6 @@ package bybit
 
 import (
 	"encoding/json"
-	"errors"
 	"fmt"
 	"strings"
 
@@ -100,7 +99,7 @@ func (r *V5WebsocketPublicLiquidationResponse) Key() V5WebsocketPublicLiquidatio
 // addParamLiquidationFunc :
 func (s *V5WebsocketPublicService) addParamLiquidationFunc(key V5WebsocketPublicLiquidationParamKey, f func(V5WebsocketPublicLiquidationResponse) error) error {
 	if _, exist := s.paramLiquidationMap[key]; exist {
-		return errors.New("already registered for this key")
+		return ErrAlreadyRegistered
 	}
 	s.paramLiquidationMap[key] = f
 	return nil
@@ -115,7 +114,7 @@ func (s *V5WebsocketPublicService) removeParamLiquidationFunc(key V5WebsocketPub
 func (s *V5WebsocketPublicService) retrieveLiquidationFunc(key V5WebsocketPublicLiquidationParamKey) (func(V5WebsocketPublicLiquidationResponse) error, error) {
 	f, exist := s.paramLiquidationMap[key]
 	if !exist {
-		return nil, errors.New("func not found")
+		return nil, ErrFuncNotFound
 	}
 	return f, nil
 }

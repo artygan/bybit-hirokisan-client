@@ -89,7 +89,10 @@ func (s *V5WebsocketService) dial(path string) (*websocket.Conn, error) {
 		dialer = websocket.DefaultDialer
 	}
 	c, _, err := dialer.Dial(s.client.baseURL+path, nil)
-	return c, err
+	if err != nil {
+		return nil, err
+	}
+	return c, nil
 }
 
 // Limits of WebSocketClient.WithMaxActiveTime
