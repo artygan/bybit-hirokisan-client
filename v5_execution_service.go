@@ -30,8 +30,8 @@ type V5GetExecutionParam struct {
 
 // V5GetExecutionListResponse :
 type V5GetExecutionListResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetExecutionListResult `json:"result"`
+	CommonV5Response
+	Result V5GetExecutionListResult `json:"result"`
 }
 
 // V5GetExecutionListResult :

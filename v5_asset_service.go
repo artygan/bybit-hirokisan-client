@@ -96,8 +96,8 @@ func (p V5CreateInternalTransferParam) validate() error {
 
 // V5CreateInternalTransferResponse :
 type V5CreateInternalTransferResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5CreateInternalTransferResult `json:"result"`
+	CommonV5Response
+	Result V5CreateInternalTransferResult `json:"result"`
 }
 
 // V5CreateInternalTransferResult :
@@ -139,8 +139,8 @@ type V5GetInternalTransferRecordsParam struct {
 
 // V5GetInternalTransferRecordsResponse :
 type V5GetInternalTransferRecordsResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetInternalTransferRecordsResult `json:"result"`
+	CommonV5Response
+	Result V5GetInternalTransferRecordsResult `json:"result"`
 }
 
 // V5GetInternalTransferRecordsResult :
@@ -211,8 +211,8 @@ func (p V5CreateUniversalTransferParam) validate() error {
 }
 
 type V5CreateUniversalTransferResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5CreateInternalTransferResult `json:"result"`
+	CommonV5Response
+	Result V5CreateInternalTransferResult `json:"result"`
 }
 
 type V5CreateUniversalTransferResult struct {
@@ -251,8 +251,8 @@ type V5GetUniversalTransferRecordsParam struct {
 }
 
 type V5GetUniversalTransferRecordsResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetUniversalTransferRecordsResult `json:"result"`
+	CommonV5Response
+	Result V5GetUniversalTransferRecordsResult `json:"result"`
 }
 
 type V5GetUniversalTransferRecordsResult struct {
@@ -304,8 +304,8 @@ type V5GetDepositRecordsParam struct {
 
 // V5GetDepositRecordsResponse :
 type V5GetDepositRecordsResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetDepositRecordsResult `json:"result"`
+	CommonV5Response
+	Result V5GetDepositRecordsResult `json:"result"`
 }
 
 // V5GetDepositRecordsResult :
@@ -372,8 +372,8 @@ type V5GetSubDepositRecordsParam struct {
 
 // V5GetSubDepositRecordsResponse :
 type V5GetSubDepositRecordsResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetSubDepositRecordsResult `json:"result"`
+	CommonV5Response
+	Result V5GetSubDepositRecordsResult `json:"result"`
 }
 
 // V5GetSubDepositRecordsResult :
@@ -437,8 +437,8 @@ type V5GetInternalDepositRecordsParam struct {
 
 // V5GetInternalDepositRecordsResponse :
 type V5GetInternalDepositRecordsResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetInternalDepositRecordsResult `json:"result"`
+	CommonV5Response
+	Result V5GetInternalDepositRecordsResult `json:"result"`
 }
 
 // V5GetInternalDepositRecordsResult :
@@ -513,8 +513,8 @@ type V5GetMasterDepositAddressResult struct {
 }
 
 type V5GetMasterDepositAddressResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetMasterDepositAddressResult `json:"result"`
+	CommonV5Response
+	Result V5GetMasterDepositAddressResult `json:"result"`
 }
 
 func (s *V5AssetService) GetMasterDepositAddress(param V5GetMasterDepositAddressParam) (*V5GetMasterDepositAddressResponse, error) {
@@ -546,8 +546,8 @@ type V5GetWithdrawalRecordsParam struct {
 
 // V5GetWithdrawalRecordsResponse :
 type V5GetWithdrawalRecordsResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetWithdrawalRecordsResult `json:"result"`
+	CommonV5Response
+	Result V5GetWithdrawalRecordsResult `json:"result"`
 }
 
 // V5GetWithdrawalRecordsResult :
@@ -601,8 +601,8 @@ type V5GetCoinInfoParam struct {
 
 // V5GetCoinInfoResponse :
 type V5GetCoinInfoResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetCoinInfoResult `json:"result"`
+	CommonV5Response
+	Result V5GetCoinInfoResult `json:"result"`
 }
 
 // V5GetCoinInfoResult :
@@ -667,8 +667,8 @@ type V5GetAllCoinsBalanceParam struct {
 
 // V5GetAllCoinsBalanceResponse :
 type V5GetAllCoinsBalanceResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetAllCoinsBalanceResult `json:"result"`
+	CommonV5Response
+	Result V5GetAllCoinsBalanceResult `json:"result"`
 }
 
 // V5GetAllCoinsBalanceResult :
@@ -713,8 +713,8 @@ func (s *V5AssetService) GetAllCoinsBalance(param V5GetAllCoinsBalanceParam) (*V
 }
 
 type V5WithdrawResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5WithdrawResult `json:"result"`
+	CommonV5Response
+	Result V5WithdrawResult `json:"result"`
 }
 
 type V5WithdrawResult struct {
@@ -775,8 +775,8 @@ type V5SubmitDepositOriginatorInfoParam struct {
 
 // V5SubmitDepositOriginatorInfoResponse :
 type V5SubmitDepositOriginatorInfoResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5SubmitDepositOriginatorInfoResult `json:"result"`
+	CommonV5Response
+	Result V5SubmitDepositOriginatorInfoResult `json:"result"`
 }
 
 // V5SubmitDepositOriginatorInfoResult :
@@ -829,8 +829,8 @@ type V5GetAssetOverviewParam struct {
 
 // V5GetAssetOverviewResponse :
 type V5GetAssetOverviewResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetAssetOverviewResult `json:"result"`
+	CommonV5Response
+	Result V5GetAssetOverviewResult `json:"result"`
 }
 
 // V5GetAssetOverviewResult :
@@ -900,8 +900,8 @@ type V5GetTotalMembersAssetsParam struct {
 
 // V5GetTotalMembersAssetsResponse :
 type V5GetTotalMembersAssetsResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetTotalMembersAssetsResult `json:"result"`
+	CommonV5Response
+	Result V5GetTotalMembersAssetsResult `json:"result"`
 }
 
 // V5GetTotalMembersAssetsResult :
@@ -954,8 +954,8 @@ type V5GetPortfolioMarginInfoParam struct {
 
 // V5GetPortfolioMarginInfoResponse :
 type V5GetPortfolioMarginInfoResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetPortfolioMarginInfoResult `json:"result"`
+	CommonV5Response
+	Result V5GetPortfolioMarginInfoResult `json:"result"`
 }
 
 // V5GetPortfolioMarginInfoResult :
@@ -1089,8 +1089,8 @@ type V5GetCoinGreeksParam struct {
 
 // V5GetCoinGreeksResponse :
 type V5GetCoinGreeksResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetCoinGreeksResult `json:"result"`
+	CommonV5Response
+	Result V5GetCoinGreeksResult `json:"result"`
 }
 
 // V5GetCoinGreeksResult :
@@ -1141,8 +1141,8 @@ func (p V5GetFundingAccountHistoryParam) validate() error {
 
 // V5GetFundingAccountHistoryResponse :
 type V5GetFundingAccountHistoryResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetFundingAccountHistoryResult `json:"result"`
+	CommonV5Response
+	Result V5GetFundingAccountHistoryResult `json:"result"`
 }
 
 // V5GetFundingAccountHistoryResult :
@@ -1201,8 +1201,8 @@ type V5GetDeliveryRecordParam struct {
 
 // V5GetDeliveryRecordResponse :
 type V5GetDeliveryRecordResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetDeliveryRecordResult `json:"result"`
+	CommonV5Response
+	Result V5GetDeliveryRecordResult `json:"result"`
 }
 
 // V5GetDeliveryRecordResult :
@@ -1254,8 +1254,8 @@ type V5GetSettlementRecordParam struct {
 
 // V5GetSettlementRecordResponse :
 type V5GetSettlementRecordResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetSettlementRecordResult `json:"result"`
+	CommonV5Response
+	Result V5GetSettlementRecordResult `json:"result"`
 }
 
 // V5GetSettlementRecordResult :
@@ -1299,8 +1299,8 @@ type V5SetDepositAccountParam struct {
 
 // V5SetDepositAccountResponse :
 type V5SetDepositAccountResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5SetDepositAccountResult `json:"result"`
+	CommonV5Response
+	Result V5SetDepositAccountResult `json:"result"`
 }
 
 // V5SetDepositAccountResult :
@@ -1334,8 +1334,8 @@ type V5GetSubDepositAddressParam struct {
 
 // V5GetSubDepositAddressResponse :
 type V5GetSubDepositAddressResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetSubDepositAddressResult `json:"result"`
+	CommonV5Response
+	Result V5GetSubDepositAddressResult `json:"result"`
 }
 
 // V5GetSubDepositAddressResult :
@@ -1404,8 +1404,8 @@ func (p V5GetAccountCoinBalanceParam) validate() error {
 
 // V5GetAccountCoinBalanceResponse :
 type V5GetAccountCoinBalanceResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetAccountCoinBalanceResult `json:"result"`
+	CommonV5Response
+	Result V5GetAccountCoinBalanceResult `json:"result"`
 }
 
 // V5GetAccountCoinBalanceResult :
@@ -1449,8 +1449,8 @@ func (s *V5AssetService) GetAccountCoinBalance(param V5GetAccountCoinBalancePara
 
 // V5GetSubMemberIDsResponse :
 type V5GetSubMemberIDsResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetSubMemberIDsResult `json:"result"`
+	CommonV5Response
+	Result V5GetSubMemberIDsResult `json:"result"`
 }
 
 // V5GetSubMemberIDsResult :
@@ -1479,8 +1479,8 @@ type V5GetTransferableCoinsParam struct {
 
 // V5GetTransferableCoinsResponse :
 type V5GetTransferableCoinsResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetTransferableCoinsResult `json:"result"`
+	CommonV5Response
+	Result V5GetTransferableCoinsResult `json:"result"`
 }
 
 // V5GetTransferableCoinsResult :
@@ -1511,8 +1511,8 @@ type V5CancelWithdrawalParam struct {
 
 // V5CancelWithdrawalResponse :
 type V5CancelWithdrawalResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5CancelWithdrawalResult `json:"result"`
+	CommonV5Response
+	Result V5CancelWithdrawalResult `json:"result"`
 }
 
 // V5CancelWithdrawalResult :
@@ -1547,8 +1547,8 @@ type V5GetWithdrawalAddressesParam struct {
 
 // V5GetWithdrawalAddressesResponse :
 type V5GetWithdrawalAddressesResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetWithdrawalAddressesResult `json:"result"`
+	CommonV5Response
+	Result V5GetWithdrawalAddressesResult `json:"result"`
 }
 
 // V5GetWithdrawalAddressesResult :
@@ -1589,8 +1589,8 @@ func (s *V5AssetService) GetWithdrawalAddresses(param V5GetWithdrawalAddressesPa
 
 // V5GetVASPsResponse :
 type V5GetVASPsResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetVASPsResult `json:"result"`
+	CommonV5Response
+	Result V5GetVASPsResult `json:"result"`
 }
 
 // V5GetVASPsResult :
@@ -1622,8 +1622,8 @@ type V5GetWithdrawableAmountParam struct {
 
 // V5GetWithdrawableAmountResponse :
 type V5GetWithdrawableAmountResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetWithdrawableAmountResult `json:"result"`
+	CommonV5Response
+	Result V5GetWithdrawableAmountResult `json:"result"`
 }
 
 // V5GetWithdrawableAmountResult :
@@ -1673,8 +1673,8 @@ type V5GetConvertCoinsParam struct {
 
 // V5GetConvertCoinsResponse :
 type V5GetConvertCoinsResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetConvertCoinsResult `json:"result"`
+	CommonV5Response
+	Result V5GetConvertCoinsResult `json:"result"`
 }
 
 // V5GetConvertCoinsResult :
@@ -1738,8 +1738,8 @@ type V5RequestConvertQuoteParam struct {
 
 // V5RequestConvertQuoteResponse :
 type V5RequestConvertQuoteResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5RequestConvertQuoteResult `json:"result"`
+	CommonV5Response
+	Result V5RequestConvertQuoteResult `json:"result"`
 }
 
 // V5RequestConvertQuoteResult :
@@ -1780,8 +1780,8 @@ type V5ConfirmConvertQuoteParam struct {
 
 // V5ConfirmConvertQuoteResponse :
 type V5ConfirmConvertQuoteResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5ConfirmConvertQuoteResult `json:"result"`
+	CommonV5Response
+	Result V5ConfirmConvertQuoteResult `json:"result"`
 }
 
 // V5ConfirmConvertQuoteResult :
@@ -1815,8 +1815,8 @@ type V5GetConvertStatusParam struct {
 
 // V5GetConvertStatusResponse :
 type V5GetConvertStatusResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetConvertStatusResult `json:"result"`
+	CommonV5Response
+	Result V5GetConvertStatusResult `json:"result"`
 }
 
 // V5GetConvertStatusResult :
@@ -1866,8 +1866,8 @@ type V5GetConvertHistoryParam struct {
 
 // V5GetConvertHistoryResponse :
 type V5GetConvertHistoryResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetConvertHistoryResult `json:"result"`
+	CommonV5Response
+	Result V5GetConvertHistoryResult `json:"result"`
 }
 
 // V5GetConvertHistoryResult :
@@ -1901,8 +1901,8 @@ type V5GetCoinExchangeRecordsParam struct {
 
 // V5GetCoinExchangeRecordsResponse :
 type V5GetCoinExchangeRecordsResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetCoinExchangeRecordsResult `json:"result"`
+	CommonV5Response
+	Result V5GetCoinExchangeRecordsResult `json:"result"`
 }
 
 // V5GetCoinExchangeRecordsResult :
@@ -1947,8 +1947,8 @@ type V5GetSmallBalanceCoinsParam struct {
 
 // V5GetSmallBalanceCoinsResponse :
 type V5GetSmallBalanceCoinsResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetSmallBalanceCoinsResult `json:"result"`
+	CommonV5Response
+	Result V5GetSmallBalanceCoinsResult `json:"result"`
 }
 
 // V5GetSmallBalanceCoinsResult :
@@ -1996,8 +1996,8 @@ type V5RequestSmallBalanceQuoteParam struct {
 
 // V5RequestSmallBalanceQuoteResponse :
 type V5RequestSmallBalanceQuoteResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5RequestSmallBalanceQuoteResult `json:"result"`
+	CommonV5Response
+	Result V5RequestSmallBalanceQuoteResult `json:"result"`
 }
 
 // V5RequestSmallBalanceQuoteResult :
@@ -2052,8 +2052,8 @@ type V5ConfirmSmallBalanceQuoteParam struct {
 
 // V5ConfirmSmallBalanceQuoteResponse :
 type V5ConfirmSmallBalanceQuoteResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5ConfirmSmallBalanceQuoteResult `json:"result"`
+	CommonV5Response
+	Result V5ConfirmSmallBalanceQuoteResult `json:"result"`
 }
 
 // V5ConfirmSmallBalanceQuoteResult :
@@ -2094,8 +2094,8 @@ type V5GetSmallBalanceHistoryParam struct {
 
 // V5GetSmallBalanceHistoryResponse :
 type V5GetSmallBalanceHistoryResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetSmallBalanceHistoryResult `json:"result"`
+	CommonV5Response
+	Result V5GetSmallBalanceHistoryResult `json:"result"`
 }
 
 // V5GetSmallBalanceHistoryResult :

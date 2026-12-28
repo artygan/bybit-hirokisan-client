@@ -12,8 +12,8 @@ type TimeServiceI interface {
 
 // GetServerTimeResponse :
 type GetServerTimeResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           GetServerTimeResult `json:"result"`
+	CommonV5Response
+	Result GetServerTimeResult `json:"result"`
 }
 
 // GetServerTimeResult :

@@ -50,8 +50,8 @@ type V5AccountService struct {
 
 // V5GetWalletBalanceResponse :
 type V5GetWalletBalanceResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5WalletBalanceResult `json:"result"`
+	CommonV5Response
+	Result V5WalletBalanceResult `json:"result"`
 }
 
 // V5WalletBalanceResult :
@@ -155,8 +155,8 @@ type V5SetCollateralCoinParam struct {
 
 // V5SetCollateralCoinResponse :
 type V5SetCollateralCoinResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           any `json:"result"`
+	CommonV5Response
+	Result any `json:"result"`
 }
 
 // SetCollateralCoin :
@@ -185,8 +185,8 @@ type V5BatchSetCollateralCoinListItem struct {
 }
 
 type V5BatchSetCollateralCoinResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           struct {
+	CommonV5Response
+	Result struct {
 		List []V5BatchSetCollateralCoinListItem `json:"list"`
 	} `json:"result"`
 }
@@ -214,8 +214,8 @@ type V5GetCollateralInfoParam struct {
 
 // V5GetCollateralInfoResponse :
 type V5GetCollateralInfoResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetCollateralInfoResult `json:"result"`
+	CommonV5Response
+	Result V5GetCollateralInfoResult `json:"result"`
 }
 
 // V5GetCollateralInfoResult :
@@ -259,8 +259,8 @@ func (s *V5AccountService) GetCollateralInfo(param V5GetCollateralInfoParam) (*V
 
 // V5GetAccountInfoResponse :
 type V5GetAccountInfoResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5AccountInfoResult `json:"result"`
+	CommonV5Response
+	Result V5AccountInfoResult `json:"result"`
 }
 
 // V5AccountInfoResult :
@@ -305,8 +305,8 @@ type V5GetTransactionLogParam struct {
 
 // V5GetTransactionLogResponse :
 type V5GetTransactionLogResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetTransactionLogResult `json:"result"`
+	CommonV5Response
+	Result V5GetTransactionLogResult `json:"result"`
 }
 
 // V5GetTransactionLogResult :
@@ -371,8 +371,8 @@ type V5GetFeeRateParam struct {
 
 // V5GetFeeRateResponse :
 type V5GetFeeRateResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetFeeRateResult `json:"result"`
+	CommonV5Response
+	Result V5GetFeeRateResult `json:"result"`
 }
 
 // V5GetFeeRateResult :
@@ -416,8 +416,8 @@ type V5SetMarginModeParam struct {
 
 // V5SetMarginModeResponse :
 type V5SetMarginModeResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5SetMarginModeResult `json:"result"`
+	CommonV5Response
+	Result V5SetMarginModeResult `json:"result"`
 }
 
 // V5SetMarginModeResult :
@@ -455,8 +455,8 @@ type V5SetSpotHedgingParam struct {
 
 // V5SetSpotHedgingResponse :
 type V5SetSpotHedgingResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           any `json:"result"` // no content
+	CommonV5Response
+	Result any `json:"result"` // no content
 }
 
 // SetSpotHedging : Set Spot Hedging
@@ -483,8 +483,8 @@ type V5SetDeltaNeutralModeParam struct {
 
 // V5SetDeltaNeutralModeResponse :
 type V5SetDeltaNeutralModeResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           any `json:"result"` // no content
+	CommonV5Response
+	Result any `json:"result"` // no content
 }
 
 // SetDeltaNeutralMode : Set Delta Neutral Mode
@@ -512,8 +512,8 @@ type V5SetPriceLimitBehaviourParam struct {
 
 // V5SetPriceLimitBehaviourResponse :
 type V5SetPriceLimitBehaviourResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           any `json:"result"` // no content
+	CommonV5Response
+	Result any `json:"result"` // no content
 }
 
 // SetPriceLimitBehaviour : Set Price Limit Behaviour
@@ -535,8 +535,8 @@ func (s *V5AccountService) SetPriceLimitBehaviour(param V5SetPriceLimitBehaviour
 
 // V5GetTradeBehaviourResponse :
 type V5GetTradeBehaviourResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetTradeBehaviourResult `json:"result"`
+	CommonV5Response
+	Result V5GetTradeBehaviourResult `json:"result"`
 }
 
 // V5GetTradeBehaviourResult :
@@ -562,8 +562,8 @@ func (s *V5AccountService) GetTradeBehaviour() (*V5GetTradeBehaviourResponse, er
 
 // V5UpgradeToUnifiedAccountProResponse :
 type V5UpgradeToUnifiedAccountProResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5UpgradeToUnifiedAccountProResult `json:"result"`
+	CommonV5Response
+	Result V5UpgradeToUnifiedAccountProResult `json:"result"`
 }
 
 // V5UpgradeToUnifiedAccountProResult :
@@ -597,8 +597,8 @@ type V5BorrowParam struct {
 
 // V5BorrowResponse :
 type V5BorrowResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5BorrowResult `json:"result"`
+	CommonV5Response
+	Result V5BorrowResult `json:"result"`
 }
 
 // V5BorrowResult :
@@ -635,8 +635,8 @@ type V5GetBorrowHistoryParam struct {
 
 // V5GetBorrowHistoryResponse :
 type V5GetBorrowHistoryResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetBorrowHistoryResult `json:"result"`
+	CommonV5Response
+	Result V5GetBorrowHistoryResult `json:"result"`
 }
 
 // V5GetBorrowHistoryResult :
@@ -697,8 +697,8 @@ func (p V5RepayParam) validate() error {
 
 // V5RepayResponse :
 type V5RepayResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5RepayResult `json:"result"`
+	CommonV5Response
+	Result V5RepayResult `json:"result"`
 }
 
 // V5RepayResult :
@@ -734,8 +734,8 @@ type V5QuickRepaymentParam struct {
 
 // V5QuickRepaymentResponse :
 type V5QuickRepaymentResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5QuickRepaymentResult `json:"result"`
+	CommonV5Response
+	Result V5QuickRepaymentResult `json:"result"`
 }
 
 // V5QuickRepaymentResult :
@@ -776,8 +776,8 @@ type V5RepayWithoutConversionParam struct {
 
 // V5RepayWithoutConversionResponse :
 type V5RepayWithoutConversionResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5RepayWithoutConversionResult `json:"result"`
+	CommonV5Response
+	Result V5RepayWithoutConversionResult `json:"result"`
 }
 
 // V5RepayWithoutConversionResult :
@@ -814,8 +814,8 @@ type V5SetMMPParam struct {
 
 // V5SetMMPResponse :
 type V5SetMMPResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           any `json:"result"` // no content
+	CommonV5Response
+	Result any `json:"result"` // no content
 }
 
 // SetMMP : Set MMP
@@ -841,8 +841,8 @@ type V5ResetMMPParam struct {
 
 // V5ResetMMPResponse :
 type V5ResetMMPResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           any `json:"result"` // no content
+	CommonV5Response
+	Result any `json:"result"` // no content
 }
 
 // ResetMMP : Reset MMP
@@ -869,8 +869,8 @@ type V5GetMMPStateParam struct {
 
 // V5GetMMPStateResponse :
 type V5GetMMPStateResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetMMPStateResult `json:"result"`
+	CommonV5Response
+	Result V5GetMMPStateResult `json:"result"`
 }
 
 // V5GetMMPStateResult :
@@ -909,8 +909,8 @@ func (s *V5AccountService) GetMMPState(param V5GetMMPStateParam) (*V5GetMMPState
 
 // V5GetDCPInfoResponse :
 type V5GetDCPInfoResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetDCPInfoResult `json:"result"`
+	CommonV5Response
+	Result V5GetDCPInfoResult `json:"result"`
 }
 
 // V5GetDCPInfoResult :
@@ -939,8 +939,8 @@ func (s *V5AccountService) GetDCPInfo() (*V5GetDCPInfoResponse, error) {
 
 // V5GetSMPGroupResponse :
 type V5GetSMPGroupResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetSMPGroupResult `json:"result"`
+	CommonV5Response
+	Result V5GetSMPGroupResult `json:"result"`
 }
 
 // V5GetSMPGroupResult :
@@ -961,8 +961,8 @@ func (s *V5AccountService) GetSMPGroup() (*V5GetSMPGroupResponse, error) {
 
 // V5GetOptionAssetInfoResponse :
 type V5GetOptionAssetInfoResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetOptionAssetInfoResult `json:"result"`
+	CommonV5Response
+	Result V5GetOptionAssetInfoResult `json:"result"`
 }
 
 // V5GetOptionAssetInfoResult :
@@ -999,8 +999,8 @@ type V5GetPayInfoParam struct {
 
 // V5GetPayInfoResponse :
 type V5GetPayInfoResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetPayInfoResult `json:"result"`
+	CommonV5Response
+	Result V5GetPayInfoResult `json:"result"`
 }
 
 // V5GetPayInfoResult :
@@ -1060,8 +1060,8 @@ type V5GetTradeInfoForAnalysisParam struct {
 
 // V5GetTradeInfoForAnalysisResponse :
 type V5GetTradeInfoForAnalysisResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetTradeInfoForAnalysisResult `json:"result"`
+	CommonV5Response
+	Result V5GetTradeInfoForAnalysisResult `json:"result"`
 }
 
 // V5GetTradeInfoForAnalysisResult :
@@ -1118,8 +1118,8 @@ type V5GetTransferableAmountParam struct {
 
 // V5GetTransferableAmountResponse :
 type V5GetTransferableAmountResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetTransferableAmountResult `json:"result"`
+	CommonV5Response
+	Result V5GetTransferableAmountResult `json:"result"`
 }
 
 // V5GetTransferableAmountResult :
@@ -1155,8 +1155,8 @@ type V5GetAccountInstrumentsInfoParam struct {
 
 // V5GetAccountInstrumentsInfoResponse :
 type V5GetAccountInstrumentsInfoResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetAccountInstrumentsInfoResult `json:"result"`
+	CommonV5Response
+	Result V5GetAccountInstrumentsInfoResult `json:"result"`
 }
 
 // V5GetAccountInstrumentsInfoResult :
@@ -1194,7 +1194,7 @@ type V5GetAccountInstrumentsInfoLinearInverseResult struct {
 
 // V5GetAccountInstrumentsInfoLinearInverseItem :
 type V5GetAccountInstrumentsInfoLinearInverseItem struct {
-	V5GetInstrumentsInfoLinearInverseItem `json:",inline"`
+	V5GetInstrumentsInfoLinearInverseItem
 
 	IsPublicRpi     bool `json:"isPublicRpi"`     // Whether RPI orders can be submitted
 	MyRpiPermission bool `json:"myRpiPermission"` // Always equal to isPublicRpi
@@ -1208,7 +1208,7 @@ type V5GetAccountInstrumentsInfoSpotResult struct {
 
 // V5GetAccountInstrumentsInfoSpotItem :
 type V5GetAccountInstrumentsInfoSpotItem struct {
-	V5GetInstrumentsInfoSpotItem `json:",inline"`
+	V5GetInstrumentsInfoSpotItem
 
 	IsPublicRpi     bool `json:"isPublicRpi"`     // Whether RPI orders can be submitted
 	MyRpiPermission bool `json:"myRpiPermission"` // Always equal to isPublicRpi
@@ -1245,8 +1245,8 @@ type V5RequestDemoFundsItem struct {
 
 // V5RequestDemoFundsResponse :
 type V5RequestDemoFundsResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           any `json:"result"` // no content
+	CommonV5Response
+	Result any `json:"result"` // no content
 }
 
 // RequestDemoFunds : Request Demo Trading Funds

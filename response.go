@@ -8,9 +8,9 @@ import (
 
 func checkV5ResponseBody(body []byte) error {
 	var commonResponse struct {
-		CommonV5Response `json:",inline"`
-		Result           json.RawMessage `json:"result"`
-		RetExtInfo       json.RawMessage `json:"retExtInfo"`
+		CommonV5Response
+		Result     json.RawMessage `json:"result"`
+		RetExtInfo json.RawMessage `json:"retExtInfo"`
 	}
 	if err := json.Unmarshal(body, &commonResponse); err != nil {
 		return err
@@ -63,7 +63,7 @@ func (r *ErrorResponse) Error() string {
 
 // RateLimitV5Error :
 type RateLimitV5Error struct {
-	*CommonV5Response `json:",inline"`
+	*CommonV5Response
 }
 
 func (r *RateLimitV5Error) Error() string {

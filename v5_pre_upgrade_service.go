@@ -38,8 +38,8 @@ type V5GetPreUpgradeOrderHistoryParam struct {
 
 // V5GetPreUpgradeOrderHistoryResponse :
 type V5GetPreUpgradeOrderHistoryResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetPreUpgradeOrderHistoryResult `json:"result"`
+	CommonV5Response
+	Result V5GetPreUpgradeOrderHistoryResult `json:"result"`
 }
 
 // V5GetPreUpgradeOrderHistoryResult :
@@ -125,8 +125,8 @@ type V5GetPreUpgradeExecutionListParam struct {
 
 // V5GetPreUpgradeExecutionListResponse :
 type V5GetPreUpgradeExecutionListResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetPreUpgradeExecutionListResult `json:"result"`
+	CommonV5Response
+	Result V5GetPreUpgradeExecutionListResult `json:"result"`
 }
 
 // V5GetPreUpgradeExecutionListResult :
@@ -195,8 +195,8 @@ type V5GetPreUpgradeClosedPnLParam struct {
 
 // V5GetPreUpgradeClosedPnLResponse :
 type V5GetPreUpgradeClosedPnLResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetPreUpgradeClosedPnLResult `json:"result"`
+	CommonV5Response
+	Result V5GetPreUpgradeClosedPnLResult `json:"result"`
 }
 
 // V5GetPreUpgradeClosedPnLResult :
@@ -257,8 +257,8 @@ type V5GetPreUpgradeTransactionLogParam struct {
 
 // V5GetPreUpgradeTransactionLogResponse :
 type V5GetPreUpgradeTransactionLogResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetPreUpgradeTransactionLogResult `json:"result"`
+	CommonV5Response
+	Result V5GetPreUpgradeTransactionLogResult `json:"result"`
 }
 
 // V5GetPreUpgradeTransactionLogResult :
@@ -319,8 +319,8 @@ type V5GetPreUpgradeDeliveryRecordParam struct {
 
 // V5GetPreUpgradeDeliveryRecordResponse :
 type V5GetPreUpgradeDeliveryRecordResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetPreUpgradeDeliveryRecordResult `json:"result"`
+	CommonV5Response
+	Result V5GetPreUpgradeDeliveryRecordResult `json:"result"`
 }
 
 // V5GetPreUpgradeDeliveryRecordResult :
@@ -370,8 +370,8 @@ type V5GetPreUpgradeSettlementRecordParam struct {
 
 // V5GetPreUpgradeSettlementRecordResponse :
 type V5GetPreUpgradeSettlementRecordResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetPreUpgradeSettlementRecordResult `json:"result"`
+	CommonV5Response
+	Result V5GetPreUpgradeSettlementRecordResult `json:"result"`
 }
 
 // V5GetPreUpgradeSettlementRecordResult :

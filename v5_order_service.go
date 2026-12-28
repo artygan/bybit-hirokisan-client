@@ -70,8 +70,8 @@ type V5CreateOrderParam struct {
 
 // V5CreateOrderResponse :
 type V5CreateOrderResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5CreateOrderResult `json:"result"`
+	CommonV5Response
+	Result V5CreateOrderResult `json:"result"`
 }
 
 // V5CreateOrderResult :
@@ -131,8 +131,8 @@ func (p V5AmendOrderParam) validate() error {
 
 // V5AmendOrderResponse :
 type V5AmendOrderResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5AmendOrderResult `json:"result"`
+	CommonV5Response
+	Result V5AmendOrderResult `json:"result"`
 }
 
 // V5AmendOrderResult :
@@ -173,8 +173,8 @@ type V5CancelOrderParam struct {
 
 // V5CancelOrderResponse :
 type V5CancelOrderResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5CancelOrderResult `json:"result"`
+	CommonV5Response
+	Result V5CancelOrderResult `json:"result"`
 }
 
 // V5CancelOrderResult :
@@ -257,8 +257,8 @@ func (p V5GetHistoryOrdersParam) validate() error {
 
 // V5GetOrdersResponse :
 type V5GetOrdersResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetOrdersResult `json:"result"`
+	CommonV5Response
+	Result V5GetOrdersResult `json:"result"`
 }
 
 // V5GetOrdersResult :
@@ -411,8 +411,8 @@ func (p V5CancelAllOrdersParam) validate() error {
 
 // V5CancelAllOrdersResponse :
 type V5CancelAllOrdersResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5CancelAllOrdersResult `json:"result"`
+	CommonV5Response
+	Result V5CancelAllOrdersResult `json:"result"`
 }
 
 // V5CancelAllOrdersResult :
@@ -578,9 +578,9 @@ func (p V5BatchCreateOrderParam) validate() error {
 
 // V5BatchCreateOrderResponse :
 type V5BatchCreateOrderResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5BatchCreateOrderResult `json:"result"`
-	RetExtInfo       V5BatchRetExtInfo        `json:"retExtInfo"`
+	CommonV5Response
+	Result     V5BatchCreateOrderResult `json:"result"`
+	RetExtInfo V5BatchRetExtInfo        `json:"retExtInfo"`
 }
 
 // V5BatchCreateOrderResult :
@@ -666,9 +666,9 @@ func (p V5BatchAmendOrderParam) validate() error {
 
 // V5BatchAmendOrderResponse :
 type V5BatchAmendOrderResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5BatchAmendOrderResult `json:"result"`
-	RetExtInfo       V5BatchRetExtInfo       `json:"retExtInfo"`
+	CommonV5Response
+	Result     V5BatchAmendOrderResult `json:"result"`
+	RetExtInfo V5BatchRetExtInfo       `json:"retExtInfo"`
 }
 
 // V5BatchAmendOrderResult :
@@ -737,9 +737,9 @@ func (p V5BatchCancelOrderParam) validate() error {
 
 // V5BatchCancelOrderResponse :
 type V5BatchCancelOrderResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5BatchCancelOrderResult `json:"result"`
-	RetExtInfo       V5BatchRetExtInfo        `json:"retExtInfo"`
+	CommonV5Response
+	Result     V5BatchCancelOrderResult `json:"result"`
+	RetExtInfo V5BatchRetExtInfo        `json:"retExtInfo"`
 }
 
 // V5BatchCancelOrderResult :
@@ -772,8 +772,8 @@ func (s *V5OrderService) BatchCancelOrder(param V5BatchCancelOrderParam) (*V5Bat
 
 // V5PreCheckOrderResponse :
 type V5PreCheckOrderResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5PreCheckOrderResult `json:"result"`
+	CommonV5Response
+	Result V5PreCheckOrderResult `json:"result"`
 }
 
 // V5PreCheckOrderResult : rates keep four decimal places, 30 means 30/1e4 = 0.30%
@@ -814,8 +814,8 @@ type V5GetSpotBorrowQuotaParam struct {
 
 // V5GetSpotBorrowQuotaResponse :
 type V5GetSpotBorrowQuotaResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetSpotBorrowQuotaResult `json:"result"`
+	CommonV5Response
+	Result V5GetSpotBorrowQuotaResult `json:"result"`
 }
 
 // V5GetSpotBorrowQuotaResult :
@@ -862,8 +862,8 @@ func (p V5SetDisconnectCancelAllParam) validate() error {
 
 // V5SetDisconnectCancelAllResponse :
 type V5SetDisconnectCancelAllResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           any `json:"result"` // no content
+	CommonV5Response
+	Result any `json:"result"` // no content
 }
 
 // SetDisconnectCancelAll : Set Disconnect Cancel All (DCP)

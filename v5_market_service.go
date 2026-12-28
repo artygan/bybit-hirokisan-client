@@ -54,8 +54,8 @@ type V5GetKlineParam struct {
 
 // V5GetKlineResponse :
 type V5GetKlineResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetKlineResult `json:"result"`
+	CommonV5Response
+	Result V5GetKlineResult `json:"result"`
 }
 
 // V5GetKlineResult :
@@ -133,8 +133,8 @@ type V5GetMarkPriceKlineParam struct {
 
 // V5GetMarkPriceKlineResponse :
 type V5GetMarkPriceKlineResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetMarkPriceKlineResult `json:"result"`
+	CommonV5Response
+	Result V5GetMarkPriceKlineResult `json:"result"`
 }
 
 // V5GetMarkPriceKlineResult :
@@ -212,8 +212,8 @@ type V5GetIndexPriceKlineParam struct {
 
 // V5GetIndexPriceKlineResponse :
 type V5GetIndexPriceKlineResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetIndexPriceKlineResult `json:"result"`
+	CommonV5Response
+	Result V5GetIndexPriceKlineResult `json:"result"`
 }
 
 // V5GetIndexPriceKlineResult :
@@ -291,8 +291,8 @@ type V5GetPremiumIndexPriceKlineParam struct {
 
 // V5GetPremiumIndexPriceKlineResponse :
 type V5GetPremiumIndexPriceKlineResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetPremiumIndexPriceKlineResult `json:"result"`
+	CommonV5Response
+	Result V5GetPremiumIndexPriceKlineResult `json:"result"`
 }
 
 // V5GetPremiumIndexPriceKlineResult :
@@ -375,8 +375,8 @@ type V5GetInstrumentsInfoParam struct {
 
 // V5GetInstrumentsInfoResponse :
 type V5GetInstrumentsInfoResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetInstrumentsInfoResult `json:"result"`
+	CommonV5Response
+	Result V5GetInstrumentsInfoResult `json:"result"`
 }
 
 // V5GetInstrumentsInfoResult :
@@ -616,8 +616,8 @@ type V5GetOrderbookParam struct {
 
 // V5GetOrderbookResponse :
 type V5GetOrderbookResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetOrderbookResult `json:"result"`
+	CommonV5Response
+	Result V5GetOrderbookResult `json:"result"`
 }
 
 // V5GetOrderbookResult :
@@ -708,8 +708,8 @@ func (p V5GetTickersParam) validate() error {
 
 // V5GetTickersResponse :
 type V5GetTickersResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetTickersResult `json:"result"`
+	CommonV5Response
+	Result V5GetTickersResult `json:"result"`
 }
 
 // V5GetTickersResult :
@@ -886,8 +886,8 @@ func (p V5GetFundingRateHistoryParam) validate() error {
 
 // V5GetFundingRateHistoryResponse :
 type V5GetFundingRateHistoryResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetFundingRateHistoryResult `json:"result"`
+	CommonV5Response
+	Result V5GetFundingRateHistoryResult `json:"result"`
 }
 
 // V5GetFundingRateHistoryResult :
@@ -950,8 +950,8 @@ func (p V5GetPublicTradingHistoryParam) validate() error {
 
 // V5GetPublicTradingHistoryResponse :
 type V5GetPublicTradingHistoryResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetPublicTradingHistoryResult `json:"result"`
+	CommonV5Response
+	Result V5GetPublicTradingHistoryResult `json:"result"`
 }
 
 // V5GetPublicTradingHistoryResult :
@@ -1018,8 +1018,8 @@ func (p V5GetOpenInterestParam) validate() error {
 
 // V5GetOpenInterestResponse :
 type V5GetOpenInterestResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetOpenInterestResult `json:"result"`
+	CommonV5Response
+	Result V5GetOpenInterestResult `json:"result"`
 }
 
 // V5GetOpenInterestResult :
@@ -1077,16 +1077,16 @@ func (p V5GetHistoricalVolatilityParam) validate() error {
 
 // V5GetHistoricalVolatilityResponse :
 type V5GetHistoricalVolatilityResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetHistoricalVolatilityResult `json:"result"`
+	CommonV5Response
+	Result V5GetHistoricalVolatilityResult `json:"result"`
 }
 
 // UnmarshalJSON : Because the response structure is different from others
 func (r *V5GetHistoricalVolatilityResponse) UnmarshalJSON(data []byte) error {
 	var tmp struct {
-		CommonV5Response `json:",inline"`
-		Category         CategoryV5                          `json:"category"`
-		List             []V5GetHistoricalVolatilityListItem `json:"result"`
+		CommonV5Response
+		Category CategoryV5                          `json:"category"`
+		List     []V5GetHistoricalVolatilityListItem `json:"result"`
 	}
 	if err := json.Unmarshal(data, &tmp); err != nil {
 		return err
@@ -1143,8 +1143,8 @@ type V5GetInsuranceParam struct {
 
 // V5GetInsuranceResponse :
 type V5GetInsuranceResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetInsuranceResult `json:"result"`
+	CommonV5Response
+	Result V5GetInsuranceResult `json:"result"`
 }
 
 // V5GetInsuranceResult :
@@ -1194,8 +1194,8 @@ func (p V5GetRiskLimitParam) validate() error {
 
 // V5GetRiskLimitResponse :
 type V5GetRiskLimitResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetRiskLimitResult `json:"result"`
+	CommonV5Response
+	Result V5GetRiskLimitResult `json:"result"`
 }
 
 // V5GetRiskLimitResult :
@@ -1238,8 +1238,8 @@ func (s *V5MarketService) GetRiskLimit(param V5GetRiskLimitParam) (*V5GetRiskLim
 
 // V5GetServerTimeResponse :
 type V5GetServerTimeResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           GetServerTimeResult `json:"result"`
+	CommonV5Response
+	Result GetServerTimeResult `json:"result"`
 }
 
 // GetServerTime : Get Bybit Server Time
@@ -1263,8 +1263,8 @@ type V5GetNewDeliveryPriceParam struct {
 
 // V5GetNewDeliveryPriceResponse :
 type V5GetNewDeliveryPriceResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetNewDeliveryPriceResult `json:"result"`
+	CommonV5Response
+	Result V5GetNewDeliveryPriceResult `json:"result"`
 }
 
 // V5GetNewDeliveryPriceResult :
@@ -1310,8 +1310,8 @@ type V5GetLongShortRatioParam struct {
 
 // V5GetLongShortRatioResponse :
 type V5GetLongShortRatioResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetLongShortRatioResult `json:"result"`
+	CommonV5Response
+	Result V5GetLongShortRatioResult `json:"result"`
 }
 
 // V5GetLongShortRatioResult :
@@ -1351,8 +1351,8 @@ type V5GetAdlAlertParam struct {
 
 // V5GetAdlAlertResponse :
 type V5GetAdlAlertResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetAdlAlertResult `json:"result"`
+	CommonV5Response
+	Result V5GetAdlAlertResult `json:"result"`
 }
 
 // V5GetAdlAlertResult :
@@ -1401,8 +1401,8 @@ type V5GetCorporateActionParam struct {
 
 // V5GetCorporateActionResponse :
 type V5GetCorporateActionResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetCorporateActionResult `json:"result"`
+	CommonV5Response
+	Result V5GetCorporateActionResult `json:"result"`
 }
 
 // V5GetCorporateActionResult :
@@ -1468,8 +1468,8 @@ type V5GetFeeGroupInfoParam struct {
 
 // V5GetFeeGroupInfoResponse :
 type V5GetFeeGroupInfoResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetFeeGroupInfoResult `json:"result"`
+	CommonV5Response
+	Result V5GetFeeGroupInfoResult `json:"result"`
 }
 
 // V5GetFeeGroupInfoResult :
@@ -1530,8 +1530,8 @@ type V5GetIndexPriceComponentsParam struct {
 
 // V5GetIndexPriceComponentsResponse :
 type V5GetIndexPriceComponentsResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetIndexPriceComponentsResult `json:"result"`
+	CommonV5Response
+	Result V5GetIndexPriceComponentsResult `json:"result"`
 }
 
 // V5GetIndexPriceComponentsResult :
@@ -1582,8 +1582,8 @@ type V5GetInstrumentSummaryParam struct {
 
 // V5GetInstrumentSummaryResponse :
 type V5GetInstrumentSummaryResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetInstrumentSummaryResult `json:"result"`
+	CommonV5Response
+	Result V5GetInstrumentSummaryResult `json:"result"`
 }
 
 // V5GetInstrumentSummaryResult :
@@ -1632,8 +1632,8 @@ type V5GetOptionBaseCoinsParam struct {
 
 // V5GetOptionBaseCoinsResponse :
 type V5GetOptionBaseCoinsResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetOptionBaseCoinsResult `json:"result"`
+	CommonV5Response
+	Result V5GetOptionBaseCoinsResult `json:"result"`
 }
 
 // V5GetOptionBaseCoinsResult :
@@ -1677,8 +1677,8 @@ type V5GetOrderPriceLimitParam struct {
 
 // V5GetOrderPriceLimitResponse :
 type V5GetOrderPriceLimitResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetOrderPriceLimitResult `json:"result"`
+	CommonV5Response
+	Result V5GetOrderPriceLimitResult `json:"result"`
 }
 
 // V5GetOrderPriceLimitResult :
@@ -1713,8 +1713,8 @@ type V5GetFullOrderbookParam struct {
 
 // V5GetFullOrderbookResponse :
 type V5GetFullOrderbookResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetOrderbookResult `json:"result"`
+	CommonV5Response
+	Result V5GetOrderbookResult `json:"result"`
 }
 
 // GetFullOrderbook : Get Full Depth Orderbook

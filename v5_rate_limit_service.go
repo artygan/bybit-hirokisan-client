@@ -34,8 +34,8 @@ type V5SetRateLimitItem struct {
 
 // V5SetRateLimitResponse :
 type V5SetRateLimitResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5SetRateLimitResult `json:"result"`
+	CommonV5Response
+	Result V5SetRateLimitResult `json:"result"`
 }
 
 // V5SetRateLimitResult :
@@ -77,8 +77,8 @@ type V5GetRateLimitParam struct {
 
 // V5GetRateLimitResponse :
 type V5GetRateLimitResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetRateLimitResult `json:"result"`
+	CommonV5Response
+	Result V5GetRateLimitResult `json:"result"`
 }
 
 // V5GetRateLimitResult :
@@ -119,8 +119,8 @@ type V5GetAllRateLimitsParam struct {
 
 // V5GetAllRateLimitsResponse :
 type V5GetAllRateLimitsResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetAllRateLimitsResult `json:"result"`
+	CommonV5Response
+	Result V5GetAllRateLimitsResult `json:"result"`
 }
 
 // V5GetAllRateLimitsResult :
@@ -155,8 +155,8 @@ func (s *V5RateLimitService) GetAllRateLimits(param V5GetAllRateLimitsParam) (*V
 
 // V5GetRateLimitCapResponse :
 type V5GetRateLimitCapResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetRateLimitCapResult `json:"result"`
+	CommonV5Response
+	Result V5GetRateLimitCapResult `json:"result"`
 }
 
 // V5GetRateLimitCapResult :

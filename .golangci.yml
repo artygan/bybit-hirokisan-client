@@ -52,6 +52,7 @@ linters:
         - name: if-return
           severity: warning
           disabled: true
+        - name: struct-tag
     usetesting:
       os-temp-dir: true
   exclusions:

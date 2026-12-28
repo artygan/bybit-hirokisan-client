@@ -50,8 +50,8 @@ type V5CreateSubUIDParam struct {
 
 // V5CreateSubUIDResponse :
 type V5CreateSubUIDResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5CreateSubUIDResult `json:"result"`
+	CommonV5Response
+	Result V5CreateSubUIDResult `json:"result"`
 }
 
 // V5CreateSubUIDResult :
@@ -65,8 +65,8 @@ type V5CreateSubUIDResult struct {
 
 // V5GetSubUIDListResponse :
 type V5GetSubUIDListResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetSubUIDListResult `json:"result"`
+	CommonV5Response
+	Result V5GetSubUIDListResult `json:"result"`
 }
 
 // V5GetSubUIDListResult :
@@ -150,8 +150,8 @@ func (p V5APIKeyPermissionsParam) MarshalJSON() ([]byte, error) {
 
 // V5CreateSubUIDAPIKeyResponse :
 type V5CreateSubUIDAPIKeyResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5CreateSubUIDAPIKeyResult `json:"result"`
+	CommonV5Response
+	Result V5CreateSubUIDAPIKeyResult `json:"result"`
 }
 
 // V5CreateSubUIDAPIKeyResult :
@@ -185,8 +185,8 @@ type V5APIKeyPermissions struct {
 
 // V5APIKeyResponse :
 type V5APIKeyResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5ApiKeyResult `json:"result"`
+	CommonV5Response
+	Result V5ApiKeyResult `json:"result"`
 }
 
 // V5ApiKeyResult :
@@ -300,8 +300,8 @@ func (s *V5UserService) GetAPIKey() (*V5APIKeyResponse, error) {
 
 // V5CreateDemoMemberResponse :
 type V5CreateDemoMemberResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5CreateDemoMemberResult `json:"result"`
+	CommonV5Response
+	Result V5CreateDemoMemberResult `json:"result"`
 }
 
 // V5CreateDemoMemberResult :
@@ -330,8 +330,8 @@ type V5UpdateAPIKeyParam struct {
 
 // V5UpdateAPIKeyResponse :
 type V5UpdateAPIKeyResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5UpdateAPIKeyResult `json:"result"`
+	CommonV5Response
+	Result V5UpdateAPIKeyResult `json:"result"`
 }
 
 // V5UpdateAPIKeyResult :
@@ -372,8 +372,8 @@ type V5UpdateSubUIDAPIKeyParam struct {
 
 // V5UpdateSubUIDAPIKeyResponse :
 type V5UpdateSubUIDAPIKeyResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5UpdateSubUIDAPIKeyResult `json:"result"`
+	CommonV5Response
+	Result V5UpdateSubUIDAPIKeyResult `json:"result"`
 }
 
 // V5UpdateSubUIDAPIKeyResult :
@@ -405,8 +405,8 @@ func (s *V5UserService) UpdateSubUIDAPIKey(param V5UpdateSubUIDAPIKeyParam) (*V5
 
 // V5DeleteAPIKeyResponse :
 type V5DeleteAPIKeyResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           any `json:"result"` // no content
+	CommonV5Response
+	Result any `json:"result"` // no content
 }
 
 // DeleteAPIKey : Delete Master API Key
@@ -428,8 +428,8 @@ type V5DeleteSubUIDAPIKeyParam struct {
 
 // V5DeleteSubUIDAPIKeyResponse :
 type V5DeleteSubUIDAPIKeyResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           any `json:"result"` // no content
+	CommonV5Response
+	Result any `json:"result"` // no content
 }
 
 // DeleteSubUIDAPIKey : Delete Sub API Key
@@ -459,8 +459,8 @@ type V5GetSubUIDAPIKeysParam struct {
 
 // V5GetSubUIDAPIKeysResponse :
 type V5GetSubUIDAPIKeysResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetSubUIDAPIKeysResult `json:"result"`
+	CommonV5Response
+	Result V5GetSubUIDAPIKeysResult `json:"result"`
 }
 
 // V5GetSubUIDAPIKeysResult :
@@ -511,8 +511,8 @@ type V5GetSubMembersParam struct {
 
 // V5GetSubMembersResponse :
 type V5GetSubMembersResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetSubMembersResult `json:"result"`
+	CommonV5Response
+	Result V5GetSubMembersResult `json:"result"`
 }
 
 // V5GetSubMembersResult :
@@ -546,8 +546,8 @@ type V5GetEscrowSubMembersParam struct {
 
 // V5GetEscrowSubMembersResponse :
 type V5GetEscrowSubMembersResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetEscrowSubMembersResult `json:"result"`
+	CommonV5Response
+	Result V5GetEscrowSubMembersResult `json:"result"`
 }
 
 // V5GetEscrowSubMembersResult :
@@ -580,8 +580,8 @@ type V5DeleteSubUIDParam struct {
 
 // V5DeleteSubUIDResponse :
 type V5DeleteSubUIDResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           any `json:"result"` // no content
+	CommonV5Response
+	Result any `json:"result"` // no content
 }
 
 // DeleteSubUID : Delete Sub UID
@@ -609,8 +609,8 @@ type V5FreezeSubUIDParam struct {
 
 // V5FreezeSubUIDResponse :
 type V5FreezeSubUIDResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           any `json:"result"` // no content
+	CommonV5Response
+	Result any `json:"result"` // no content
 }
 
 // FreezeSubUID : Freeze Sub UID
@@ -636,8 +636,8 @@ type V5GetMemberTypeParam struct {
 
 // V5GetMemberTypeResponse :
 type V5GetMemberTypeResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetMemberTypeResult `json:"result"`
+	CommonV5Response
+	Result V5GetMemberTypeResult `json:"result"`
 }
 
 // V5GetMemberTypeResult :
@@ -685,8 +685,8 @@ func (p V5SignAgreementParam) validate() error {
 
 // V5SignAgreementResponse :
 type V5SignAgreementResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           any `json:"result"` // no content
+	CommonV5Response
+	Result any `json:"result"` // no content
 }
 
 // SignAgreement : Sign Agreement
@@ -712,8 +712,8 @@ func (s *V5UserService) SignAgreement(param V5SignAgreementParam) (*V5SignAgreem
 
 // V5GetReferralCodesResponse :
 type V5GetReferralCodesResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetReferralCodesResult `json:"result"`
+	CommonV5Response
+	Result V5GetReferralCodesResult `json:"result"`
 }
 
 // V5GetReferralCodesResult :
@@ -748,8 +748,8 @@ type V5GetFriendReferralsParam struct {
 
 // V5GetFriendReferralsResponse :
 type V5GetFriendReferralsResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetFriendReferralsResult `json:"result"`
+	CommonV5Response
+	Result V5GetFriendReferralsResult `json:"result"`
 }
 
 // V5GetFriendReferralsResult :
@@ -793,8 +793,8 @@ type V5GetAffiliateUserInfoParam struct {
 
 // V5GetAffiliateUserInfoResponse :
 type V5GetAffiliateUserInfoResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetAffiliateUserInfoResult `json:"result"`
+	CommonV5Response
+	Result V5GetAffiliateUserInfoResult `json:"result"`
 }
 
 // V5GetAffiliateUserInfoResult :

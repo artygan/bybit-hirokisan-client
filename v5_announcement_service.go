@@ -26,8 +26,8 @@ type V5GetAnnouncementsParam struct {
 
 // V5GetAnnouncementsResponse :
 type V5GetAnnouncementsResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetAnnouncementsResult `json:"result"`
+	CommonV5Response
+	Result V5GetAnnouncementsResult `json:"result"`
 }
 
 // V5GetAnnouncementsResult :

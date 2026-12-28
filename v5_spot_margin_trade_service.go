@@ -45,8 +45,8 @@ type V5SpotMarginTradeService struct {
 
 // V5GetSpotMarginStateResponse :
 type V5GetSpotMarginStateResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetSpotMarginStateResult `json:"result"`
+	CommonV5Response
+	Result V5GetSpotMarginStateResult `json:"result"`
 }
 
 // V5GetSpotMarginStateResult :
@@ -74,8 +74,8 @@ type V5SwitchSpotMarginModeParam struct {
 
 // V5SwitchSpotMarginModeResponse :
 type V5SwitchSpotMarginModeResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5SwitchSpotMarginModeResult `json:"result"`
+	CommonV5Response
+	Result V5SwitchSpotMarginModeResult `json:"result"`
 }
 
 // V5SwitchSpotMarginModeResult :
@@ -109,8 +109,8 @@ type V5SetSpotMarginLeverageParam struct {
 
 // V5SetSpotMarginLeverageResponse :
 type V5SetSpotMarginLeverageResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           any `json:"result"` // no content
+	CommonV5Response
+	Result any `json:"result"` // no content
 }
 
 // SetLeverage : Set Leverage
@@ -138,8 +138,8 @@ type V5GetVIPMarginDataParam struct {
 
 // V5GetVIPMarginDataResponse :
 type V5GetVIPMarginDataResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetVIPMarginDataResult `json:"result"`
+	CommonV5Response
+	Result V5GetVIPMarginDataResult `json:"result"`
 }
 
 // V5GetVIPMarginDataResult :
@@ -187,8 +187,8 @@ type V5GetSpotMarginCurrencyDataParam struct {
 
 // V5GetSpotMarginCurrencyDataResponse :
 type V5GetSpotMarginCurrencyDataResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetSpotMarginCurrencyDataResult `json:"result"`
+	CommonV5Response
+	Result V5GetSpotMarginCurrencyDataResult `json:"result"`
 }
 
 // V5GetSpotMarginCurrencyDataResult :
@@ -234,8 +234,8 @@ type V5GetSpotMarginCoinStateParam struct {
 
 // V5GetSpotMarginCoinStateResponse :
 type V5GetSpotMarginCoinStateResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetSpotMarginCoinStateResult `json:"result"`
+	CommonV5Response
+	Result V5GetSpotMarginCoinStateResult `json:"result"`
 }
 
 // V5GetSpotMarginCoinStateResult :
@@ -289,8 +289,8 @@ type V5GetTieredCollateralRatioParam struct {
 
 // V5GetTieredCollateralRatioResponse :
 type V5GetTieredCollateralRatioResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetTieredCollateralRatioResult `json:"result"`
+	CommonV5Response
+	Result V5GetTieredCollateralRatioResult `json:"result"`
 }
 
 // V5GetTieredCollateralRatioResult :
@@ -334,8 +334,8 @@ type V5GetSpotMarginPositionTiersParam struct {
 
 // V5GetSpotMarginPositionTiersResponse :
 type V5GetSpotMarginPositionTiersResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetSpotMarginPositionTiersResult `json:"result"`
+	CommonV5Response
+	Result V5GetSpotMarginPositionTiersResult `json:"result"`
 }
 
 // V5GetSpotMarginPositionTiersResult :
@@ -393,8 +393,8 @@ func (p V5GetHistoricalInterestRateParam) validate() error {
 
 // V5GetHistoricalInterestRateResponse :
 type V5GetHistoricalInterestRateResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetHistoricalInterestRateResult `json:"result"`
+	CommonV5Response
+	Result V5GetHistoricalInterestRateResult `json:"result"`
 }
 
 // V5GetHistoricalInterestRateResult :
@@ -438,8 +438,8 @@ type V5GetSpotMarginLiabilityParam struct {
 
 // V5GetSpotMarginLiabilityResponse :
 type V5GetSpotMarginLiabilityResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetSpotMarginLiabilityResult `json:"result"`
+	CommonV5Response
+	Result V5GetSpotMarginLiabilityResult `json:"result"`
 }
 
 // V5GetSpotMarginLiabilityResult :
@@ -475,8 +475,8 @@ type V5GetMaxBorrowableParam struct {
 
 // V5GetMaxBorrowableResponse :
 type V5GetMaxBorrowableResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetMaxBorrowableResult `json:"result"`
+	CommonV5Response
+	Result V5GetMaxBorrowableResult `json:"result"`
 }
 
 // V5GetMaxBorrowableResult :
@@ -508,8 +508,8 @@ type V5GetRepaymentAvailableAmountParam struct {
 
 // V5GetRepaymentAvailableAmountResponse :
 type V5GetRepaymentAvailableAmountResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetRepaymentAvailableAmountResult `json:"result"`
+	CommonV5Response
+	Result V5GetRepaymentAvailableAmountResult `json:"result"`
 }
 
 // V5GetRepaymentAvailableAmountResult :
@@ -541,8 +541,8 @@ type V5GetAutoRepayModeParam struct {
 
 // V5GetAutoRepayModeResponse :
 type V5GetAutoRepayModeResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetAutoRepayModeResult `json:"result"`
+	CommonV5Response
+	Result V5GetAutoRepayModeResult `json:"result"`
 }
 
 // V5GetAutoRepayModeResult :
@@ -581,8 +581,8 @@ type V5SetAutoRepayModeParam struct {
 
 // V5SetAutoRepayModeResponse :
 type V5SetAutoRepayModeResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5SetAutoRepayModeResult `json:"result"`
+	CommonV5Response
+	Result V5SetAutoRepayModeResult `json:"result"`
 }
 
 // V5SetAutoRepayModeResult :
@@ -609,8 +609,8 @@ func (s *V5SpotMarginTradeService) SetAutoRepayMode(param V5SetAutoRepayModePara
 
 // V5GetTradeAutoRepayResponse :
 type V5GetTradeAutoRepayResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetTradeAutoRepayResult `json:"result"`
+	CommonV5Response
+	Result V5GetTradeAutoRepayResult `json:"result"`
 }
 
 // V5GetTradeAutoRepayResult :
@@ -636,8 +636,8 @@ type V5SetTradeAutoRepayParam struct {
 
 // V5SetTradeAutoRepayResponse :
 type V5SetTradeAutoRepayResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5SetTradeAutoRepayResult `json:"result"`
+	CommonV5Response
+	Result V5SetTradeAutoRepayResult `json:"result"`
 }
 
 // V5SetTradeAutoRepayResult :
@@ -675,8 +675,8 @@ type V5CreateFixedBorrowParam struct {
 
 // V5CreateFixedBorrowResponse :
 type V5CreateFixedBorrowResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5CreateFixedBorrowResult `json:"result"`
+	CommonV5Response
+	Result V5CreateFixedBorrowResult `json:"result"`
 }
 
 // V5CreateFixedBorrowResult :
@@ -711,8 +711,8 @@ type V5GetFixedBorrowContractsParam struct {
 
 // V5GetFixedBorrowContractsResponse :
 type V5GetFixedBorrowContractsResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetFixedBorrowContractsResult `json:"result"`
+	CommonV5Response
+	Result V5GetFixedBorrowContractsResult `json:"result"`
 }
 
 // V5GetFixedBorrowContractsResult :
@@ -764,8 +764,8 @@ type V5GetFixedBorrowPenaltyInterestParam struct {
 
 // V5GetFixedBorrowPenaltyInterestResponse :
 type V5GetFixedBorrowPenaltyInterestResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetFixedBorrowPenaltyInterestResult `json:"result"`
+	CommonV5Response
+	Result V5GetFixedBorrowPenaltyInterestResult `json:"result"`
 }
 
 // V5GetFixedBorrowPenaltyInterestResult :
@@ -809,8 +809,8 @@ type V5CancelFixedBorrowParam struct {
 
 // V5CancelFixedBorrowResponse :
 type V5CancelFixedBorrowResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           any `json:"result"` // no content
+	CommonV5Response
+	Result any `json:"result"` // no content
 }
 
 // CancelFixedBorrow : Cancel Fixed-Rate Borrow Order
@@ -842,8 +842,8 @@ type V5GetFixedBorrowOrdersParam struct {
 
 // V5GetFixedBorrowOrdersResponse :
 type V5GetFixedBorrowOrdersResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetFixedBorrowOrdersResult `json:"result"`
+	CommonV5Response
+	Result V5GetFixedBorrowOrdersResult `json:"result"`
 }
 
 // V5GetFixedBorrowOrdersResult :
@@ -894,8 +894,8 @@ type V5GetFixedBorrowQuotesParam struct {
 
 // V5GetFixedBorrowQuotesResponse :
 type V5GetFixedBorrowQuotesResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetFixedBorrowQuotesResult `json:"result"`
+	CommonV5Response
+	Result V5GetFixedBorrowQuotesResult `json:"result"`
 }
 
 // V5GetFixedBorrowQuotesResult :
@@ -936,8 +936,8 @@ type V5RenewFixedBorrowParam struct {
 
 // V5RenewFixedBorrowResponse :
 type V5RenewFixedBorrowResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           string `json:"result"`
+	CommonV5Response
+	Result string `json:"result"`
 }
 
 // RenewFixedBorrow : Renew Fixed-Rate Borrow
@@ -965,8 +965,8 @@ type V5GetFixedAvailableInventoryParam struct {
 
 // V5GetFixedAvailableInventoryResponse :
 type V5GetFixedAvailableInventoryResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetFixedAvailableInventoryResult `json:"result"`
+	CommonV5Response
+	Result V5GetFixedAvailableInventoryResult `json:"result"`
 }
 
 // V5GetFixedAvailableInventoryResult :
@@ -1001,8 +1001,8 @@ type V5GetFlexibleAvailableInventoryParam struct {
 
 // V5GetFlexibleAvailableInventoryResponse :
 type V5GetFlexibleAvailableInventoryResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetFlexibleAvailableInventoryResult `json:"result"`
+	CommonV5Response
+	Result V5GetFlexibleAvailableInventoryResult `json:"result"`
 }
 
 // V5GetFlexibleAvailableInventoryResult :

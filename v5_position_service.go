@@ -48,8 +48,8 @@ type V5GetPositionInfoParam struct {
 
 // V5GetPositionInfoResponse :
 type V5GetPositionInfoResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetPositionInfoResult `json:"result"`
+	CommonV5Response
+	Result V5GetPositionInfoResult `json:"result"`
 }
 
 // V5GetPositionInfoResult :
@@ -134,8 +134,8 @@ type V5SetLeverageParam struct {
 
 // V5SetLeverageResponse :
 type V5SetLeverageResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           any `json:"result"`
+	CommonV5Response
+	Result any `json:"result"`
 }
 
 // SetLeverage :
@@ -201,8 +201,8 @@ func (p V5SetTradingStopParam) validate() error {
 
 // V5SetTradingStopResponse :
 type V5SetTradingStopResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           any `json:"result"` // no content
+	CommonV5Response
+	Result any `json:"result"` // no content
 }
 
 // SetTradingStop :
@@ -242,8 +242,8 @@ func (p V5SetTpSlModeParam) validate() error {
 
 // V5SetTpSlModeResponse :
 type V5SetTpSlModeResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5SetTpSlModeResult `json:"result"`
+	CommonV5Response
+	Result V5SetTpSlModeResult `json:"result"`
 }
 
 // V5SetTpSlModeResult :
@@ -292,8 +292,8 @@ func (p V5SwitchPositionModeParam) validate() error {
 
 // V5SwitchPositionModeResponse :
 type V5SwitchPositionModeResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           any `json:"result"` // no content
+	CommonV5Response
+	Result any `json:"result"` // no content
 }
 
 // SwitchPositionMode :
@@ -329,8 +329,8 @@ type V5GetClosedPnLParam struct {
 
 // V5GetClosedPnLResponse :
 type V5GetClosedPnLResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetClosedPnLResult `json:"result"`
+	CommonV5Response
+	Result V5GetClosedPnLResult `json:"result"`
 }
 
 // V5GetClosedPnLResult :
@@ -405,8 +405,8 @@ func (p V5SwitchPositionMarginModeParam) validate() error {
 
 // V5SwitchPositionMarginModeResponse :
 type V5SwitchPositionMarginModeResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           any `json:"result"` // no content
+	CommonV5Response
+	Result any `json:"result"` // no content
 }
 
 // SwitchPositionMarginMode :
@@ -442,8 +442,8 @@ type V5SetRiskLimitParam struct {
 
 // V5SetRiskLimitResponse :
 type V5SetRiskLimitResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5SetRiskLimitResult `json:"result"`
+	CommonV5Response
+	Result V5SetRiskLimitResult `json:"result"`
 }
 
 // V5SetRiskLimitResult :
@@ -482,8 +482,8 @@ type V5AddMarginParam struct {
 
 // V5AddMarginResponse :
 type V5AddMarginResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5AddMarginResult `json:"result"`
+	CommonV5Response
+	Result V5AddMarginResult `json:"result"`
 }
 
 // V5AddMarginResult :
@@ -540,8 +540,8 @@ type V5SetAutoAddMarginParam struct {
 
 // V5SetAutoAddMarginResponse :
 type V5SetAutoAddMarginResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           any `json:"result"` // no content
+	CommonV5Response
+	Result any `json:"result"` // no content
 }
 
 // SetAutoAddMargin : Set Auto Add Margin
@@ -568,8 +568,8 @@ type V5ConfirmPendingMmrParam struct {
 
 // V5ConfirmPendingMmrResponse :
 type V5ConfirmPendingMmrResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           any `json:"result"` // no content
+	CommonV5Response
+	Result any `json:"result"` // no content
 }
 
 // ConfirmPendingMmr : Confirm New Risk Limit
@@ -602,8 +602,8 @@ type V5GetClosedPositionsParam struct {
 
 // V5GetClosedPositionsResponse :
 type V5GetClosedPositionsResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetClosedPositionsResult `json:"result"`
+	CommonV5Response
+	Result V5GetClosedPositionsResult `json:"result"`
 }
 
 // V5GetClosedPositionsResult :
@@ -665,8 +665,8 @@ type V5MovePositionsItem struct {
 
 // V5MovePositionsResponse :
 type V5MovePositionsResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5MovePositionsResult `json:"result"`
+	CommonV5Response
+	Result V5MovePositionsResult `json:"result"`
 }
 
 // V5MovePositionsResult :
@@ -707,8 +707,8 @@ type V5GetMoveHistoryParam struct {
 
 // V5GetMoveHistoryResponse :
 type V5GetMoveHistoryResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetMoveHistoryResult `json:"result"`
+	CommonV5Response
+	Result V5GetMoveHistoryResult `json:"result"`
 }
 
 // V5GetMoveHistoryResult :
@@ -763,8 +763,8 @@ type V5GetSymbolInfoParam struct {
 
 // V5GetSymbolInfoResponse :
 type V5GetSymbolInfoResponse struct {
-	CommonV5Response `json:",inline"`
-	Result           V5GetSymbolInfoResult `json:"result"`
+	CommonV5Response
+	Result V5GetSymbolInfoResult `json:"result"`
 }
 
 // V5GetSymbolInfoResult :
