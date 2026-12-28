@@ -98,6 +98,12 @@ var v5DocExamples = []struct {
 	{page: "websocket/private/position", resp: V5WebsocketPrivatePositionResponse{}},
 	{page: "websocket/private/execution", resp: V5WebsocketPrivateExecutionResponse{}},
 	{page: "websocket/private/wallet", resp: V5WebsocketPrivateWalletResponse{}},
+	{page: "order/batch-place", resp: V5BatchCreateOrderResponse{}},
+	{page: "order/batch-amend", resp: V5BatchAmendOrderResponse{}},
+	{page: "order/batch-cancel", resp: V5BatchCancelOrderResponse{}},
+	{page: "order/pre-check-order", resp: V5PreCheckOrderResponse{}},
+	{page: "order/spot-borrow-quota", resp: V5GetSpotBorrowQuotaResponse{}},
+	{page: "order/dcp", resp: V5SetDisconnectCancelAllResponse{}},
 }
 
 // v5DocTicker chooses the ticker type by the symbol of an example, as the messages have no category.

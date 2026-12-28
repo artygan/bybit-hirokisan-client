@@ -2,6 +2,7 @@ package bybit
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 
 	"github.com/google/go-querystring/query"
@@ -15,6 +16,12 @@ type V5OrderServiceI interface {
 	GetOpenOrders(V5GetOpenOrdersParam) (*V5GetOrdersResponse, error)
 	CancelAllOrders(V5CancelAllOrdersParam) (*V5CancelAllOrdersResponse, error)
 	GetHistoryOrders(V5GetHistoryOrdersParam) (*V5GetOrdersResponse, error)
+	BatchCreateOrder(V5BatchCreateOrderParam) (*V5BatchCreateOrderResponse, error)
+	BatchAmendOrder(V5BatchAmendOrderParam) (*V5BatchAmendOrderResponse, error)
+	BatchCancelOrder(V5BatchCancelOrderParam) (*V5BatchCancelOrderResponse, error)
+	PreCheckOrder(V5CreateOrderParam) (*V5PreCheckOrderResponse, error)
+	GetSpotBorrowQuota(V5GetSpotBorrowQuotaParam) (*V5GetSpotBorrowQuotaResponse, error)
+	SetDisconnectCancelAll(V5SetDisconnectCancelAllParam) (*V5SetDisconnectCancelAllResponse, error)
 }
 
 // V5OrderService :
@@ -447,6 +454,413 @@ func (s *V5OrderService) CancelAllOrders(param V5CancelAllOrdersParam) (*V5Cance
 
 	if err := s.client.postV5JSON("/v5/order/cancel-all", body, &res); err != nil {
 		return &res, err
+	}
+
+	return &res, nil
+}
+
+// Maximum number of orders in one batch request
+const (
+	V5BatchOrderLimitOption     = 5
+	V5BatchOrderLimitDerivative = 20 // linear and inverse
+	V5BatchOrderLimitSpot       = 10
+)
+
+func validateV5BatchSize(category CategoryV5, size int) error {
+	limit := V5BatchOrderLimitDerivative
+	switch category {
+	case CategoryV5Linear, CategoryV5Inverse:
+	case CategoryV5Option:
+		limit = V5BatchOrderLimitOption
+	case CategoryV5Spot:
+		limit = V5BatchOrderLimitSpot
+	default:
+		return fmt.Errorf("unsupported category: %q", category)
+	}
+	if size == 0 {
+		return fmt.Errorf("request needs at least one order")
+	}
+	if size > limit {
+		return fmt.Errorf("request has %d orders, the limit for %s is %d", size, category, limit)
+	}
+	return nil
+}
+
+// V5BatchRetExtInfo : results of the single orders of a batch, in the order of the request
+type V5BatchRetExtInfo struct {
+	List []V5BatchOrderStatus `json:"list"`
+}
+
+// Err returns the errors of all rejected orders joined together, or nil when every order is accepted.
+func (i V5BatchRetExtInfo) Err() error {
+	var errs []error
+	for n, status := range i.List {
+		if err := status.Err(); err != nil {
+			errs = append(errs, fmt.Errorf("order %d: %w", n, err))
+		}
+	}
+	return errors.Join(errs...)
+}
+
+// V5BatchOrderStatus :
+type V5BatchOrderStatus struct {
+	Code int    `json:"code"`
+	Msg  string `json:"msg"`
+}
+
+// Err returns *ErrorResponse when the order is rejected.
+func (s V5BatchOrderStatus) Err() error {
+	if s.Code == 0 {
+		return nil
+	}
+	return &ErrorResponse{RetCode: s.Code, RetMsg: s.Msg}
+}
+
+// V5BatchCreateOrderParam :
+type V5BatchCreateOrderParam struct {
+	Category CategoryV5               `json:"category"`
+	Request  []V5BatchCreateOrderItem `json:"request"`
+}
+
+// V5BatchCreateOrderItem :
+type V5BatchCreateOrderItem struct {
+	Symbol    SymbolV5  `json:"symbol"`
+	Side      Side      `json:"side"`
+	OrderType OrderType `json:"orderType"`
+	Qty       string    `json:"qty"`
+
+	IsLeverage            *IsLeverage       `json:"isLeverage,omitempty"`
+	MarketUnit            *MarketUnit       `json:"marketUnit,omitempty"` // The unit for qty when create Spot market orders for UTA account.
+	Price                 *string           `json:"price,omitempty"`
+	TriggerDirection      *TriggerDirection `json:"triggerDirection,omitempty"`
+	OrderFilter           *OrderFilter      `json:"orderFilter,omitempty"` // If not passed, Order by default
+	TriggerPrice          *string           `json:"triggerPrice,omitempty"`
+	TriggerBy             *TriggerBy        `json:"triggerBy,omitempty"`
+	OrderIv               *string           `json:"orderIv,omitempty"`     // option only.
+	TimeInForce           *TimeInForce      `json:"timeInForce,omitempty"` // If not passed, GTC is used by default
+	PositionIdx           *PositionIdx      `json:"positionIdx,omitempty"` // Under hedge-mode, this param is required
+	OrderLinkID           *string           `json:"orderLinkId,omitempty"`
+	TakeProfit            *string           `json:"takeProfit,omitempty"`
+	StopLoss              *string           `json:"stopLoss,omitempty"`
+	TpTriggerBy           *TriggerBy        `json:"tpTriggerBy,omitempty"`
+	SlTriggerBy           *TriggerBy        `json:"slTriggerBy,omitempty"`
+	ReduceOnly            *bool             `json:"reduceOnly,omitempty"`
+	CloseOnTrigger        *bool             `json:"closeOnTrigger,omitempty"`
+	SmpType               *string           `json:"smpType,omitempty"`
+	MarketMakerProtection *bool             `json:"mmp,omitempty"` // option only
+	TpSlMode              *TpSlMode         `json:"tpslMode,omitempty"`
+	TpLimitPrice          *string           `json:"tpLimitPrice,omitempty"`
+	SlLimitPrice          *string           `json:"slLimitPrice,omitempty"`
+	TpOrderType           *OrderType        `json:"tpOrderType,omitempty"`
+	SlOrderType           *OrderType        `json:"slOrderType,omitempty"`
+}
+
+func (p V5BatchCreateOrderParam) validate() error {
+	return validateV5BatchSize(p.Category, len(p.Request))
+}
+
+// V5BatchCreateOrderResponse :
+type V5BatchCreateOrderResponse struct {
+	CommonV5Response `json:",inline"`
+	Result           V5BatchCreateOrderResult `json:"result"`
+	RetExtInfo       V5BatchRetExtInfo        `json:"retExtInfo"`
+}
+
+// V5BatchCreateOrderResult :
+type V5BatchCreateOrderResult struct {
+	List []V5BatchCreateOrderResultItem `json:"list"`
+}
+
+// V5BatchCreateOrderResultItem :
+type V5BatchCreateOrderResultItem struct {
+	Category    CategoryV5 `json:"category"`
+	Symbol      SymbolV5   `json:"symbol"`
+	OrderID     string     `json:"orderId"`
+	OrderLinkID string     `json:"orderLinkId"`
+	CreateAt    string     `json:"createAt"` // Order created time (ms)
+}
+
+// BatchCreateOrder : Batch Place Order
+//
+// An error is returned only when the whole request is rejected. A nil error does not mean that every order
+// is accepted: check V5BatchRetExtInfo of the response, which has one entry per order.
+func (s *V5OrderService) BatchCreateOrder(param V5BatchCreateOrderParam) (*V5BatchCreateOrderResponse, error) {
+	var res V5BatchCreateOrderResponse
+
+	if err := param.validate(); err != nil {
+		return nil, fmt.Errorf("validate param: %w", err)
+	}
+
+	body, err := json.Marshal(param)
+	if err != nil {
+		return nil, fmt.Errorf("json marshal: %w", err)
+	}
+
+	if err := s.client.postV5JSON("/v5/order/create-batch", body, &res); err != nil {
+		return nil, err
+	}
+
+	return &res, nil
+}
+
+// V5BatchAmendOrderParam :
+type V5BatchAmendOrderParam struct {
+	Category CategoryV5              `json:"category"`
+	Request  []V5BatchAmendOrderItem `json:"request"`
+}
+
+// V5BatchAmendOrderItem :
+type V5BatchAmendOrderItem struct {
+	Symbol SymbolV5 `json:"symbol"`
+
+	OrderID      *string    `json:"orderId,omitempty"`
+	OrderLinkID  *string    `json:"orderLinkId,omitempty"`
+	OrderIv      *string    `json:"orderIv,omitempty"`
+	TriggerPrice *string    `json:"triggerPrice,omitempty"`
+	Qty          *string    `json:"qty,omitempty"`
+	Price        *string    `json:"price,omitempty"`
+	TpSlMode     *TpSlMode  `json:"tpslMode,omitempty"`
+	TakeProfit   *string    `json:"takeProfit,omitempty"`
+	StopLoss     *string    `json:"stopLoss,omitempty"`
+	TpTriggerBy  *TriggerBy `json:"tpTriggerBy,omitempty"`
+	SlTriggerBy  *TriggerBy `json:"slTriggerBy,omitempty"`
+	TriggerBy    *TriggerBy `json:"triggerBy,omitempty"`
+	TpLimitPrice *string    `json:"tpLimitPrice,omitempty"`
+	SlLimitPrice *string    `json:"slLimitPrice,omitempty"`
+}
+
+func (p V5BatchAmendOrderParam) validate() error {
+	if err := validateV5BatchSize(p.Category, len(p.Request)); err != nil {
+		return err
+	}
+	for n, item := range p.Request {
+		if item.OrderID == nil && item.OrderLinkID == nil {
+			return fmt.Errorf("order %d: orderId or orderLinkId must be passed", n)
+		}
+		if p.Category != CategoryV5Option && item.OrderIv != nil {
+			return fmt.Errorf("order %d: orderIv is for option only", n)
+		}
+	}
+	return nil
+}
+
+// V5BatchAmendOrderResponse :
+type V5BatchAmendOrderResponse struct {
+	CommonV5Response `json:",inline"`
+	Result           V5BatchAmendOrderResult `json:"result"`
+	RetExtInfo       V5BatchRetExtInfo       `json:"retExtInfo"`
+}
+
+// V5BatchAmendOrderResult :
+type V5BatchAmendOrderResult struct {
+	List []V5BatchOrderResultItem `json:"list"`
+}
+
+// V5BatchOrderResultItem :
+type V5BatchOrderResultItem struct {
+	Category    CategoryV5 `json:"category"`
+	Symbol      SymbolV5   `json:"symbol"`
+	OrderID     string     `json:"orderId"`
+	OrderLinkID string     `json:"orderLinkId"`
+}
+
+// BatchAmendOrder : Batch Amend Order
+//
+// An error is returned only when the whole request is rejected. A nil error does not mean that every order
+// is accepted: check V5BatchRetExtInfo of the response, which has one entry per order.
+func (s *V5OrderService) BatchAmendOrder(param V5BatchAmendOrderParam) (*V5BatchAmendOrderResponse, error) {
+	var res V5BatchAmendOrderResponse
+
+	if err := param.validate(); err != nil {
+		return nil, fmt.Errorf("validate param: %w", err)
+	}
+
+	body, err := json.Marshal(param)
+	if err != nil {
+		return nil, fmt.Errorf("json marshal: %w", err)
+	}
+
+	if err := s.client.postV5JSON("/v5/order/amend-batch", body, &res); err != nil {
+		return nil, err
+	}
+
+	return &res, nil
+}
+
+// V5BatchCancelOrderParam :
+type V5BatchCancelOrderParam struct {
+	Category CategoryV5               `json:"category"`
+	Request  []V5BatchCancelOrderItem `json:"request"`
+}
+
+// V5BatchCancelOrderItem :
+type V5BatchCancelOrderItem struct {
+	Symbol SymbolV5 `json:"symbol"`
+
+	OrderID     *string `json:"orderId,omitempty"`
+	OrderLinkID *string `json:"orderLinkId,omitempty"`
+}
+
+func (p V5BatchCancelOrderParam) validate() error {
+	if err := validateV5BatchSize(p.Category, len(p.Request)); err != nil {
+		return err
+	}
+	for n, item := range p.Request {
+		if item.OrderID == nil && item.OrderLinkID == nil {
+			return fmt.Errorf("order %d: orderId or orderLinkId must be passed", n)
+		}
+	}
+	return nil
+}
+
+// V5BatchCancelOrderResponse :
+type V5BatchCancelOrderResponse struct {
+	CommonV5Response `json:",inline"`
+	Result           V5BatchCancelOrderResult `json:"result"`
+	RetExtInfo       V5BatchRetExtInfo        `json:"retExtInfo"`
+}
+
+// V5BatchCancelOrderResult :
+type V5BatchCancelOrderResult struct {
+	List []V5BatchOrderResultItem `json:"list"`
+}
+
+// BatchCancelOrder : Batch Cancel Order
+//
+// An error is returned only when the whole request is rejected. A nil error does not mean that every order
+// is accepted: check V5BatchRetExtInfo of the response, which has one entry per order.
+func (s *V5OrderService) BatchCancelOrder(param V5BatchCancelOrderParam) (*V5BatchCancelOrderResponse, error) {
+	var res V5BatchCancelOrderResponse
+
+	if err := param.validate(); err != nil {
+		return nil, fmt.Errorf("validate param: %w", err)
+	}
+
+	body, err := json.Marshal(param)
+	if err != nil {
+		return nil, fmt.Errorf("json marshal: %w", err)
+	}
+
+	if err := s.client.postV5JSON("/v5/order/cancel-batch", body, &res); err != nil {
+		return nil, err
+	}
+
+	return &res, nil
+}
+
+// V5PreCheckOrderResponse :
+type V5PreCheckOrderResponse struct {
+	CommonV5Response `json:",inline"`
+	Result           V5PreCheckOrderResult `json:"result"`
+}
+
+// V5PreCheckOrderResult : rates keep four decimal places, 30 means 30/1e4 = 0.30%
+type V5PreCheckOrderResult struct {
+	OrderID     string `json:"orderId"`
+	OrderLinkID string `json:"orderLinkId"`
+	PreImrE4    string `json:"preImrE4"`  // Initial margin rate before the order
+	PreMmrE4    string `json:"preMmrE4"`  // Maintenance margin rate before the order
+	PostImrE4   string `json:"postImrE4"` // Initial margin rate after the order
+	PostMmrE4   string `json:"postMmrE4"` // Maintenance margin rate after the order
+}
+
+// PreCheckOrder : Pre Check Order
+//
+// It calculates the margin rates of the account before and after the order, without placing it.
+// Cross margin and portfolio margin only; conditional orders are not supported.
+func (s *V5OrderService) PreCheckOrder(param V5CreateOrderParam) (*V5PreCheckOrderResponse, error) {
+	var res V5PreCheckOrderResponse
+
+	body, err := json.Marshal(param)
+	if err != nil {
+		return nil, fmt.Errorf("json marshal: %w", err)
+	}
+
+	if err := s.client.postV5JSON("/v5/order/pre-check", body, &res); err != nil {
+		return nil, err
+	}
+
+	return &res, nil
+}
+
+// V5GetSpotBorrowQuotaParam :
+type V5GetSpotBorrowQuotaParam struct {
+	Category CategoryV5 `url:"category"` // spot
+	Symbol   SymbolV5   `url:"symbol"`
+	Side     Side       `url:"side"`
+}
+
+// V5GetSpotBorrowQuotaResponse :
+type V5GetSpotBorrowQuotaResponse struct {
+	CommonV5Response `json:",inline"`
+	Result           V5GetSpotBorrowQuotaResult `json:"result"`
+}
+
+// V5GetSpotBorrowQuotaResult :
+type V5GetSpotBorrowQuotaResult struct {
+	Symbol             SymbolV5 `json:"symbol"`
+	Side               Side     `json:"side"`
+	MaxTradeQty        string   `json:"maxTradeQty"`        // Maximum base coin qty, borrowed funds included when margin trading is on
+	MaxTradeAmount     string   `json:"maxTradeAmount"`     // Maximum quote coin amount, borrowed funds included when margin trading is on
+	SpotMaxTradeQty    string   `json:"spotMaxTradeQty"`    // Maximum base coin qty without borrowing
+	SpotMaxTradeAmount string   `json:"spotMaxTradeAmount"` // Maximum quote coin amount without borrowing
+	BorrowCoin         Coin     `json:"borrowCoin"`
+}
+
+// GetSpotBorrowQuota : Get Borrow Quota (Spot)
+func (s *V5OrderService) GetSpotBorrowQuota(param V5GetSpotBorrowQuotaParam) (*V5GetSpotBorrowQuotaResponse, error) {
+	var res V5GetSpotBorrowQuotaResponse
+
+	queryString, err := query.Values(param)
+	if err != nil {
+		return nil, err
+	}
+
+	if err := s.client.getV5Privately("/v5/order/spot-borrow-check", queryString, &res); err != nil {
+		return nil, err
+	}
+
+	return &res, nil
+}
+
+// V5SetDisconnectCancelAllParam :
+type V5SetDisconnectCancelAllParam struct {
+	TimeWindow int `json:"timeWindow"` // Disconnection timing window, from 3 to 300 seconds
+
+	Product *DcpProductV5 `json:"product,omitempty"` // If not passed, OPTIONS by default
+}
+
+func (p V5SetDisconnectCancelAllParam) validate() error {
+	if p.TimeWindow < 3 || p.TimeWindow > 300 {
+		return fmt.Errorf("timeWindow must be from 3 to 300 seconds, got %d", p.TimeWindow)
+	}
+	return nil
+}
+
+// V5SetDisconnectCancelAllResponse :
+type V5SetDisconnectCancelAllResponse struct {
+	CommonV5Response `json:",inline"`
+	Result           interface{} `json:"result"` // no content
+}
+
+// SetDisconnectCancelAll : Set Disconnect Cancel All (DCP)
+//
+// DCP is available for institutional clients only and works while a private WebSocket connection is subscribed
+// to the "dcp" topic. New settings need about 10 seconds to take effect.
+func (s *V5OrderService) SetDisconnectCancelAll(param V5SetDisconnectCancelAllParam) (*V5SetDisconnectCancelAllResponse, error) {
+	var res V5SetDisconnectCancelAllResponse
+
+	if err := param.validate(); err != nil {
+		return nil, fmt.Errorf("validate param: %w", err)
+	}
+
+	body, err := json.Marshal(param)
+	if err != nil {
+		return nil, fmt.Errorf("json marshal: %w", err)
+	}
+
+	if err := s.client.postV5JSON("/v5/order/disconnected-cancel-all", body, &res); err != nil {
+		return nil, err
 	}
 
 	return &res, nil

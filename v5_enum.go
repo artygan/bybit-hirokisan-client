@@ -875,3 +875,15 @@ const (
 	// BboSideTypeV5Counterparty : the opposite side
 	BboSideTypeV5Counterparty = BboSideTypeV5("Counterparty")
 )
+
+// DcpProductV5 : product type of the disconnect cancel all settings
+type DcpProductV5 string
+
+const (
+	// DcpProductV5Options :
+	DcpProductV5Options = DcpProductV5("OPTIONS")
+	// DcpProductV5Derivatives :
+	DcpProductV5Derivatives = DcpProductV5("DERIVATIVES")
+	// DcpProductV5Spot :
+	DcpProductV5Spot = DcpProductV5("SPOT")
+)

@@ -153,6 +153,12 @@ The following API endpoints have been implemented
 - [`/v5/order/realtime` Get Open Orders](https://bybit-exchange.github.io/docs/v5/order/open-order)
 - [`/v5/order/cancel-all` Cancel All Orders](https://bybit-exchange.github.io/docs/v5/order/cancel-all)
 - [`/v5/order/history` Get Order History](https://bybit-exchange.github.io/docs/v5/order/order-list)
+- [`/v5/order/create-batch` Batch Place Order](https://bybit-exchange.github.io/docs/v5/order/batch-place)
+- [`/v5/order/amend-batch` Batch Amend Order](https://bybit-exchange.github.io/docs/v5/order/batch-amend)
+- [`/v5/order/cancel-batch` Batch Cancel Order](https://bybit-exchange.github.io/docs/v5/order/batch-cancel)
+- [`/v5/order/pre-check` Pre Check Order](https://bybit-exchange.github.io/docs/v5/order/pre-check-order)
+- [`/v5/order/spot-borrow-check` Get Borrow Quota (Spot)](https://bybit-exchange.github.io/docs/v5/order/spot-borrow-quota)
+- [`/v5/order/disconnected-cancel-all` Set Disconnect Cancel All](https://bybit-exchange.github.io/docs/v5/order/dcp)
 
 #### Account
 
