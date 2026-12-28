@@ -968,3 +968,37 @@ const (
 	// ConvertStatusV5PartialFulfillment : small balance conversions only
 	ConvertStatusV5PartialFulfillment = ConvertStatusV5("partial_fulfillment")
 )
+
+// RateLimitBizTypeV5 : product group of an API rate limit
+type RateLimitBizTypeV5 string
+
+const (
+	// RateLimitBizTypeV5Spot :
+	RateLimitBizTypeV5Spot = RateLimitBizTypeV5("SPOT")
+	// RateLimitBizTypeV5Derivatives :
+	RateLimitBizTypeV5Derivatives = RateLimitBizTypeV5("DERIVATIVES")
+	// RateLimitBizTypeV5Options :
+	RateLimitBizTypeV5Options = RateLimitBizTypeV5("OPTIONS")
+)
+
+// AnnouncementTypeV5 :
+type AnnouncementTypeV5 string
+
+const (
+	// AnnouncementTypeV5NewCrypto :
+	AnnouncementTypeV5NewCrypto = AnnouncementTypeV5("new_crypto")
+	// AnnouncementTypeV5LatestBybitNews :
+	AnnouncementTypeV5LatestBybitNews = AnnouncementTypeV5("latest_bybit_news")
+	// AnnouncementTypeV5Delistings :
+	AnnouncementTypeV5Delistings = AnnouncementTypeV5("delistings")
+	// AnnouncementTypeV5LatestActivities :
+	AnnouncementTypeV5LatestActivities = AnnouncementTypeV5("latest_activities")
+	// AnnouncementTypeV5ProductUpdates :
+	AnnouncementTypeV5ProductUpdates = AnnouncementTypeV5("product_updates")
+	// AnnouncementTypeV5MaintenanceUpdates :
+	AnnouncementTypeV5MaintenanceUpdates = AnnouncementTypeV5("maintenance_updates")
+	// AnnouncementTypeV5NewFiatListings :
+	AnnouncementTypeV5NewFiatListings = AnnouncementTypeV5("new_fiat_listings")
+	// AnnouncementTypeV5Other :
+	AnnouncementTypeV5Other = AnnouncementTypeV5("other")
+)

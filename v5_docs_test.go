@@ -209,6 +209,17 @@ var v5DocExamples = []struct {
 	{page: "user/referral-code", resp: V5GetReferralCodesResponse{}},
 	{page: "user/friend-referral", resp: V5GetFriendReferralsResponse{}},
 	{page: "affiliate/affiliate-info", resp: V5GetAffiliateUserInfoResponse{}},
+	{page: "rate-limit/rules-for-pros/apilimit-set", resp: V5SetRateLimitResponse{}},
+	{page: "rate-limit/rules-for-pros/apilimit-query", resp: V5GetRateLimitResponse{}},
+	{page: "rate-limit/rules-for-pros/apilimit-query-all", resp: V5GetAllRateLimitsResponse{}},
+	{page: "rate-limit/rules-for-pros/apilimit-query-cap", resp: V5GetRateLimitCapResponse{}},
+	{page: "announcement", resp: V5GetAnnouncementsResponse{}},
+	{page: "pre-upgrade/order-list", resp: V5GetPreUpgradeOrderHistoryResponse{}},
+	{page: "pre-upgrade/execution", resp: V5GetPreUpgradeExecutionListResponse{}},
+	{page: "pre-upgrade/close-pnl", resp: V5GetPreUpgradeClosedPnLResponse{}},
+	{page: "pre-upgrade/transaction-log", resp: V5GetPreUpgradeTransactionLogResponse{}},
+	{page: "pre-upgrade/delivery", resp: V5GetPreUpgradeDeliveryRecordResponse{}},
+	{page: "pre-upgrade/settlement", resp: V5GetPreUpgradeSettlementRecordResponse{}},
 }
 
 // v5DocTicker chooses the ticker type by the symbol of an example, as the messages have no category.

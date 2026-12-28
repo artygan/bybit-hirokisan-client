@@ -302,6 +302,25 @@ The following API endpoints have been implemented
 - [`/v5/spot-margin-trade/fixed-available-inventory` Get Fixed-Rate Available Inventory](https://bybit-exchange.github.io/docs/v5/spot-margin-uta/fixed-available-inventory)
 - [`/v5/spot-margin-trade/flexible-available-inventory` Get Flexible Available Inventory](https://bybit-exchange.github.io/docs/v5/spot-margin-uta/flexible-available-inventory)
 
+#### Rate Limit
+
+- [`/v5/apilimit/set` Set Rate Limit](https://bybit-exchange.github.io/docs/v5/rate-limit/rules-for-pros/apilimit-set)
+- [`/v5/apilimit/query` Get Rate Limit](https://bybit-exchange.github.io/docs/v5/rate-limit/rules-for-pros/apilimit-query)
+- [`/v5/apilimit/query-all` Get All Rate Limits](https://bybit-exchange.github.io/docs/v5/rate-limit/rules-for-pros/apilimit-query-all)
+- [`/v5/apilimit/query-cap` Get Rate Limit Cap](https://bybit-exchange.github.io/docs/v5/rate-limit/rules-for-pros/apilimit-query-cap)
+
+#### Announcement
+
+- [`/v5/announcements/index` Get Announcement](https://bybit-exchange.github.io/docs/v5/announcement)
+
+#### Pre-upgrade
+
+- [`/v5/pre-upgrade/order/history` Get Pre-upgrade Order History](https://bybit-exchange.github.io/docs/v5/pre-upgrade/order-list)
+- [`/v5/pre-upgrade/execution/list` Get Pre-upgrade Trade History](https://bybit-exchange.github.io/docs/v5/pre-upgrade/execution)
+- [`/v5/pre-upgrade/position/closed-pnl` Get Pre-upgrade Closed PnL](https://bybit-exchange.github.io/docs/v5/pre-upgrade/close-pnl)
+- [`/v5/pre-upgrade/account/transaction-log` Get Pre-upgrade Transaction Log](https://bybit-exchange.github.io/docs/v5/pre-upgrade/transaction-log)
+- [`/v5/pre-upgrade/asset/delivery-record` Get Pre-upgrade Delivery Record](https://bybit-exchange.github.io/docs/v5/pre-upgrade/delivery)
+- [`/v5/pre-upgrade/asset/settlement-record` Get Pre-upgrade USDC Session Settlement](https://bybit-exchange.github.io/docs/v5/pre-upgrade/settlement)
 
 ### [deprecated] REST API
 

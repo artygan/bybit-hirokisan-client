@@ -12,6 +12,9 @@ type V5ServiceI interface {
 	SpotMarginTrade() V5SpotMarginTradeServiceI
 	Asset() V5AssetServiceI
 	User() V5UserServiceI
+	RateLimit() V5RateLimitServiceI
+	Announcement() V5AnnouncementServiceI
+	PreUpgrade() V5PreUpgradeServiceI
 }
 
 // V5Service :
@@ -64,6 +67,21 @@ func (s *V5Service) Asset() V5AssetServiceI {
 // User :
 func (s *V5Service) User() V5UserServiceI {
 	return &V5UserService{s.client}
+}
+
+// RateLimit :
+func (s *V5Service) RateLimit() V5RateLimitServiceI {
+	return &V5RateLimitService{s.client}
+}
+
+// Announcement :
+func (s *V5Service) Announcement() V5AnnouncementServiceI {
+	return &V5AnnouncementService{s.client}
+}
+
+// PreUpgrade :
+func (s *V5Service) PreUpgrade() V5PreUpgradeServiceI {
+	return &V5PreUpgradeService{s.client}
 }
 
 // V5 :
