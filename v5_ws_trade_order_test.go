@@ -2,7 +2,6 @@ package bybit
 
 import (
 	"encoding/json"
-	"errors"
 	"strconv"
 	"strings"
 	"testing"
@@ -165,7 +164,7 @@ func TestV5WebsocketTrade_Orders(t *testing.T) {
 			require.NoError(t, svc.Run())
 			require.Len(t, responses, 1)
 			resp := responses[0]
-			assert.NoError(t, resp.Err())
+			require.NoError(t, resp.Err())
 			assert.Equal(t, "test-005", resp.ReqID)
 			assert.EqualValues(t, tt.op, resp.Op)
 			assert.Equal(t, V5WebsocketTradeHeader{
@@ -224,19 +223,19 @@ func TestV5WebsocketTrade_InvalidRequest(t *testing.T) {
 	order := &V5CreateOrderParam{Category: CategoryV5Linear, Symbol: SymbolV5BTCUSDT}
 	cancel := &V5CancelOrderParam{Category: CategoryV5Linear, Symbol: SymbolV5BTCUSDT}
 
-	assert.ErrorContains(t, svc.CreateOrder(nil), "exactly one order")
-	assert.ErrorContains(t, svc.CreateOrder([]*V5CreateOrderParam{order, order}), "use BatchCreateOrder")
-	assert.ErrorContains(t, svc.CancelOrder(nil), "exactly one order")
-	assert.ErrorContains(t, svc.CancelOrder([]*V5CancelOrderParam{cancel, cancel}), "use BatchCancelOrder")
-	assert.ErrorContains(t, svc.AmendOrder(V5AmendOrderParam{Category: CategoryV5Linear}), "orderId or orderLinkId")
-	assert.ErrorContains(t, svc.BatchCreateOrder(V5BatchCreateOrderParam{Category: CategoryV5Linear}), "at least one order")
-	assert.ErrorContains(t, svc.BatchAmendOrder(V5BatchAmendOrderParam{Category: CategoryV5Linear}), "at least one order")
-	assert.ErrorContains(t, svc.BatchCancelOrder(V5BatchCancelOrderParam{
+	require.ErrorContains(t, svc.CreateOrder(nil), "exactly one order")
+	require.ErrorContains(t, svc.CreateOrder([]*V5CreateOrderParam{order, order}), "use BatchCreateOrder")
+	require.ErrorContains(t, svc.CancelOrder(nil), "exactly one order")
+	require.ErrorContains(t, svc.CancelOrder([]*V5CancelOrderParam{cancel, cancel}), "use BatchCancelOrder")
+	require.ErrorContains(t, svc.AmendOrder(V5AmendOrderParam{Category: CategoryV5Linear}), "orderId or orderLinkId")
+	require.ErrorContains(t, svc.BatchCreateOrder(V5BatchCreateOrderParam{Category: CategoryV5Linear}), "at least one order")
+	require.ErrorContains(t, svc.BatchAmendOrder(V5BatchAmendOrderParam{Category: CategoryV5Linear}), "at least one order")
+	require.ErrorContains(t, svc.BatchCancelOrder(V5BatchCancelOrderParam{
 		Category: CategoryV5Option,
 		Request:  make([]V5BatchCancelOrderItem, V5BatchOrderLimitOption+1),
 	}), "the limit for option is 5")
-	assert.ErrorContains(t, svc.CreateOrder([]*V5CreateOrderParam{order}, WithReqID("")), "reqId")
-	assert.ErrorContains(t, svc.CreateOrder([]*V5CreateOrderParam{order}, WithReqID(strings.Repeat("1", 37))), "reqId")
+	require.ErrorContains(t, svc.CreateOrder([]*V5CreateOrderParam{order}, WithReqID("")), "reqId")
+	require.ErrorContains(t, svc.CreateOrder([]*V5CreateOrderParam{order}, WithReqID(strings.Repeat("1", 37))), "reqId")
 }
 
 func TestV5WebsocketTrade_Rejected(t *testing.T) {
@@ -295,7 +294,7 @@ func TestV5WebsocketTrade_Rejected(t *testing.T) {
 				})
 				send(svc)
 
-				assert.NoError(t, svc.Run(), "a rejected order does not close the connection")
+				require.NoError(t, svc.Run(), "a rejected order does not close the connection")
 
 				var errResp *ErrorResponse
 				require.ErrorAs(t, got, &errResp)
@@ -308,7 +307,7 @@ func TestV5WebsocketTrade_Rejected(t *testing.T) {
 				send(svc)
 
 				var errResp *ErrorResponse
-				assert.True(t, errors.As(svc.Run(), &errResp))
+				assert.ErrorAs(t, svc.Run(), &errResp)
 			})
 			t.Run("without a function", func(t *testing.T) {
 				svc := newV5WebsocketTradeTestService(t, tt.respBody)

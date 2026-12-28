@@ -424,7 +424,7 @@ func (s *V5WebsocketPublicService) Close() error {
 }
 
 // sendTopicCommand : op is subscribe or unsubscribe
-func (s *V5WebsocketPublicService) sendTopicCommand(op string, topic string) error {
+func (s *V5WebsocketPublicService) sendTopicCommand(op, topic string) error {
 	buf, err := buildV5TopicCommand(op, topic)
 	if err != nil {
 		return err

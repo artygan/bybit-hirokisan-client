@@ -353,11 +353,13 @@ func readV5DocExamples(t *testing.T, page string) (examples []map[string]any) {
 
 			for {
 				var example map[string]any
-				if err := decoder.Decode(&example); errors.Is(err, io.EOF) {
+
+				err := decoder.Decode(&example)
+				if errors.Is(err, io.EOF) {
 					break
-				} else {
-					require.NoError(t, err, "invalid example in the documentation")
 				}
+
+				require.NoError(t, err, "invalid example in the documentation")
 
 				examples = append(examples, example)
 			}

@@ -121,7 +121,7 @@ func (c *Client) WithLogger(logger *log.Logger) *Client {
 }
 
 // WithAuth :
-func (c *Client) WithAuth(key string, secret string) *Client {
+func (c *Client) WithAuth(key, secret string) *Client {
 	c.key = key
 	c.secret = secret
 	c.useRSA = false
@@ -130,7 +130,7 @@ func (c *Client) WithAuth(key string, secret string) *Client {
 }
 
 // WithAuthRSA sets up authentication using RSA private key
-func (c *Client) WithAuthRSA(key string, privateKeyPEM string) *Client {
+func (c *Client) WithAuthRSA(key, privateKeyPEM string) *Client {
 	c.key = key
 	c.useRSA = true
 
@@ -162,8 +162,8 @@ func (c *Client) WithAuthRSA(key string, privateKeyPEM string) *Client {
 }
 
 // WithBaseURL :
-func (c *Client) WithBaseURL(url string) *Client {
-	c.baseURL = url
+func (c *Client) WithBaseURL(baseURL string) *Client {
+	c.baseURL = baseURL
 
 	return c
 }
@@ -256,7 +256,7 @@ func getV5Signature(
 	secret string,
 ) string {
 	val := strconv.FormatInt(timestamp, 10) + key
-	val = val + queryString
+	val += queryString
 	h := hmac.New(sha256.New, []byte(secret))
 	h.Write([]byte(val))
 
@@ -294,7 +294,7 @@ func getV5SignatureForBody(
 	secret string,
 ) string {
 	val := strconv.FormatInt(timestamp, 10) + key
-	val = val + string(body)
+	val += string(body)
 	h := hmac.New(sha256.New, []byte(secret))
 	h.Write([]byte(val))
 
@@ -334,7 +334,7 @@ func (c *Client) getPublicly(path string, query url.Values, dst any) error {
 	u.Path = path
 	u.RawQuery = query.Encode()
 
-	req, err := http.NewRequestWithContext(c.requestContext(), http.MethodGet, u.String(), nil)
+	req, err := http.NewRequestWithContext(c.requestContext(), http.MethodGet, u.String(), http.NoBody)
 	if err != nil {
 		return err
 	}
@@ -371,7 +371,7 @@ func (c *Client) getV5Privately(path string, query url.Values, dst any) error {
 		sign = getV5Signature(timestamp, c.key, query.Encode(), c.secret)
 	}
 
-	req, err := http.NewRequestWithContext(c.requestContext(), http.MethodGet, u.String(), nil)
+	req, err := http.NewRequestWithContext(c.requestContext(), http.MethodGet, u.String(), http.NoBody)
 	if err != nil {
 		return err
 	}

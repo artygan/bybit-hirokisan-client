@@ -32,14 +32,17 @@ type SymbolV5 string
 // SymbolV5 :
 const (
 	// USDT Perpetual:
+
 	SymbolV5BTCUSDT = SymbolV5("BTCUSDT")
 	SymbolV5ETHUSDT = SymbolV5("ETHUSDT")
 
 	// USDC Perpetual
+
 	SymbolV5BTCPERP = SymbolV5("BTCPERP")
 	SymbolV5ETHPERP = SymbolV5("ETHPERP")
 
 	// Inverse Perpetual
+
 	SymbolV5BTCUSD = SymbolV5("BTCUSD")
 	SymbolV5ETHUSD = SymbolV5("ETHUSD")
 
@@ -62,6 +65,7 @@ const (
 	SymbolV5BTCUSDZ23 = SymbolV5("BTCUSDZ23")
 
 	// Spot
+
 	SymbolV5ETHUSDC = SymbolV5("ETHUSDC")
 )
 
@@ -203,7 +207,7 @@ const (
 	// Deprecated: V5 does not return it. Use InstrumentStatusClosed.
 	InstrumentStatusOffline = InstrumentStatus("OFFLINE")
 
-	// spot
+	// InstrumentStatusAvailable : spot
 	InstrumentStatusAvailable = InstrumentStatus("1")
 )
 
@@ -352,6 +356,7 @@ const (
 	// UnifiedMarginStatusRegular : Regular account
 	UnifiedMarginStatusRegular = UnifiedMarginStatus(1)
 	// UnifiedMarginStatusUnifiedMargin : Unified margin account, it only trades linear perpetual and options.
+	//
 	// Deprecated: Is not used anymore - Please ignore
 	UnifiedMarginStatusUnifiedMargin = UnifiedMarginStatus(2)
 	// UnifiedMarginStatusUnifiedTrade : Unified trading account 1.0
@@ -494,6 +499,7 @@ const (
 	WithdrawStatusV5Unknown                 = WithdrawStatusV5("Unknown")
 
 	// Bybit Turkey only. The spelling of Rfunding is the one of Bybit
+
 	WithdrawStatusV5HighValueReviewPending           = WithdrawStatusV5("HighValueReviewPending")
 	WithdrawStatusV5HighValueReviewEDDSubmission     = WithdrawStatusV5("HighValueReviewEDDSubmission")
 	WithdrawStatusV5HighValueReviewRejected          = WithdrawStatusV5("HighValueReviewRejected")

@@ -18,7 +18,10 @@ linters:
   enable:
     - durationcheck
     - errorlint
+    - forbidigo
     - forcetypeassert
+    - gocritic
+    - godoclint
     - intrange
     - makezero
     - misspell
@@ -33,6 +36,8 @@ linters:
     - reassign
     - recvcheck
     - revive
+    - testifylint
+    - thelper
     - unconvert
     - usestdlibvars
     - usetesting
@@ -41,6 +46,12 @@ linters:
   settings:
     errcheck:
       check-type-assertions: true
+    gocritic:
+      enable-all: true
+      disabled-checks:
+        - hugeParam
+        - unlambda
+        - whyNoLint
     nilnil:
       # Also an error together with a value: a method returns either a response or an error.
       detect-opposite: true
@@ -48,11 +59,15 @@ linters:
       require-explanation: true
       require-specific: true
     revive:
+      # Without this the list of rules below replaces the default ones.
+      enable-default-rules: true
       rules:
         - name: if-return
           severity: warning
           disabled: true
         - name: struct-tag
+    testifylint:
+      enable-all: true
     usetesting:
       os-temp-dir: true
   exclusions:

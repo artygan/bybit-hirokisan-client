@@ -74,7 +74,7 @@ func TestV5WebsocketPrivate_Position(t *testing.T) {
 		WithBaseURL(server.URL).
 		WithAuth("test", "test").
 		WithDialer(&websocket.Dialer{
-			Proxy: func(req *http.Request) (*url.URL, error) {
+			Proxy: func(*http.Request) (*url.URL, error) {
 				return nil, nil
 			},
 			HandshakeTimeout: 5 * time.Second,

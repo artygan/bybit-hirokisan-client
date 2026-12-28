@@ -21,7 +21,7 @@ type v5Request struct {
 }
 
 // newV5CaptureServer serves respBody on the path and records the last request.
-func newV5CaptureServer(t *testing.T, path string, respBody string) (string, *v5Request) {
+func newV5CaptureServer(t *testing.T, path, respBody string) (string, *v5Request) {
 	t.Helper()
 
 	got := &v5Request{}
@@ -108,7 +108,7 @@ func (tt v5EndpointTest) run(t *testing.T) {
 		url, got := newV5CaptureServer(t, tt.path, tt.respBody)
 
 		_, err := tt.call(NewTestClient().WithBaseURL(url).V5())
-		assert.ErrorIs(t, err, ErrAuthRequired)
+		require.ErrorIs(t, err, ErrAuthRequired)
 		assert.Empty(t, got.Method, "no request should be sent without credentials")
 	})
 }

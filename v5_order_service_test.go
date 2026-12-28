@@ -1009,7 +1009,7 @@ func TestV5Order_BatchCancelOrder(t *testing.T) {
 		res, err := NewTestClient().WithBaseURL(url).WithAuth("test", "test").V5().Order().BatchCancelOrder(param)
 		require.NoError(t, err)
 		require.Len(t, res.RetExtInfo.List, 2)
-		assert.NoError(t, res.RetExtInfo.List[0].Err())
+		require.NoError(t, res.RetExtInfo.List[0].Err())
 
 		var orderErr *ErrorResponse
 		require.ErrorAs(t, res.RetExtInfo.List[1].Err(), &orderErr)
@@ -1036,14 +1036,14 @@ func TestV5Order_BatchValidation(t *testing.T) {
 		{CategoryV5Spot, 10},
 	} {
 		t.Run(string(tt.category), func(t *testing.T) {
-			assert.NoError(t, V5BatchCreateOrderParam{Category: tt.category, Request: make([]V5BatchCreateOrderItem, tt.limit)}.validate())
+			require.NoError(t, V5BatchCreateOrderParam{Category: tt.category, Request: make([]V5BatchCreateOrderItem, tt.limit)}.validate())
 
 			_, err := order.BatchCreateOrder(V5BatchCreateOrderParam{Category: tt.category, Request: make([]V5BatchCreateOrderItem, tt.limit+1)})
-			assert.ErrorContains(t, err, "the limit for")
+			require.ErrorContains(t, err, "the limit for")
 			_, err = order.BatchAmendOrder(V5BatchAmendOrderParam{Category: tt.category, Request: make([]V5BatchAmendOrderItem, tt.limit+1)})
-			assert.ErrorContains(t, err, "the limit for")
+			require.ErrorContains(t, err, "the limit for")
 			_, err = order.BatchCancelOrder(V5BatchCancelOrderParam{Category: tt.category, Request: make([]V5BatchCancelOrderItem, tt.limit+1)})
-			assert.ErrorContains(t, err, "the limit for")
+			require.ErrorContains(t, err, "the limit for")
 		})
 	}
 
@@ -1057,9 +1057,9 @@ func TestV5Order_BatchValidation(t *testing.T) {
 	})
 	t.Run("no order id", func(t *testing.T) {
 		_, err := order.BatchAmendOrder(V5BatchAmendOrderParam{Category: CategoryV5Spot, Request: []V5BatchAmendOrderItem{{OrderID: id}, {}}})
-		assert.ErrorContains(t, err, "order 1: orderId or orderLinkId")
+		require.ErrorContains(t, err, "order 1: orderId or orderLinkId")
 		_, err = order.BatchCancelOrder(V5BatchCancelOrderParam{Category: CategoryV5Spot, Request: []V5BatchCancelOrderItem{{OrderID: id}, {}}})
-		assert.ErrorContains(t, err, "order 1: orderId or orderLinkId")
+		require.ErrorContains(t, err, "order 1: orderId or orderLinkId")
 	})
 	t.Run("orderIv is for option only", func(t *testing.T) {
 		_, err := order.BatchAmendOrder(V5BatchAmendOrderParam{Category: CategoryV5Linear, Request: []V5BatchAmendOrderItem{{OrderID: id, OrderIv: id}}})

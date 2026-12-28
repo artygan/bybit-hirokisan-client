@@ -48,7 +48,7 @@ func TestWebsocketServer(t *testing.T) {
 
 func TestWebsocketServerWithCustomDialer(t *testing.T) {
 	customDialer := &websocket.Dialer{
-		Proxy: func(req *http.Request) (*url.URL, error) {
+		Proxy: func(*http.Request) (*url.URL, error) {
 			return nil, nil
 		},
 		HandshakeTimeout: 5 * time.Second,

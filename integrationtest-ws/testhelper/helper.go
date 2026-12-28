@@ -17,6 +17,8 @@ func Compare(
 	goldenFilename string,
 	got []byte,
 ) {
+	t.Helper()
+
 	switch _, err := os.Stat(goldenFilename); {
 	case err == nil:
 		want, err := os.ReadFile(goldenFilename)
@@ -32,7 +34,7 @@ func Compare(
 
 // SaveToFile :
 func SaveToFile(name string, b []byte) error {
-	return os.WriteFile(name, b, 0644)
+	return os.WriteFile(name, b, 0o644)
 }
 
 // ConvertToJSON :
@@ -43,6 +45,8 @@ func ConvertToJSON(src any) []byte {
 
 // UpdateFile :
 func UpdateFile(t *testing.T, filename string, b []byte) {
+	t.Helper()
+
 	var updated bool
 
 	updatedString, ok := os.LookupEnv("BYBIT_TEST_UPDATED")

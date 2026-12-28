@@ -22,7 +22,7 @@ func requestWithBody(t *testing.T, body string) error {
 	)
 	defer teardown()
 
-	req, err := http.NewRequest(http.MethodGet, server.URL+path, nil)
+	req, err := http.NewRequest(http.MethodGet, server.URL+path, http.NoBody)
 	require.NoError(t, err)
 
 	var got any
@@ -66,7 +66,7 @@ func TestClient(t *testing.T) {
 		)
 		defer teardown()
 
-		req, err := http.NewRequest(method, server.URL+path, nil)
+		req, err := http.NewRequest(method, server.URL+path, http.NoBody)
 		require.NoError(t, err)
 
 		client := bybit.NewTestClient().
@@ -84,7 +84,7 @@ func TestClient(t *testing.T) {
 		server, teardown := testhelper.NewServer()
 		defer teardown()
 
-		req, err := http.NewRequest(method, server.URL+path, nil)
+		req, err := http.NewRequest(method, server.URL+path, http.NoBody)
 		require.NoError(t, err)
 
 		client := bybit.NewTestClient().
@@ -117,7 +117,7 @@ func TestClient_HTTPError(t *testing.T) {
 			)
 			defer teardown()
 
-			req, err := http.NewRequest(http.MethodGet, server.URL+path, nil)
+			req, err := http.NewRequest(http.MethodGet, server.URL+path, http.NoBody)
 			require.NoError(t, err)
 
 			var got any
@@ -126,7 +126,7 @@ func TestClient_HTTPError(t *testing.T) {
 			require.Error(t, err)
 
 			if tt.want != nil {
-				assert.ErrorIs(t, err, tt.want)
+				require.ErrorIs(t, err, tt.want)
 			}
 
 			assert.Contains(t, err.Error(), "reason from the server")

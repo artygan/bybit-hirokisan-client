@@ -13,6 +13,8 @@ func Compare(
 	want any,
 	got any,
 ) {
+	t.Helper()
+
 	assert.JSONEq(t, string(convertToJSON(want)), string(convertToJSON(got)))
 }
 

@@ -120,11 +120,11 @@ func (s *V5AccountService) GetWalletBalance(at AccountTypeV5, coins []Coin) (*V5
 	}
 
 	var (
-		res   V5GetWalletBalanceResponse
-		query = make(url.Values)
+		res    V5GetWalletBalanceResponse
+		values = make(url.Values)
 	)
 
-	query.Add("accountType", string(at))
+	values.Add("accountType", string(at))
 
 	if len(coins) > 0 {
 		var coinsStr []string
@@ -132,10 +132,10 @@ func (s *V5AccountService) GetWalletBalance(at AccountTypeV5, coins []Coin) (*V5
 			coinsStr = append(coinsStr, string(c))
 		}
 
-		query.Add("coin", strings.Join(coinsStr, ","))
+		values.Add("coin", strings.Join(coinsStr, ","))
 	}
 
-	if err := s.client.getV5Privately("/v5/account/wallet-balance", query, &res); err != nil {
+	if err := s.client.getV5Privately("/v5/account/wallet-balance", values, &res); err != nil {
 		return nil, err
 	}
 
@@ -200,7 +200,7 @@ func (s *V5AccountService) BatchSetCollateralCoin(param V5BatchSetCollateralCoin
 		return nil, err
 	}
 
-	if err = s.client.postV5JSON("/v5/account/set-collateral-switch-batch", body, &res); err != nil {
+	if err := s.client.postV5JSON("/v5/account/set-collateral-switch-batch", body, &res); err != nil {
 		return nil, err
 	}
 
@@ -250,7 +250,7 @@ func (s *V5AccountService) GetCollateralInfo(param V5GetCollateralInfoParam) (*V
 		return nil, err
 	}
 
-	if err = s.client.getV5Privately("/v5/account/collateral-info", queryString, &res); err != nil {
+	if err := s.client.getV5Privately("/v5/account/collateral-info", queryString, &res); err != nil {
 		return nil, err
 	}
 
@@ -278,11 +278,11 @@ type V5AccountInfoResult struct {
 // GetAccountInfo :
 func (s *V5AccountService) GetAccountInfo() (*V5GetAccountInfoResponse, error) {
 	var (
-		res   V5GetAccountInfoResponse
-		query = make(url.Values)
+		res    V5GetAccountInfoResponse
+		values = make(url.Values)
 	)
 
-	if err := s.client.getV5Privately("/v5/account/info", query, &res); err != nil {
+	if err := s.client.getV5Privately("/v5/account/info", values, &res); err != nil {
 		return nil, err
 	}
 

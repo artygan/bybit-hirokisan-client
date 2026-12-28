@@ -102,7 +102,7 @@ func TestLoadRSAPrivateKeyFromFile(t *testing.T) {
 	// Write to file
 	tmp := t.TempDir()
 
-	err := os.WriteFile(tmp+"/private_key.pem", []byte(TestRSAPrivateKey), 0600)
+	err := os.WriteFile(tmp+"/private_key.pem", []byte(TestRSAPrivateKey), 0o600)
 	if err != nil {
 		panic(err)
 	}

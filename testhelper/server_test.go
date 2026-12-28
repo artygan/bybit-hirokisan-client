@@ -29,7 +29,7 @@ func TestServer(t *testing.T) {
 		)
 		defer teardown()
 
-		req, err := http.NewRequest(method, server.URL+path, nil)
+		req, err := http.NewRequest(method, server.URL+path, http.NoBody)
 		require.NoError(t, err)
 
 		resp, err := server.Client().Do(req)
@@ -50,7 +50,7 @@ func TestServer(t *testing.T) {
 		server, teardown := testhelper.NewServer()
 		defer teardown()
 
-		req, err := http.NewRequest(method, server.URL+path, nil)
+		req, err := http.NewRequest(method, server.URL+path, http.NoBody)
 		require.NoError(t, err)
 
 		resp, err := server.Client().Do(req)

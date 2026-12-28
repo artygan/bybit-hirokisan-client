@@ -30,7 +30,7 @@ func (c *v5WebsocketCapture) next(t *testing.T) string {
 }
 
 // newV5WebsocketCaptureServer answers every message on the path with respBody and records the messages.
-func newV5WebsocketCaptureServer(t *testing.T, path string, respBody string) (*WebSocketClient, *v5WebsocketCapture) {
+func newV5WebsocketCaptureServer(t *testing.T, path, respBody string) (*WebSocketClient, *v5WebsocketCapture) {
 	t.Helper()
 
 	capture := &v5WebsocketCapture{query: make(chan string, 1), messages: make(chan string, 16)}

@@ -80,7 +80,7 @@ func (c *WebSocketClient) WithLogger(logger *log.Logger) *WebSocketClient {
 }
 
 // WithAuth :
-func (c *WebSocketClient) WithAuth(key string, secret string) *WebSocketClient {
+func (c *WebSocketClient) WithAuth(key, secret string) *WebSocketClient {
 	c.key = key
 	c.secret = secret
 	c.useRSA = false
@@ -89,7 +89,7 @@ func (c *WebSocketClient) WithAuth(key string, secret string) *WebSocketClient {
 }
 
 // WithAuthRSA sets up authentication using RSA private key
-func (c *WebSocketClient) WithAuthRSA(key string, privateKeyPEM string) *WebSocketClient {
+func (c *WebSocketClient) WithAuthRSA(key, privateKeyPEM string) *WebSocketClient {
 	c.key = key
 	c.useRSA = true
 

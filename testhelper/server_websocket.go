@@ -10,7 +10,7 @@ import (
 )
 
 // NewWebsocketServer :
-func NewWebsocketServer(opts ...func(*http.ServeMux)) (*httptest.Server, func()) {
+func NewWebsocketServer(opts ...func(*http.ServeMux)) (server *httptest.Server, teardown func()) {
 	mux := http.NewServeMux()
 	for _, opt := range opts {
 		opt(mux)

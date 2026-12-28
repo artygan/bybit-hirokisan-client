@@ -136,9 +136,9 @@ func TestV5WebsocketPublic_NewTopics(t *testing.T) {
 			assert.JSONEq(t, fmt.Sprintf(`{"op": "subscribe", "args": [%q]}`, tt.topic), capture.next(t))
 
 			_, err = tt.subscribe(svc, f)
-			assert.ErrorIs(t, err, ErrAlreadyRegistered, "the second subscription to the same topic")
+			require.ErrorIs(t, err, ErrAlreadyRegistered, "the second subscription to the same topic")
 
-			assert.ErrorIs(t, svc.Run(), errStop, "the error of the function is returned")
+			require.ErrorIs(t, svc.Run(), errStop, "the error of the function is returned")
 
 			want := tt.want
 			if want == "" {
@@ -151,7 +151,7 @@ func TestV5WebsocketPublic_NewTopics(t *testing.T) {
 
 			require.NoError(t, unsubscribe())
 			assert.JSONEq(t, fmt.Sprintf(`{"op": "unsubscribe", "args": [%q]}`, tt.topic), capture.next(t))
-			assert.ErrorIs(t, svc.Run(), ErrFuncNotFound, "a message after unsubscribe")
+			require.ErrorIs(t, svc.Run(), ErrFuncNotFound, "a message after unsubscribe")
 			assert.NoError(t, svc.Close())
 		})
 	}

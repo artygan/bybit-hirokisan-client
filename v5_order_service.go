@@ -651,7 +651,8 @@ func (p V5BatchAmendOrderParam) validate() error {
 		return err
 	}
 
-	for n, item := range p.Request {
+	for n := range p.Request {
+		item := &p.Request[n]
 		if item.OrderID == nil && item.OrderLinkID == nil {
 			return fmt.Errorf("order %d: orderId or orderLinkId must be passed", n)
 		}

@@ -37,20 +37,18 @@ func TestAmendOrder(t *testing.T) {
 
 	var orderID string
 	{
-		{
-			price := "10000.0"
-			res, err := client.V5().Order().CreateOrder(bybit.V5CreateOrderParam{
-				Category:  category,
-				Symbol:    symbol,
-				Side:      bybit.SideBuy,
-				OrderType: bybit.OrderTypeLimit,
-				Qty:       "0.01",
-				Price:     &price,
-			})
-			require.NoError(t, err)
+		price := "10000.0"
+		res, err := client.V5().Order().CreateOrder(bybit.V5CreateOrderParam{
+			Category:  category,
+			Symbol:    symbol,
+			Side:      bybit.SideBuy,
+			OrderType: bybit.OrderTypeLimit,
+			Qty:       "0.01",
+			Price:     &price,
+		})
+		require.NoError(t, err)
 
-			orderID = res.Result.OrderID
-		}
+		orderID = res.Result.OrderID
 	}
 
 	var amendedOrderID string

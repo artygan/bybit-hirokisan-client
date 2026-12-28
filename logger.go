@@ -6,7 +6,7 @@ import (
 	"os"
 )
 
-var logger *log.Logger = newNoopLogger()
+var logger = newNoopLogger()
 
 func SetLogger(l *log.Logger) {
 	if l != nil {

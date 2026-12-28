@@ -2,7 +2,6 @@ package bybit
 
 import (
 	"encoding/json"
-	"fmt"
 	"net/http"
 	"testing"
 
@@ -46,7 +45,6 @@ func TestV5Asset_CreateInternalTransfer(t *testing.T) {
 		require.NoError(t, err)
 
 		require.NotNil(t, resp)
-		fmt.Println(resp.Result, respBody["result"])
 		testhelper.Compare(t, respBody["result"], resp.Result)
 	})
 	t.Run("authentication required", func(t *testing.T) {
@@ -198,7 +196,6 @@ func TestV5Asset_CreateUniversalTransfer(t *testing.T) {
 		require.NoError(t, err)
 
 		require.NotNil(t, resp)
-		fmt.Println(resp.Result, respBody["result"])
 		testhelper.Compare(t, respBody["result"], resp.Result)
 	})
 	t.Run("authentication required", func(t *testing.T) {
@@ -897,7 +894,6 @@ func TestV5Asset_Withdraw(t *testing.T) {
 		require.NoError(t, err)
 
 		require.NotNil(t, resp)
-		fmt.Println(resp.Result, respBody["result"])
 		testhelper.Compare(t, respBody["result"], resp.Result)
 	})
 	t.Run("authentication required", func(t *testing.T) {
@@ -2349,13 +2345,13 @@ func TestV5SubDepositAddressChains_UnmarshalJSON(t *testing.T) {
 }
 
 func TestV5GetFundingAccountHistoryParam_validate(t *testing.T) {
-	assert.NoError(t, V5GetFundingAccountHistoryParam{}.validate())
-	assert.NoError(t, V5GetFundingAccountHistoryParam{
+	require.NoError(t, V5GetFundingAccountHistoryParam{}.validate())
+	require.NoError(t, V5GetFundingAccountHistoryParam{
 		CreateTimeFrom: new(int64(1)),
 		CreateTimeTo:   new(int64(2)),
 	}.validate())
-	assert.Error(t, V5GetFundingAccountHistoryParam{CreateTimeFrom: new(int64(1))}.validate())
-	assert.Error(t, V5GetFundingAccountHistoryParam{CreateTimeTo: new(int64(2))}.validate())
+	require.Error(t, V5GetFundingAccountHistoryParam{CreateTimeFrom: new(int64(1))}.validate())
+	require.Error(t, V5GetFundingAccountHistoryParam{CreateTimeTo: new(int64(2))}.validate())
 }
 
 func TestV5GetAccountCoinBalanceParam_validate(t *testing.T) {

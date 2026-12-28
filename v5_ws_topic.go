@@ -8,12 +8,12 @@ import (
 
 // isV5Topic reports whether the topic of a message is name itself or name with a filter,
 // as "order" and "order.linear" are for "order".
-func isV5Topic(topic string, name string) bool {
+func isV5Topic(topic, name string) bool {
 	return topic == name || strings.HasPrefix(topic, name+".")
 }
 
 // v5TopicFilter returns what follows name in a topic: "BTCUSDT" of "orderbook.full.BTCUSDT" for "orderbook.full".
-func v5TopicFilter(topic string, name string) string {
+func v5TopicFilter(topic, name string) string {
 	if !strings.HasPrefix(topic, name+".") {
 		return ""
 	}
@@ -61,7 +61,7 @@ func parseV5WebsocketCommandResponse(respBody []byte) error {
 }
 
 // buildV5TopicCommand returns the body of a subscribe or unsubscribe request.
-func buildV5TopicCommand(op string, topic string) ([]byte, error) {
+func buildV5TopicCommand(op, topic string) ([]byte, error) {
 	return json.Marshal(struct {
 		Op   string   `json:"op"`
 		Args []string `json:"args"`
@@ -78,7 +78,7 @@ func subscribeV5Topic[K comparable, R any](
 	key K,
 	f func(R) error,
 	topic string,
-	send func(op string, topic string) error,
+	send func(op, topic string) error,
 ) (func() error, error) {
 	if _, exist := funcs[key]; exist {
 		return nil, ErrAlreadyRegistered
