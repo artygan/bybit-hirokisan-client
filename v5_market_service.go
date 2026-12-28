@@ -16,6 +16,7 @@ type V5MarketServiceI interface {
 	GetPremiumIndexPriceKline(V5GetPremiumIndexPriceKlineParam) (*V5GetPremiumIndexPriceKlineResponse, error)
 	GetInstrumentsInfo(V5GetInstrumentsInfoParam) (*V5GetInstrumentsInfoResponse, error)
 	GetOrderbook(V5GetOrderbookParam) (*V5GetOrderbookResponse, error)
+	GetFullOrderbook(V5GetFullOrderbookParam) (*V5GetFullOrderbookResponse, error)
 	GetTickers(V5GetTickersParam) (*V5GetTickersResponse, error)
 	GetFundingRateHistory(V5GetFundingRateHistoryParam) (*V5GetFundingRateHistoryResponse, error)
 	GetPublicTradingHistory(V5GetPublicTradingHistoryParam) (*V5GetPublicTradingHistoryResponse, error)
@@ -23,6 +24,16 @@ type V5MarketServiceI interface {
 	GetHistoricalVolatility(V5GetHistoricalVolatilityParam) (*V5GetHistoricalVolatilityResponse, error)
 	GetInsurance(V5GetInsuranceParam) (*V5GetInsuranceResponse, error)
 	GetRiskLimit(V5GetRiskLimitParam) (*V5GetRiskLimitResponse, error)
+	GetServerTime() (*V5GetServerTimeResponse, error)
+	GetNewDeliveryPrice(V5GetNewDeliveryPriceParam) (*V5GetNewDeliveryPriceResponse, error)
+	GetLongShortRatio(V5GetLongShortRatioParam) (*V5GetLongShortRatioResponse, error)
+	GetAdlAlert(V5GetAdlAlertParam) (*V5GetAdlAlertResponse, error)
+	GetCorporateAction(V5GetCorporateActionParam) (*V5GetCorporateActionResponse, error)
+	GetFeeGroupInfo(V5GetFeeGroupInfoParam) (*V5GetFeeGroupInfoResponse, error)
+	GetIndexPriceComponents(V5GetIndexPriceComponentsParam) (*V5GetIndexPriceComponentsResponse, error)
+	GetInstrumentSummary(V5GetInstrumentSummaryParam) (*V5GetInstrumentSummaryResponse, error)
+	GetOptionBaseCoins(V5GetOptionBaseCoinsParam) (*V5GetOptionBaseCoinsResponse, error)
+	GetOrderPriceLimit(V5GetOrderPriceLimitParam) (*V5GetOrderPriceLimitResponse, error)
 }
 
 // V5MarketService :
@@ -1189,6 +1200,506 @@ func (s *V5MarketService) GetRiskLimit(param V5GetRiskLimitParam) (*V5GetRiskLim
 	}
 
 	if err := s.client.getPublicly("/v5/market/risk-limit", queryString, &res); err != nil {
+		return nil, err
+	}
+
+	return &res, nil
+}
+
+// V5GetServerTimeResponse :
+type V5GetServerTimeResponse struct {
+	CommonV5Response `json:",inline"`
+	Result           GetServerTimeResult `json:"result"`
+}
+
+// GetServerTime : Get Bybit Server Time
+func (s *V5MarketService) GetServerTime() (*V5GetServerTimeResponse, error) {
+	var res V5GetServerTimeResponse
+
+	if err := s.client.getPublicly("/v5/market/time", nil, &res); err != nil {
+		return nil, err
+	}
+
+	return &res, nil
+}
+
+// V5GetNewDeliveryPriceParam :
+type V5GetNewDeliveryPriceParam struct {
+	Category CategoryV5 `url:"category"`
+	BaseCoin Coin       `url:"baseCoin"` // Base coin, uppercase only
+
+	SettleCoin *Coin `url:"settleCoin,omitempty"` // Settle coin, uppercase only
+}
+
+// V5GetNewDeliveryPriceResponse :
+type V5GetNewDeliveryPriceResponse struct {
+	CommonV5Response `json:",inline"`
+	Result           V5GetNewDeliveryPriceResult `json:"result"`
+}
+
+// V5GetNewDeliveryPriceResult :
+type V5GetNewDeliveryPriceResult struct {
+	Category CategoryV5                  `json:"category"`
+	List     []V5GetNewDeliveryPriceItem `json:"list"`
+}
+
+// V5GetNewDeliveryPriceItem :
+type V5GetNewDeliveryPriceItem struct {
+	DeliveryPrice string `json:"deliveryPrice"`
+	DeliveryTime  string `json:"deliveryTime"` // Represents the settlement date
+}
+
+// GetNewDeliveryPrice : Get New Delivery Price
+// It returns the delivery prices of options for the past settlements, the latest 50 by default.
+func (s *V5MarketService) GetNewDeliveryPrice(param V5GetNewDeliveryPriceParam) (*V5GetNewDeliveryPriceResponse, error) {
+	var res V5GetNewDeliveryPriceResponse
+
+	queryString, err := query.Values(param)
+	if err != nil {
+		return nil, err
+	}
+
+	if err := s.client.getPublicly("/v5/market/new-delivery-price", queryString, &res); err != nil {
+		return nil, err
+	}
+
+	return &res, nil
+}
+
+// V5GetLongShortRatioParam :
+type V5GetLongShortRatioParam struct {
+	Category CategoryV5 `url:"category"` // Product type. linear(USDT Contract),inverse
+	Symbol   SymbolV5   `url:"symbol"`   // Symbol name, like BTCUSDT, uppercase only
+	Period   Period     `url:"period"`
+
+	StartTime *int64  `url:"startTime,omitempty"` // The start timestamp (ms)
+	EndTime   *int64  `url:"endTime,omitempty"`   // The end timestamp (ms)
+	Limit     *int    `url:"limit,omitempty"`     // Limit for data size per page. [1, 500]. Default: 50
+	Cursor    *string `url:"cursor,omitempty"`
+}
+
+// V5GetLongShortRatioResponse :
+type V5GetLongShortRatioResponse struct {
+	CommonV5Response `json:",inline"`
+	Result           V5GetLongShortRatioResult `json:"result"`
+}
+
+// V5GetLongShortRatioResult :
+type V5GetLongShortRatioResult struct {
+	List           []V5GetLongShortRatioItem `json:"list"`
+	NextPageCursor string                    `json:"nextPageCursor"` // Refer to the cursor request parameter
+}
+
+// V5GetLongShortRatioItem :
+type V5GetLongShortRatioItem struct {
+	Symbol    SymbolV5 `json:"symbol"`
+	BuyRatio  string   `json:"buyRatio"`  // Share of accounts with long positions
+	SellRatio string   `json:"sellRatio"` // Share of accounts with short positions
+	Timestamp string   `json:"timestamp"` // Timestamp (ms)
+}
+
+// GetLongShortRatio : Get Long Short Ratio
+func (s *V5MarketService) GetLongShortRatio(param V5GetLongShortRatioParam) (*V5GetLongShortRatioResponse, error) {
+	var res V5GetLongShortRatioResponse
+
+	queryString, err := query.Values(param)
+	if err != nil {
+		return nil, err
+	}
+
+	if err := s.client.getPublicly("/v5/market/account-ratio", queryString, &res); err != nil {
+		return nil, err
+	}
+
+	return &res, nil
+}
+
+// V5GetAdlAlertParam :
+type V5GetAdlAlertParam struct {
+	Symbol *SymbolV5 `url:"symbol,omitempty"` // Contract name
+}
+
+// V5GetAdlAlertResponse :
+type V5GetAdlAlertResponse struct {
+	CommonV5Response `json:",inline"`
+	Result           V5GetAdlAlertResult `json:"result"`
+}
+
+// V5GetAdlAlertResult :
+type V5GetAdlAlertResult struct {
+	List        []V5GetAdlAlertItem `json:"list"`
+	UpdatedTime string              `json:"updatedTime"` // Latest data update timestamp (ms)
+}
+
+// V5GetAdlAlertItem :
+type V5GetAdlAlertItem struct {
+	Coin                Coin     `json:"coin"`                // Token of the insurance pool
+	Symbol              SymbolV5 `json:"symbol"`              // Trading pair name
+	Balance             string   `json:"balance"`             // Balance of the insurance fund
+	MaxBalance          string   `json:"maxBalance"`          // Always empty
+	InsurancePnlRatio   string   `json:"insurancePnlRatio"`   // PnL ratio threshold for triggering contract PnL drawdown ADL
+	PnlRatio            string   `json:"pnlRatio"`            // Symbol's PnL drawdown ratio in the last 8 hours
+	AdlTriggerThreshold string   `json:"adlTriggerThreshold"` // Trigger threshold for contract PnL drawdown ADL
+	AdlStopRatio        string   `json:"adlStopRatio"`        // Stop ratio threshold for contract PnL drawdown ADL
+}
+
+// GetAdlAlert : Get ADL Alert
+// The data is updated every minute.
+func (s *V5MarketService) GetAdlAlert(param V5GetAdlAlertParam) (*V5GetAdlAlertResponse, error) {
+	var res V5GetAdlAlertResponse
+
+	queryString, err := query.Values(param)
+	if err != nil {
+		return nil, err
+	}
+
+	if err := s.client.getPublicly("/v5/market/adlAlert", queryString, &res); err != nil {
+		return nil, err
+	}
+
+	return &res, nil
+}
+
+// V5GetCorporateActionParam :
+type V5GetCorporateActionParam struct {
+	Category   *CategoryV5 `url:"category,omitempty"`   // Product category. option
+	BaseCoin   *Coin       `url:"baseCoin,omitempty"`   // Underlying asset ticker, such as AAPL
+	ActionType *string     `url:"actionType,omitempty"` // ForwardSplit, ReverseSplit or Dividend
+	Limit      *int        `url:"limit,omitempty"`      // Limit for data size per page
+	Cursor     *string     `url:"cursor,omitempty"`
+}
+
+// V5GetCorporateActionResponse :
+type V5GetCorporateActionResponse struct {
+	CommonV5Response `json:",inline"`
+	Result           V5GetCorporateActionResult `json:"result"`
+}
+
+// V5GetCorporateActionResult :
+type V5GetCorporateActionResult struct {
+	NextPageCursor string                     `json:"nextPageCursor"` // Cursor for the next page
+	List           []V5GetCorporateActionItem `json:"list"`           // List of corporate action records
+}
+
+// V5GetCorporateActionItem :
+type V5GetCorporateActionItem struct {
+	Category      CategoryV5                  `json:"category"`      // Product category
+	Symbol        SymbolV5                    `json:"symbol"`        // Symbol name, such as NVDAUSDT
+	BaseCoin      Coin                        `json:"baseCoin"`      // Underlying asset ticker, such as NVDA
+	ActionType    string                      `json:"actionType"`    // ForwardSplit, ReverseSplit or Dividend
+	Status        string                      `json:"status"`        // Corporate action status
+	EffectiveTime int64                       `json:"effectiveTime"` // Effective timestamp (ms)
+	Details       V5GetCorporateActionDetails `json:"details"`       // Corporate-action-specific details
+}
+
+// V5GetCorporateActionDetails :
+type V5GetCorporateActionDetails struct {
+	SplitFactor               string                                   `json:"splitFactor"`               // Splits only
+	SplitType                 string                                   `json:"splitType"`                 // FORWARD or REVERSE. Splits only
+	DividendAmountPerShare    string                                   `json:"dividendAmountPerShare"`    // This and the next fields are for dividends only
+	DividendCurrency          string                                   `json:"dividendCurrency"`          // Currency of dividendAmountPerShare
+	InstallmentCount          int                                      `json:"installmentCount"`          // Number of dividend installments
+	InstallmentAmountPerShare string                                   `json:"installmentAmountPerShare"` // Dividend amount per share in each installment
+	InstallmentCoin           string                                   `json:"installmentCoin"`           // Settlement coin for the installment
+	FirstSettlementTimeUtc    int64                                    `json:"firstSettlementTimeUtc"`    // First dividend installment settlement timestamp (ms)
+	Installments              []V5GetCorporateActionDetailsInstallment `json:"installments"`              // Dividend installment details
+}
+
+// V5GetCorporateActionDetailsInstallment :
+type V5GetCorporateActionDetailsInstallment struct {
+	InstallmentNo     int    `json:"installmentNo"`     // Installment sequence number
+	SettlementTimeUtc int64  `json:"settlementTimeUtc"` // Installment settlement timestamp (ms)
+	Status            string `json:"status"`            // Installment status
+}
+
+// GetCorporateAction : Query Corporate Action
+// It lists the splits and dividends of TradFi options for the last 14 days.
+func (s *V5MarketService) GetCorporateAction(param V5GetCorporateActionParam) (*V5GetCorporateActionResponse, error) {
+	var res V5GetCorporateActionResponse
+
+	queryString, err := query.Values(param)
+	if err != nil {
+		return nil, err
+	}
+
+	if err := s.client.getPublicly("/v5/market/corporate-action", queryString, &res); err != nil {
+		return nil, err
+	}
+
+	return &res, nil
+}
+
+// V5GetFeeGroupInfoParam :
+type V5GetFeeGroupInfoParam struct {
+	ProductType string `url:"productType"` // Product type. contract only
+
+	GroupID *string `url:"groupId,omitempty"` // Group ID. 1, 5, 6, 7, 9
+}
+
+// V5GetFeeGroupInfoResponse :
+type V5GetFeeGroupInfoResponse struct {
+	CommonV5Response `json:",inline"`
+	Result           V5GetFeeGroupInfoResult `json:"result"`
+}
+
+// V5GetFeeGroupInfoResult :
+type V5GetFeeGroupInfoResult struct {
+	List []V5GetFeeGroupInfoItem `json:"list"` // List of fee group objects
+}
+
+// V5GetFeeGroupInfoItem :
+type V5GetFeeGroupInfoItem struct {
+	GroupName       string                    `json:"groupName"`       // Fee group name
+	WeightingFactor int                       `json:"weightingFactor"` // Group weighting factor
+	SymbolsNumbers  int                       `json:"symbolsNumbers"`  // No. of symbols
+	Symbols         []string                  `json:"symbols"`
+	FeeRates        V5GetFeeGroupInfoFeeRates `json:"feeRates"`   // Fee rate details for different categories. pro, marketMaker
+	UpdateTime      string                    `json:"updateTime"` // Latest data update timestamp (ms)
+}
+
+// V5GetFeeGroupInfoFeeRates :
+type V5GetFeeGroupInfoFeeRates struct {
+	Pro         []V5GetFeeGroupInfoFeeRatesPro         `json:"pro"`         // Pro-level fee structures
+	MarketMaker []V5GetFeeGroupInfoFeeRatesMarketMaker `json:"marketMaker"` // Market Maker-level fee structures
+}
+
+// V5GetFeeGroupInfoFeeRatesPro :
+type V5GetFeeGroupInfoFeeRatesPro struct {
+	Level        string `json:"level"` // Pro level name
+	TakerFeeRate string `json:"takerFeeRate"`
+	MakerFeeRate string `json:"makerFeeRate"`
+}
+
+// V5GetFeeGroupInfoFeeRatesMarketMaker :
+type V5GetFeeGroupInfoFeeRatesMarketMaker struct {
+	Level          string `json:"level"`          // Market Maker level name
+	MakerRebate    string `json:"makerRebate"`    // Maker rebate fee rate
+	RpiMakerRebate string `json:"rpiMakerRebate"` // Maker rebate fee rate for RPI orders
+}
+
+// GetFeeGroupInfo : Get Fee Group Structure
+func (s *V5MarketService) GetFeeGroupInfo(param V5GetFeeGroupInfoParam) (*V5GetFeeGroupInfoResponse, error) {
+	var res V5GetFeeGroupInfoResponse
+
+	queryString, err := query.Values(param)
+	if err != nil {
+		return nil, err
+	}
+
+	if err := s.client.getPublicly("/v5/market/fee-group-info", queryString, &res); err != nil {
+		return nil, err
+	}
+
+	return &res, nil
+}
+
+// V5GetIndexPriceComponentsParam :
+type V5GetIndexPriceComponentsParam struct {
+	IndexName string `url:"indexName"` // Index name, like BTCUSDT
+}
+
+// V5GetIndexPriceComponentsResponse :
+type V5GetIndexPriceComponentsResponse struct {
+	CommonV5Response `json:",inline"`
+	Result           V5GetIndexPriceComponentsResult `json:"result"`
+}
+
+// V5GetIndexPriceComponentsResult :
+type V5GetIndexPriceComponentsResult struct {
+	IndexName  string                               `json:"indexName"`  // Name of the index (e.g., BTCUSDT)
+	LastPrice  string                               `json:"lastPrice"`  // Last price of the index
+	UpdateTime string                               `json:"updateTime"` // Timestamp of the last update in milliseconds
+	Components []V5GetIndexPriceComponentsComponent `json:"components"` // List of components contributing to the index price
+}
+
+// V5GetIndexPriceComponentsComponent :
+type V5GetIndexPriceComponentsComponent struct {
+	Exchange        string `json:"exchange"` // Name of the exchange
+	SpotPair        string `json:"spotPair"` // Spot trading pair on the exchange (e.g., BTCUSDT)
+	EquivalentPrice string `json:"equivalentPrice"`
+	Multiplier      string `json:"multiplier"` // Multiplier used for the component price
+	Price           string `json:"price"`      // Actual price
+	Weight          string `json:"weight"`     // Weight in the index calculation
+}
+
+// GetIndexPriceComponents : Get Index Price Components
+func (s *V5MarketService) GetIndexPriceComponents(param V5GetIndexPriceComponentsParam) (*V5GetIndexPriceComponentsResponse, error) {
+	var res V5GetIndexPriceComponentsResponse
+
+	queryString, err := query.Values(param)
+	if err != nil {
+		return nil, err
+	}
+
+	if err := s.client.getPublicly("/v5/market/index-price-components", queryString, &res); err != nil {
+		return nil, err
+	}
+
+	return &res, nil
+}
+
+// V5GetInstrumentSummaryParam :
+type V5GetInstrumentSummaryParam struct {
+	Category CategoryV5 `url:"category"` // Product type. linear, option
+
+	Symbol       *SymbolV5     `url:"symbol,omitempty"`
+	SymbolType   *SymbolTypeV5 `url:"symbolType,omitempty"`   // Instrument type
+	MarketRegion *string       `url:"marketRegion,omitempty"` // Market region: HK, US, CN, KR, etc
+	BaseCoin     *Coin         `url:"baseCoin,omitempty"`
+	Limit        *int          `url:"limit,omitempty"` // Limit for data size per page. [1, 1000]. Default: 500
+	Cursor       *string       `url:"cursor,omitempty"`
+}
+
+// V5GetInstrumentSummaryResponse :
+type V5GetInstrumentSummaryResponse struct {
+	CommonV5Response `json:",inline"`
+	Result           V5GetInstrumentSummaryResult `json:"result"`
+}
+
+// V5GetInstrumentSummaryResult :
+type V5GetInstrumentSummaryResult struct {
+	Category       CategoryV5                   `json:"category"`
+	NextPageCursor string                       `json:"nextPageCursor"` // Cursor for the next page
+	List           []V5GetInstrumentSummaryItem `json:"list"`
+}
+
+// V5GetInstrumentSummaryItem :
+type V5GetInstrumentSummaryItem struct {
+	Symbol           SymbolV5     `json:"symbol"`
+	SymbolType       SymbolTypeV5 `json:"symbolType"`  // Instrument type
+	DisplayName      string       `json:"displayName"` // Display name shown in the UI
+	BaseCoin         Coin         `json:"baseCoin"`
+	SettleCoin       Coin         `json:"settleCoin"`       // Settlement coin
+	FullName         string       `json:"fullName"`         // Empty for option
+	MarketRegion     string       `json:"marketRegion"`     // Market region of the underlying asset, used to determine its trading calendar and market hours
+	UnderlyingTicker string       `json:"underlyingTicker"` // Stock ticker, security code, or asset symbol in the underlying asset's native market
+	PriceIndex       string       `json:"priceIndex"`       // TradFi perpetual symbol used as the price index
+	QtyStep          string       `json:"qtyStep"`          // Quantity step
+	TickSize         string       `json:"tickSize"`         // Price tick size
+	DeliveryTime     string       `json:"deliveryTime"`     // Delivery timestamp (ms), 0 for linear
+}
+
+// GetInstrumentSummary : Get Instrument Summary
+func (s *V5MarketService) GetInstrumentSummary(param V5GetInstrumentSummaryParam) (*V5GetInstrumentSummaryResponse, error) {
+	var res V5GetInstrumentSummaryResponse
+
+	queryString, err := query.Values(param)
+	if err != nil {
+		return nil, err
+	}
+
+	if err := s.client.getPublicly("/v5/market/instrument-summary", queryString, &res); err != nil {
+		return nil, err
+	}
+
+	return &res, nil
+}
+
+// V5GetOptionBaseCoinsParam :
+type V5GetOptionBaseCoinsParam struct {
+	UnderlyingType []int `url:"underlyingType,comma,omitempty"` // Underlying asset type. 0: Crypto; 1: Commodity; 2: Stock; 3: Forex; 4: Oil
+}
+
+// V5GetOptionBaseCoinsResponse :
+type V5GetOptionBaseCoinsResponse struct {
+	CommonV5Response `json:",inline"`
+	Result           V5GetOptionBaseCoinsResult `json:"result"`
+}
+
+// V5GetOptionBaseCoinsResult :
+type V5GetOptionBaseCoinsResult struct {
+	List []V5GetOptionBaseCoinsItem `json:"list"` // List of option base coins
+}
+
+// V5GetOptionBaseCoinsItem :
+type V5GetOptionBaseCoinsItem struct {
+	BaseCoin         Coin   `json:"baseCoin"`
+	QuoteCoin        Coin   `json:"quoteCoin"`
+	SettleCoin       Coin   `json:"settleCoin"`
+	OptionShowName   string `json:"optionShowName"`   // Option display name
+	OptionOnlineTime int64  `json:"optionOnlineTime"` // Option launch time, a 64-bit UTC timestamp in milliseconds
+	HasSymbol        int    `json:"hasSymbol"`        // Whether this base coin currently has tradable option symbols. 1: Yes; 0: No
+	UnderlyingType   int    `json:"underlyingType"`   // Underlying asset type. 0: Crypto; 1: Commodity; 2: Stock; 3: Forex; 4: Oil
+}
+
+// GetOptionBaseCoins : Get Option Base Coins
+func (s *V5MarketService) GetOptionBaseCoins(param V5GetOptionBaseCoinsParam) (*V5GetOptionBaseCoinsResponse, error) {
+	var res V5GetOptionBaseCoinsResponse
+
+	queryString, err := query.Values(param)
+	if err != nil {
+		return nil, err
+	}
+
+	if err := s.client.getPublicly("/v5/market/option-base-coins", queryString, &res); err != nil {
+		return nil, err
+	}
+
+	return &res, nil
+}
+
+// V5GetOrderPriceLimitParam :
+type V5GetOrderPriceLimitParam struct {
+	Symbol SymbolV5 `url:"symbol"` // Symbol name, like BTCUSDT, uppercase only
+
+	Category *CategoryV5 `url:"category,omitempty"` // Product type. spot,linear,inverse
+}
+
+// V5GetOrderPriceLimitResponse :
+type V5GetOrderPriceLimitResponse struct {
+	CommonV5Response `json:",inline"`
+	Result           V5GetOrderPriceLimitResult `json:"result"`
+}
+
+// V5GetOrderPriceLimitResult :
+type V5GetOrderPriceLimitResult struct {
+	Symbol    SymbolV5 `json:"symbol"`
+	BuyLmt    string   `json:"buyLmt"`  // Highest Bid Price
+	SellLmt   string   `json:"sellLmt"` // Lowest Ask Price
+	Timestamp string   `json:"ts"`      // Timestamp in milliseconds
+}
+
+// GetOrderPriceLimit : Get Order Price Limit
+func (s *V5MarketService) GetOrderPriceLimit(param V5GetOrderPriceLimitParam) (*V5GetOrderPriceLimitResponse, error) {
+	var res V5GetOrderPriceLimitResponse
+
+	queryString, err := query.Values(param)
+	if err != nil {
+		return nil, err
+	}
+
+	if err := s.client.getPublicly("/v5/market/price-limit", queryString, &res); err != nil {
+		return nil, err
+	}
+
+	return &res, nil
+}
+
+// V5GetFullOrderbookParam :
+type V5GetFullOrderbookParam struct {
+	Category CategoryV5 `url:"category"` // spot, linear, inverse
+	Symbol   SymbolV5   `url:"symbol"`
+}
+
+// V5GetFullOrderbookResponse :
+type V5GetFullOrderbookResponse struct {
+	CommonV5Response `json:",inline"`
+	Result           V5GetOrderbookResult `json:"result"`
+}
+
+// GetFullOrderbook : Get Full Depth Orderbook
+//
+// It returns a snapshot of up to 10,000 levels per side, without RPI orders. Use it to initialize a local
+// order book, then apply the updates of the "orderbook.full" WebSocket topic.
+func (s *V5MarketService) GetFullOrderbook(param V5GetFullOrderbookParam) (*V5GetFullOrderbookResponse, error) {
+	var res V5GetFullOrderbookResponse
+
+	queryString, err := query.Values(param)
+	if err != nil {
+		return nil, err
+	}
+
+	if err := s.client.getPublicly("/v5/market/full_orderbook", queryString, &res); err != nil {
 		return nil, err
 	}
 

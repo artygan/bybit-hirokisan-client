@@ -247,3 +247,150 @@ func TestGetRiskLimit(t *testing.T) {
 		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
 	}
 }
+
+func TestGetServerTime(t *testing.T) {
+	client := bybit.NewTestClient()
+	res, err := client.V5().Market().GetServerTime()
+	require.NoError(t, err)
+	{
+		goldenFilename := "./testdata/v5-market-get-server-time.json"
+		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+	}
+}
+
+func TestGetNewDeliveryPrice(t *testing.T) {
+	client := bybit.NewTestClient()
+	res, err := client.V5().Market().GetNewDeliveryPrice(bybit.V5GetNewDeliveryPriceParam{
+		Category: bybit.CategoryV5Option,
+		BaseCoin: bybit.CoinBTC,
+	})
+	require.NoError(t, err)
+	{
+		goldenFilename := "./testdata/v5-market-get-new-delivery-price.json"
+		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+	}
+}
+
+func TestGetLongShortRatio(t *testing.T) {
+	client := bybit.NewTestClient()
+	res, err := client.V5().Market().GetLongShortRatio(bybit.V5GetLongShortRatioParam{
+		Category:  bybit.CategoryV5Linear,
+		Symbol:    bybit.SymbolV5BTCUSDT,
+		Period:    bybit.Period1h,
+		StartTime: testhelper.Ptr(int64(1696089600000)),
+		EndTime:   testhelper.Ptr(int64(1696262400000)),
+		Limit:     testhelper.Ptr(2),
+	})
+	require.NoError(t, err)
+	{
+		goldenFilename := "./testdata/v5-market-get-long-short-ratio.json"
+		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+	}
+}
+
+func TestGetAdlAlert(t *testing.T) {
+	client := bybit.NewTestClient()
+	res, err := client.V5().Market().GetAdlAlert(bybit.V5GetAdlAlertParam{
+		Symbol: testhelper.Ptr(bybit.SymbolV5BTCUSDT),
+	})
+	require.NoError(t, err)
+	{
+		goldenFilename := "./testdata/v5-market-get-adl-alert.json"
+		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+	}
+}
+
+func TestGetCorporateAction(t *testing.T) {
+	client := bybit.NewTestClient()
+	res, err := client.V5().Market().GetCorporateAction(bybit.V5GetCorporateActionParam{
+		Category: testhelper.Ptr(bybit.CategoryV5Option),
+		BaseCoin: testhelper.Ptr(bybit.Coin("AAPL")),
+	})
+	require.NoError(t, err)
+	{
+		goldenFilename := "./testdata/v5-market-get-corporate-action.json"
+		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+	}
+}
+
+func TestGetFeeGroupInfo(t *testing.T) {
+	client := bybit.NewTestClient()
+	res, err := client.V5().Market().GetFeeGroupInfo(bybit.V5GetFeeGroupInfoParam{
+		ProductType: "contract",
+	})
+	require.NoError(t, err)
+	{
+		goldenFilename := "./testdata/v5-market-get-fee-group-info.json"
+		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+	}
+}
+
+func TestGetIndexPriceComponents(t *testing.T) {
+	client := bybit.NewTestClient()
+	res, err := client.V5().Market().GetIndexPriceComponents(bybit.V5GetIndexPriceComponentsParam{
+		IndexName: "1000BTTUSDT",
+	})
+	require.NoError(t, err)
+	{
+		goldenFilename := "./testdata/v5-market-get-index-price-components.json"
+		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+	}
+}
+
+func TestGetInstrumentSummary(t *testing.T) {
+	client := bybit.NewTestClient()
+	res, err := client.V5().Market().GetInstrumentSummary(bybit.V5GetInstrumentSummaryParam{
+		Category: bybit.CategoryV5Linear,
+	})
+	require.NoError(t, err)
+	{
+		goldenFilename := "./testdata/v5-market-get-instrument-summary.json"
+		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+	}
+}
+
+func TestGetOptionBaseCoins(t *testing.T) {
+	client := bybit.NewTestClient()
+	res, err := client.V5().Market().GetOptionBaseCoins(bybit.V5GetOptionBaseCoinsParam{
+		UnderlyingType: []int{0, 2},
+	})
+	require.NoError(t, err)
+	{
+		goldenFilename := "./testdata/v5-market-get-option-base-coins.json"
+		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+	}
+}
+
+func TestGetOrderPriceLimit(t *testing.T) {
+	client := bybit.NewTestClient()
+	res, err := client.V5().Market().GetOrderPriceLimit(bybit.V5GetOrderPriceLimitParam{
+		Symbol:   bybit.SymbolV5BTCUSDT,
+		Category: testhelper.Ptr(bybit.CategoryV5Linear),
+	})
+	require.NoError(t, err)
+	{
+		goldenFilename := "./testdata/v5-market-get-order-price-limit.json"
+		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+	}
+}
+
+func TestGetFullOrderbook(t *testing.T) {
+	client := bybit.NewTestClient()
+	res, err := client.V5().Market().GetFullOrderbook(bybit.V5GetFullOrderbookParam{
+		Category: bybit.CategoryV5Linear,
+		Symbol:   bybit.SymbolV5BTCUSDT,
+	})
+	require.NoError(t, err)
+	require.NotEmpty(t, res.Result.Bids)
+	require.NotEmpty(t, res.Result.Asks)
+}

@@ -132,6 +132,17 @@ The following API endpoints have been implemented
 - [`/v5/market/historical-volatility` Get Historical Volatility](https://bybit-exchange.github.io/docs/v5/market/iv)
 - [`/v5/market/insurance` Get Insurance](https://bybit-exchange.github.io/docs/v5/market/insurance)
 - [`/v5/market/risk-limit` Get Risk Limit](https://bybit-exchange.github.io/docs/v5/market/risk-limit)
+- [`/v5/market/time` Get Bybit Server Time](https://bybit-exchange.github.io/docs/v5/market/time)
+- [`/v5/market/new-delivery-price` Get New Delivery Price](https://bybit-exchange.github.io/docs/v5/market/new-delivery-price)
+- [`/v5/market/account-ratio` Get Long Short Ratio](https://bybit-exchange.github.io/docs/v5/market/long-short-ratio)
+- [`/v5/market/adlAlert` Get ADL Alert](https://bybit-exchange.github.io/docs/v5/market/adl-alert)
+- [`/v5/market/corporate-action` Query Corporate Action](https://bybit-exchange.github.io/docs/v5/market/corporate-action)
+- [`/v5/market/fee-group-info` Get Fee Group Structure](https://bybit-exchange.github.io/docs/v5/market/fee-group-info)
+- [`/v5/market/full_orderbook` Get Full Depth Orderbook](https://bybit-exchange.github.io/docs/v5/market/full-ob)
+- [`/v5/market/index-price-components` Get Index Price Components](https://bybit-exchange.github.io/docs/v5/market/index-components)
+- [`/v5/market/instrument-summary` Get Instrument Summary](https://bybit-exchange.github.io/docs/v5/market/instrument-summary)
+- [`/v5/market/option-base-coins` Get Option Base Coins](https://bybit-exchange.github.io/docs/v5/market/option-base-coins)
+- [`/v5/market/price-limit` Get Order Price Limit](https://bybit-exchange.github.io/docs/v5/market/order-price-limit)
 
 #### Position
 

@@ -111,6 +111,17 @@ var v5DocExamples = []struct {
 	{page: "position/move-position", resp: V5MovePositionsResponse{}},
 	{page: "position/move-position-history", resp: V5GetMoveHistoryResponse{}},
 	{page: "position/batch-lvg", resp: V5GetSymbolInfoResponse{}},
+	{page: "market/time", resp: V5GetServerTimeResponse{}},
+	{page: "market/full-ob", resp: V5GetFullOrderbookResponse{}, reshaped: true},
+	{page: "market/new-delivery-price", resp: V5GetNewDeliveryPriceResponse{}},
+	{page: "market/long-short-ratio", resp: V5GetLongShortRatioResponse{}},
+	{page: "market/adl-alert", resp: V5GetAdlAlertResponse{}},
+	{page: "market/corporate-action", resp: V5GetCorporateActionResponse{}},
+	{page: "market/fee-group-info", resp: V5GetFeeGroupInfoResponse{}},
+	{page: "market/index-components", resp: V5GetIndexPriceComponentsResponse{}},
+	{page: "market/instrument-summary", resp: V5GetInstrumentSummaryResponse{}},
+	{page: "market/option-base-coins", resp: V5GetOptionBaseCoinsResponse{}},
+	{page: "market/order-price-limit", resp: V5GetOrderPriceLimitResponse{}},
 }
 
 // v5DocTicker chooses the ticker type by the symbol of an example, as the messages have no category.
@@ -201,7 +212,7 @@ var (
 	docJSONFence   = regexp.MustCompile("(?s)```json[^\n]*\n(.*?)```")
 	docLineComment = regexp.MustCompile(`(?m)(^|[\s,\[{])//.*$`)
 	docLabel       = regexp.MustCompile(`(?m)^\s*[A-Za-z][A-Za-z ]*$`)
-	docEllipsis    = regexp.MustCompile(`(?m)^\s*\.{3,},?\s*$`)
+	docEllipsis    = regexp.MustCompile(`(?m)^\s*\.{3,},?\s*$|\.{3,}\s*$|(\],)\.{3}(\[)`)
 	docLastComma   = regexp.MustCompile(`,(\s*[\]}])`)
 )
 
@@ -220,7 +231,7 @@ func readV5DocExamples(t *testing.T, page string) (examples []map[string]interfa
 		for _, fence := range docJSONFence.FindAllStringSubmatch(body, -1) {
 			source := docLineComment.ReplaceAllString(fence[1], "$1")
 			source = docLabel.ReplaceAllString(source, "")
-			source = docEllipsis.ReplaceAllString(source, "")
+			source = docEllipsis.ReplaceAllString(source, "$1$2")
 			source = docLastComma.ReplaceAllString(source, "$1")
 			source = strings.ReplaceAll(source, "，", ",") // full-width comma
 			decoder := json.NewDecoder(strings.NewReader(source))

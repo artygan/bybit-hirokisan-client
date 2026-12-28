@@ -998,3 +998,515 @@ func TestV5Market_GetRiskLimit(t *testing.T) {
 	require.NotNil(t, resp)
 	testhelper.Compare(t, respBody["result"], resp.Result)
 }
+
+func TestV5Market_GetServerTime(t *testing.T) {
+	v5EndpointTest{
+		method: http.MethodGet,
+		path:   "/v5/market/time",
+		respBody: `{
+			"retCode": 0,
+			"retMsg": "OK",
+			"result": {
+				"timeSecond": "1796871467",
+				"timeNano": "1796871467036865224",
+				"timeMicro": "1796871467036865"
+			},
+			"retExtInfo": {},
+			"time": 1796871467036
+		}`,
+		public: true,
+		call: func(s V5ServiceI) (interface{}, error) {
+			res, err := s.Market().GetServerTime()
+			if err != nil {
+				return nil, err
+			}
+			return res.Result, nil
+		},
+	}.run(t)
+}
+
+func TestV5Market_GetNewDeliveryPrice(t *testing.T) {
+	v5EndpointTest{
+		method:    http.MethodGet,
+		path:      "/v5/market/new-delivery-price",
+		wantQuery: map[string]string{"category": "option", "baseCoin": "BTC"},
+		respBody: `{
+			"retCode": 0,
+			"retMsg": "",
+			"result": {
+				"category": "option",
+				"list": [
+					{
+						"deliveryPrice": "111675.89830854",
+						"deliveryTime": "1756080000000"
+					},
+					{
+						"deliveryPrice": "114990.41430239",
+						"deliveryTime": "1755993600000"
+					}
+				]
+			},
+			"retExtInfo": {},
+			"time": 1756110714178
+		}`,
+		public: true,
+		call: func(s V5ServiceI) (interface{}, error) {
+			res, err := s.Market().GetNewDeliveryPrice(V5GetNewDeliveryPriceParam{
+				Category: CategoryV5Option,
+				BaseCoin: CoinBTC,
+			})
+			if err != nil {
+				return nil, err
+			}
+			return res.Result, nil
+		},
+	}.run(t)
+}
+
+func TestV5Market_GetLongShortRatio(t *testing.T) {
+	v5EndpointTest{
+		method:    http.MethodGet,
+		path:      "/v5/market/account-ratio",
+		wantQuery: map[string]string{"category": "linear", "symbol": "BTCUSDT", "period": "1h", "limit": "2", "startTime": "1696089600000", "endTime": "1696262400000"},
+		respBody: `{
+			"retCode": 0,
+			"retMsg": "OK",
+			"result": {
+				"list": [
+					{
+						"symbol": "BTCUSDT",
+						"buyRatio": "0.49",
+						"sellRatio": "0.51",
+						"timestamp": "1696262400000"
+					},
+					{
+						"symbol": "BTCUSDT",
+						"buyRatio": "0.4927",
+						"sellRatio": "0.5073",
+						"timestamp": "1696258800000"
+					}
+				],
+				"nextPageCursor": "lastid%3D0%26lasttime%3D1696258800"
+			},
+			"retExtInfo": {},
+			"time": 1731567491688
+		}`,
+		public: true,
+		call: func(s V5ServiceI) (interface{}, error) {
+			res, err := s.Market().GetLongShortRatio(V5GetLongShortRatioParam{
+				Category:  CategoryV5Linear,
+				Symbol:    SymbolV5BTCUSDT,
+				Period:    Period1h,
+				StartTime: testhelper.Ptr(int64(1696089600000)),
+				EndTime:   testhelper.Ptr(int64(1696262400000)),
+				Limit:     testhelper.Ptr(2),
+			})
+			if err != nil {
+				return nil, err
+			}
+			return res.Result, nil
+		},
+	}.run(t)
+}
+
+func TestV5Market_GetAdlAlert(t *testing.T) {
+	v5EndpointTest{
+		method:    http.MethodGet,
+		path:      "/v5/market/adlAlert",
+		wantQuery: map[string]string{"symbol": "BTCUSDT"},
+		respBody: `{
+			"retCode": 0,
+			"retMsg": "OK",
+			"result": {
+				"updatedTime": "1757733960000",
+				"list": [
+					{
+						"coin": "USDT",
+						"symbol": "BTCUSDT",
+						"balance": "92203504694.99632",
+						"maxBalance": "92231510324.75948",
+						"insurancePnlRatio": "-0.3",
+						"pnlRatio": "-0.560973",
+						"adlTriggerThreshold": "10000",
+						"adlStopRatio": "-0.25"
+					}
+				]
+			},
+			"retExtInfo": {},
+			"time": 1757734022014
+		}`,
+		public: true,
+		call: func(s V5ServiceI) (interface{}, error) {
+			res, err := s.Market().GetAdlAlert(V5GetAdlAlertParam{
+				Symbol: testhelper.Ptr(SymbolV5BTCUSDT),
+			})
+			if err != nil {
+				return nil, err
+			}
+			return res.Result, nil
+		},
+	}.run(t)
+}
+
+func TestV5Market_GetCorporateAction(t *testing.T) {
+	v5EndpointTest{
+		method:    http.MethodGet,
+		path:      "/v5/market/corporate-action",
+		wantQuery: map[string]string{"category": "option", "baseCoin": "AAPL"},
+		respBody: `{
+			"retCode": 0,
+			"retMsg": "OK",
+			"result": {
+				"list": [
+					{
+						"category": "option",
+						"symbol": "AAPLUSDT",
+						"baseCoin": "AAPL",
+						"actionType": "ForwardSplit",
+						"status": "SUCCESS",
+						"effectiveTime": 1788278400000,
+						"details": {
+							"splitFactor": "4",
+							"splitType": "FORWARD",
+							"dividendAmountPerShare": "1",
+							"dividendCurrency": "1",
+							"installmentCount": 1,
+							"installmentAmountPerShare": "1",
+							"installmentCoin": "1",
+							"firstSettlementTimeUtc": 1672222064519,
+							"installments": [
+								{
+									"installmentNo": 1,
+									"settlementTimeUtc": 1672222064519,
+									"status": "1"
+								}
+							]
+						}
+					}
+				],
+				"nextPageCursor": ""
+			},
+			"retExtInfo": {},
+			"time": 1788300000000
+		}`,
+		public: true,
+		call: func(s V5ServiceI) (interface{}, error) {
+			res, err := s.Market().GetCorporateAction(V5GetCorporateActionParam{
+				Category: testhelper.Ptr(CategoryV5Option),
+				BaseCoin: testhelper.Ptr(Coin("AAPL")),
+			})
+			if err != nil {
+				return nil, err
+			}
+			return res.Result, nil
+		},
+	}.run(t)
+}
+
+func TestV5Market_GetFeeGroupInfo(t *testing.T) {
+	v5EndpointTest{
+		method:    http.MethodGet,
+		path:      "/v5/market/fee-group-info",
+		wantQuery: map[string]string{"productType": "contract"},
+		respBody: `{
+			"retCode": 0,
+			"retMsg": "OK",
+			"result": {
+				"list": [
+					{
+						"groupName": "Innovation-Zone",
+						"weightingFactor": 1,
+						"symbolsNumbers": 121,
+						"symbols": [
+							"JELLYJELLYUSDT",
+							"TACUSDT",
+							"ZKPUSDT"
+						],
+						"feeRates": {
+							"pro": [
+								{
+									"level": "Pro 1",
+									"takerFeeRate": "0.00032",
+									"makerFeeRate": "0"
+								},
+								{
+									"level": "Pro 2",
+									"takerFeeRate": "0.00032",
+									"makerFeeRate": "0"
+								}
+							],
+							"marketMaker": [
+								{
+									"level": "MM 1",
+									"makerRebate": "-0.000025",
+									"rpiMakerRebate": "0"
+								},
+								{
+									"level": "MM 2",
+									"makerRebate": "-0.00005",
+									"rpiMakerRebate": "0"
+								}
+							]
+						},
+						"updateTime": "1781605234098"
+					},
+					{
+						"groupName": "Pre-listing",
+						"weightingFactor": 1,
+						"symbolsNumbers": 4,
+						"symbols": [
+							"ANTHROPICUSDT",
+							"MOONSHOTUSDT",
+							"BPUSDT"
+						],
+						"feeRates": {
+							"pro": [
+								{
+									"level": "Pro 1",
+									"takerFeeRate": "0.00032",
+									"makerFeeRate": "0"
+								},
+								{
+									"level": "Pro 2",
+									"takerFeeRate": "0.00032",
+									"makerFeeRate": "0"
+								}
+							],
+							"marketMaker": [
+								{
+									"level": "MM 1",
+									"makerRebate": "-0.000025",
+									"rpiMakerRebate": "0"
+								},
+								{
+									"level": "MM 2",
+									"makerRebate": "-0.00005",
+									"rpiMakerRebate": "0"
+								}
+							]
+						},
+						"updateTime": "1781605234098"
+					}
+				]
+			},
+			"retExtInfo": {},
+			"time": 1787900967496
+		}`,
+		public: true,
+		call: func(s V5ServiceI) (interface{}, error) {
+			res, err := s.Market().GetFeeGroupInfo(V5GetFeeGroupInfoParam{
+				ProductType: "contract",
+			})
+			if err != nil {
+				return nil, err
+			}
+			return res.Result, nil
+		},
+	}.run(t)
+}
+
+func TestV5Market_GetIndexPriceComponents(t *testing.T) {
+	v5EndpointTest{
+		method:    http.MethodGet,
+		path:      "/v5/market/index-price-components",
+		wantQuery: map[string]string{"indexName": "1000BTTUSDT"},
+		respBody: `{
+			"retCode": 0,
+			"retMsg": "",
+			"result": {
+				"indexName": "1000BTTUSDT",
+				"lastPrice": "0.0006496",
+				"updateTime": "1758182745072",
+				"components": [
+					{
+						"exchange": "GateIO",
+						"spotPair": "BTT_USDT",
+						"equivalentPrice": "0.0006485",
+						"multiplier": "1000",
+						"price": "0.0006485",
+						"weight": "0.1383220862762299"
+					},
+					{
+						"exchange": "Bybit",
+						"spotPair": "BTTUSDT",
+						"equivalentPrice": "0.0006502",
+						"multiplier": "1000",
+						"price": "0.0006502",
+						"weight": "0.0407528429737999"
+					}
+				]
+			},
+			"retExtInfo": {},
+			"time": 1758182745621
+		}`,
+		public: true,
+		call: func(s V5ServiceI) (interface{}, error) {
+			res, err := s.Market().GetIndexPriceComponents(V5GetIndexPriceComponentsParam{
+				IndexName: "1000BTTUSDT",
+			})
+			if err != nil {
+				return nil, err
+			}
+			return res.Result, nil
+		},
+	}.run(t)
+}
+
+func TestV5Market_GetInstrumentSummary(t *testing.T) {
+	v5EndpointTest{
+		method:    http.MethodGet,
+		path:      "/v5/market/instrument-summary",
+		wantQuery: map[string]string{"category": "linear"},
+		respBody: `{
+			"retCode": 0,
+			"retMsg": "OK",
+			"result": {
+				"category": "linear",
+				"list": [
+					{
+						"symbol": "0GUSDT",
+						"symbolType": "",
+						"displayName": "0GUSDT",
+						"baseCoin": "0G",
+						"settleCoin": "USDT",
+						"fullName": "0G",
+						"marketRegion": "",
+						"underlyingTicker": "",
+						"qtyStep": "0.1",
+						"tickSize": "0.0001",
+						"priceIndex": "",
+						"deliveryTime": "0"
+					}
+				],
+				"nextPageCursor": "first%3D0GUSDT%26last%3DMYXUSDT"
+			},
+			"retExtInfo": {},
+			"time": 1791944863432
+		}`,
+		public: true,
+		call: func(s V5ServiceI) (interface{}, error) {
+			res, err := s.Market().GetInstrumentSummary(V5GetInstrumentSummaryParam{
+				Category: CategoryV5Linear,
+			})
+			if err != nil {
+				return nil, err
+			}
+			return res.Result, nil
+		},
+	}.run(t)
+}
+
+func TestV5Market_GetOptionBaseCoins(t *testing.T) {
+	v5EndpointTest{
+		method:    http.MethodGet,
+		path:      "/v5/market/option-base-coins",
+		wantQuery: map[string]string{"underlyingType": "0,2"},
+		respBody: `{
+			"retCode": 0,
+			"retMsg": "success",
+			"result": {
+				"list": [
+					{
+						"baseCoin": "BTC",
+						"quoteCoin": "USDT",
+						"settleCoin": "USDT",
+						"optionShowName": "BTC-Options",
+						"optionOnlineTime": 1739952000000,
+						"hasSymbol": 1,
+						"underlyingType": 0
+					},
+					{
+						"baseCoin": "SPCX",
+						"quoteCoin": "USDT",
+						"settleCoin": "USDT",
+						"optionShowName": "SPCX-Options",
+						"optionOnlineTime": 1789675200000,
+						"hasSymbol": 1,
+						"underlyingType": 2
+					}
+				]
+			},
+			"retExtInfo": {},
+			"time": 1790055708162
+		}`,
+		public: true,
+		call: func(s V5ServiceI) (interface{}, error) {
+			res, err := s.Market().GetOptionBaseCoins(V5GetOptionBaseCoinsParam{
+				UnderlyingType: []int{0, 2},
+			})
+			if err != nil {
+				return nil, err
+			}
+			return res.Result, nil
+		},
+	}.run(t)
+}
+
+func TestV5Market_GetOrderPriceLimit(t *testing.T) {
+	v5EndpointTest{
+		method:    http.MethodGet,
+		path:      "/v5/market/price-limit",
+		wantQuery: map[string]string{"category": "linear", "symbol": "BTCUSDT"},
+		respBody: `{
+			"retCode": 0,
+			"retMsg": "",
+			"result": {
+				"symbol": "BTCUSDT",
+				"buyLmt": "105878.10",
+				"sellLmt": "103781.60",
+				"ts": "1750302284491"
+			},
+			"retExtInfo": {},
+			"time": 1750302285376
+		}`,
+		public: true,
+		call: func(s V5ServiceI) (interface{}, error) {
+			res, err := s.Market().GetOrderPriceLimit(V5GetOrderPriceLimitParam{
+				Symbol:   SymbolV5BTCUSDT,
+				Category: testhelper.Ptr(CategoryV5Linear),
+			})
+			if err != nil {
+				return nil, err
+			}
+			return res.Result, nil
+		},
+	}.run(t)
+}
+
+func TestV5Market_GetFullOrderbook(t *testing.T) {
+	url, got := newV5CaptureServer(t, "/v5/market/full_orderbook", `{
+		"retCode": 0,
+		"retMsg": "OK",
+		"result": {
+			"s": "BTCUSDT",
+			"a": [["62998.2", "0.198738"], ["62998.3", "0.088547"]],
+			"b": [["62998.1", "0.396837"]],
+			"ts": 1784103578352,
+			"u": 439925,
+			"seq": 2164890076,
+			"cts": 1784103578350
+		},
+		"retExtInfo": {},
+		"time": 1784103579732
+	}`)
+
+	resp, err := NewTestClient().WithBaseURL(url).V5().Market().GetFullOrderbook(V5GetFullOrderbookParam{
+		Category: CategoryV5Spot,
+		Symbol:   SymbolV5BTCUSDT,
+	})
+	require.NoError(t, err)
+
+	assert.Equal(t, map[string]string{"category": "spot", "symbol": "BTCUSDT"}, got.Query)
+	assert.Equal(t, V5GetOrderbookResult{
+		Symbol: SymbolV5BTCUSDT,
+		Asks: V5GetOrderbookBidAsks{
+			{Price: "62998.2", Quantity: "0.198738"},
+			{Price: "62998.3", Quantity: "0.088547"},
+		},
+		Bids:                    V5GetOrderbookBidAsks{{Price: "62998.1", Quantity: "0.396837"}},
+		Timestamp:               1784103578352,
+		UpdateID:                439925,
+		Seq:                     2164890076,
+		MatchingEngineTimestamp: 1784103578350,
+	}, resp.Result)
+}
