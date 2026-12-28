@@ -232,6 +232,34 @@ The following API endpoints have been implemented
 - [`/v5/user/create-sub-api` Create Sub UID API Key](https://bybit-exchange.github.io/docs/v5/user/create-subuid-apikey)
 - [`/v5/user/query-sub-members` Get Sub UID List (Limited Quantity)](https://bybit-exchange.github.io/docs/v5/user/subuid-list)
 
+#### Spot Margin Trade
+
+- [`/v5/spot-margin-trade/state` Get Status And Leverage](https://bybit-exchange.github.io/docs/v5/spot-margin-uta/status)
+- [`/v5/spot-margin-trade/switch-mode` Toggle Margin Trade](https://bybit-exchange.github.io/docs/v5/spot-margin-uta/switch-mode)
+- [`/v5/spot-margin-trade/set-leverage` Set Leverage](https://bybit-exchange.github.io/docs/v5/spot-margin-uta/set-leverage)
+- [`/v5/spot-margin-trade/data` Get VIP Margin Data](https://bybit-exchange.github.io/docs/v5/spot-margin-uta/vip-margin)
+- [`/v5/spot-margin-trade/currency-data` Get Currency Data](https://bybit-exchange.github.io/docs/v5/spot-margin-uta/currency-data)
+- [`/v5/spot-margin-trade/coinstate` Get Coin State](https://bybit-exchange.github.io/docs/v5/spot-margin-uta/coinstate)
+- [`/v5/spot-margin-trade/collateral` Get Tiered Collateral Ratio](https://bybit-exchange.github.io/docs/v5/spot-margin-uta/tier-collateral-ratio)
+- [`/v5/spot-margin-trade/position-tiers` Get Position Tiers](https://bybit-exchange.github.io/docs/v5/spot-margin-uta/position-tiers)
+- [`/v5/spot-margin-trade/interest-rate-history` Get Historical Interest Rate](https://bybit-exchange.github.io/docs/v5/spot-margin-uta/historical-interest)
+- [`/v5/spot-margin-trade/liability` Get Liability Info](https://bybit-exchange.github.io/docs/v5/spot-margin-uta/liability)
+- [`/v5/spot-margin-trade/max-borrowable` Get Max Borrowable Amount](https://bybit-exchange.github.io/docs/v5/spot-margin-uta/max-borrowable)
+- [`/v5/spot-margin-trade/repayment-available-amount` Get Available Amount to Repay](https://bybit-exchange.github.io/docs/v5/spot-margin-uta/repayment-available-amount)
+- [`/v5/spot-margin-trade/get-auto-repay-mode` Get Auto Repay Mode](https://bybit-exchange.github.io/docs/v5/spot-margin-uta/get-auto-repay-mode)
+- [`/v5/spot-margin-trade/set-auto-repay-mode` Set Auto Repay Mode](https://bybit-exchange.github.io/docs/v5/spot-margin-uta/set-auto-repay-mode)
+- [`/v5/spot-margin-trade/get-trade-auto-repay` Get Trade Auto Repay](https://bybit-exchange.github.io/docs/v5/spot-margin-uta/get-trade-auto-repay)
+- [`/v5/spot-margin-trade/set-trade-auto-repay` Set Trade Auto Repay](https://bybit-exchange.github.io/docs/v5/spot-margin-uta/set-trade-auto-repay)
+- [`/v5/spot-margin-trade/fixedborrow` Fixed-Rate Borrow](https://bybit-exchange.github.io/docs/v5/spot-margin-uta/fixedborrow)
+- [`/v5/spot-margin-trade/fixedborrow-contract-info` Get Fixed-Rate Borrow Contract Info](https://bybit-exchange.github.io/docs/v5/spot-margin-uta/fixedborrow-contract-info)
+- [`/v5/spot-margin-trade/fixedborrow-interest-accrued` Query Fixed-Rate Borrow Penalty Interest](https://bybit-exchange.github.io/docs/v5/spot-margin-uta/fixedborrow-interest-accrued)
+- [`/v5/spot-margin-trade/fixedborrow-order-cancel` Cancel Fixed-Rate Borrow Order](https://bybit-exchange.github.io/docs/v5/spot-margin-uta/fixedborrow-order-cancel)
+- [`/v5/spot-margin-trade/fixedborrow-order-info` Get Fixed-Rate Borrow Order Info](https://bybit-exchange.github.io/docs/v5/spot-margin-uta/fixedborrow-order-info)
+- [`/v5/spot-margin-trade/fixedborrow-order-quote` Get Fixed-Rate Borrow Order Quote](https://bybit-exchange.github.io/docs/v5/spot-margin-uta/fixedborrow-order-quote)
+- [`/v5/spot-margin-trade/fixedborrow-renew` Renew Fixed-Rate Borrow](https://bybit-exchange.github.io/docs/v5/spot-margin-uta/fixedborrow-renew)
+- [`/v5/spot-margin-trade/fixed-available-inventory` Get Fixed-Rate Available Inventory](https://bybit-exchange.github.io/docs/v5/spot-margin-uta/fixed-available-inventory)
+- [`/v5/spot-margin-trade/flexible-available-inventory` Get Flexible Available Inventory](https://bybit-exchange.github.io/docs/v5/spot-margin-uta/flexible-available-inventory)
+
 
 ### [deprecated] REST API
 
