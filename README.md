@@ -144,6 +144,13 @@ The following API endpoints have been implemented
 - [`/v5/position/closed-pnl` Get Closed PnL](https://bybit-exchange.github.io/docs/v5/position/close-pnl)
 - [`/v5/position/set-risk-limit` Set Risk Limit (Deprecated)](https://bybit-exchange.github.io/docs/v5/abandon/set-risk-limit)
 - [`/v5/execution/list` Get Execution](https://bybit-exchange.github.io/docs/v5/position/execution)
+- [`/v5/position/add-margin` Add Or Reduce Margin](https://bybit-exchange.github.io/docs/v5/position/manual-add-margin)
+- [`/v5/position/set-auto-add-margin` Set Auto Add Margin](https://bybit-exchange.github.io/docs/v5/position/auto-add-margin)
+- [`/v5/position/confirm-pending-mmr` Confirm New Risk Limit](https://bybit-exchange.github.io/docs/v5/position/confirm-mmr)
+- [`/v5/position/get-closed-positions` Get Closed Options Positions](https://bybit-exchange.github.io/docs/v5/position/close-position)
+- [`/v5/position/move-positions` Move Position](https://bybit-exchange.github.io/docs/v5/position/move-position)
+- [`/v5/position/move-history` Get Move Position History](https://bybit-exchange.github.io/docs/v5/position/move-position-history)
+- [`/v5/position/symbol-info` Get Futures Leverage](https://bybit-exchange.github.io/docs/v5/position/batch-lvg)
 
 #### Order
 

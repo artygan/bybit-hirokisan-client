@@ -104,6 +104,13 @@ var v5DocExamples = []struct {
 	{page: "order/pre-check-order", resp: V5PreCheckOrderResponse{}},
 	{page: "order/spot-borrow-quota", resp: V5GetSpotBorrowQuotaResponse{}},
 	{page: "order/dcp", resp: V5SetDisconnectCancelAllResponse{}},
+	{page: "position/manual-add-margin", resp: V5AddMarginResponse{}},
+	{page: "position/auto-add-margin", resp: V5SetAutoAddMarginResponse{}},
+	{page: "position/confirm-mmr", resp: V5ConfirmPendingMmrResponse{}},
+	{page: "position/close-position", resp: V5GetClosedPositionsResponse{}},
+	{page: "position/move-position", resp: V5MovePositionsResponse{}},
+	{page: "position/move-position-history", resp: V5GetMoveHistoryResponse{}},
+	{page: "position/batch-lvg", resp: V5GetSymbolInfoResponse{}},
 }
 
 // v5DocTicker chooses the ticker type by the symbol of an example, as the messages have no category.

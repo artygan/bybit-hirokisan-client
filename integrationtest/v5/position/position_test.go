@@ -185,3 +185,44 @@ func TestSetRiskLimit(t *testing.T) {
 		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
 	}
 }
+
+func TestGetClosedPositions(t *testing.T) {
+	client := bybit.NewTestClient().WithAuthFromEnv()
+	res, err := client.V5().Position().GetClosedPositions(bybit.V5GetClosedPositionsParam{
+		Category: bybit.CategoryV5Option,
+		Limit:    testhelper.Ptr(10),
+	})
+	require.NoError(t, err)
+	{
+		goldenFilename := "./testdata/v5-position-get-closed-positions.json"
+		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+	}
+}
+
+func TestGetMoveHistory(t *testing.T) {
+	client := bybit.NewTestClient().WithAuthFromEnv()
+	res, err := client.V5().Position().GetMoveHistory(bybit.V5GetMoveHistoryParam{
+		Limit: testhelper.Ptr(10),
+	})
+	require.NoError(t, err)
+	{
+		goldenFilename := "./testdata/v5-position-get-move-history.json"
+		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+	}
+}
+
+func TestGetSymbolInfo(t *testing.T) {
+	client := bybit.NewTestClient().WithAuthFromEnv()
+	res, err := client.V5().Position().GetSymbolInfo(bybit.V5GetSymbolInfoParam{
+		Category: bybit.CategoryV5Linear,
+		Symbol:   testhelper.Ptr(bybit.SymbolV5BTCUSDT),
+	})
+	require.NoError(t, err)
+	{
+		goldenFilename := "./testdata/v5-position-get-symbol-info.json"
+		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+	}
+}
