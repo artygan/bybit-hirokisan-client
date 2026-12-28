@@ -1,0 +1,34 @@
+{
+  "category": "linear",
+  "nextPageCursor": "first%3D0GUSDT%26last%3D1000000BABYDOGEUSDT",
+  "list": [
+    {
+      "symbol": "0GUSDT",
+      "symbolType": "",
+      "displayName": "0GUSDT",
+      "baseCoin": "0G",
+      "settleCoin": "USDT",
+      "fullName": "0G",
+      "marketRegion": "",
+      "underlyingTicker": "",
+      "priceIndex": "",
+      "qtyStep": "0.1",
+      "tickSize": "0.0001",
+      "deliveryTime": "0"
+    },
+    {
+      "symbol": "1000000BABYDOGEUSDT",
+      "symbolType": "",
+      "displayName": "1000000BABYDOGEUSDT",
+      "baseCoin": "1000000BABYDOGE",
+      "settleCoin": "USDT",
+      "fullName": "",
+      "marketRegion": "",
+      "underlyingTicker": "",
+      "priceIndex": "",
+      "qtyStep": "100",
+      "tickSize": "0.0000001",
+      "deliveryTime": "0"
+    }
+  ]
+}

@@ -1362,7 +1362,7 @@ func (s *V5MarketService) GetAdlAlert(param V5GetAdlAlertParam) (*V5GetAdlAlertR
 
 // V5GetCorporateActionParam :
 type V5GetCorporateActionParam struct {
-	Category   *CategoryV5 `url:"category,omitempty"`   // Product category. option
+	Category   *CategoryV5 `url:"category,omitempty"`   // Product category: option or linear
 	BaseCoin   *Coin       `url:"baseCoin,omitempty"`   // Underlying asset ticker, such as AAPL
 	ActionType *string     `url:"actionType,omitempty"` // ForwardSplit, ReverseSplit or Dividend
 	Limit      *int        `url:"limit,omitempty"`      // Limit for data size per page

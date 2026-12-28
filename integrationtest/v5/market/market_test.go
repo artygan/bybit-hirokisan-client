@@ -307,8 +307,7 @@ func TestGetAdlAlert(t *testing.T) {
 func TestGetCorporateAction(t *testing.T) {
 	client := bybit.NewTestClient()
 	res, err := client.V5().Market().GetCorporateAction(bybit.V5GetCorporateActionParam{
-		Category: testhelper.Ptr(bybit.CategoryV5Option),
-		BaseCoin: testhelper.Ptr(bybit.Coin("AAPL")),
+		Category: testhelper.Ptr(bybit.CategoryV5Linear),
 	})
 	require.NoError(t, err)
 	{
@@ -348,6 +347,7 @@ func TestGetInstrumentSummary(t *testing.T) {
 	client := bybit.NewTestClient()
 	res, err := client.V5().Market().GetInstrumentSummary(bybit.V5GetInstrumentSummaryParam{
 		Category: bybit.CategoryV5Linear,
+		Limit:    testhelper.Ptr(2),
 	})
 	require.NoError(t, err)
 	{
