@@ -696,3 +696,121 @@ func TestV5Order_CancelAllOrders(t *testing.T) {
 		assert.Error(t, err)
 	})
 }
+
+func TestV5Order_CancelAllOrders_OrderFilter(t *testing.T) {
+	symbol := SymbolV5BTCUSDT
+
+	for _, tt := range []struct {
+		name     string
+		category CategoryV5
+		filter   OrderFilter
+		wantErr  bool
+	}{
+		{name: "linear order", category: CategoryV5Linear, filter: "Order"},
+		{name: "linear stop order", category: CategoryV5Linear, filter: "StopOrder"},
+		{name: "inverse open order", category: CategoryV5Inverse, filter: "OpenOrder"},
+		{name: "linear tpsl order", category: CategoryV5Linear, filter: "tpslOrder", wantErr: true},
+		{name: "option order", category: CategoryV5Option, filter: "Order"},
+		{name: "option stop order", category: CategoryV5Option, filter: "StopOrder"},
+		{name: "option open order", category: CategoryV5Option, filter: "OpenOrder", wantErr: true},
+		{name: "spot tpsl order", category: CategoryV5Spot, filter: "tpslOrder"},
+		{name: "spot oco order", category: CategoryV5Spot, filter: "OcoOrder"},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			url, got := newV5CaptureServer(t, "/v5/order/cancel-all", `{"result":{"list":[],"success":"1"}}`)
+
+			_, err := NewTestClient().WithBaseURL(url).WithAuth("test", "test").
+				V5().Order().CancelAllOrders(V5CancelAllOrdersParam{
+				Category:    tt.category,
+				Symbol:      &symbol,
+				OrderFilter: &tt.filter,
+			})
+			if tt.wantErr {
+				assert.Error(t, err)
+				return
+			}
+			require.NoError(t, err)
+			assert.JSONEq(t, `{"category":"`+string(tt.category)+`","symbol":"BTCUSDT","orderFilter":"`+string(tt.filter)+`"}`, got.Body)
+		})
+	}
+}
+
+func TestV5Order_CancelAllOrders_StopOrderType(t *testing.T) {
+	url, got := newV5CaptureServer(t, "/v5/order/cancel-all", `{"result":{"list":[],"success":"1"}}`)
+
+	_, err := NewTestClient().WithBaseURL(url).WithAuth("test", "test").V5().Order().CancelAllOrders(V5CancelAllOrdersParam{
+		Category:      CategoryV5Linear,
+		SettleCoin:    testhelper.Ptr(CoinUSDT),
+		OrderFilter:   testhelper.Ptr(OrderFilterStopOrder),
+		StopOrderType: testhelper.Ptr(StopOrderTypeV5Stop),
+	})
+	require.NoError(t, err)
+	assert.JSONEq(t, `{"category":"linear","settleCoin":"USDT","orderFilter":"StopOrder","stopOrderType":"Stop"}`, got.Body)
+}
+
+func TestV5Order_CreateOrder_TimeInForce(t *testing.T) {
+	for want, timeInForce := range map[string]TimeInForce{
+		"GTC":      TimeInForceGTC,
+		"IOC":      TimeInForceIOC,
+		"FOK":      TimeInForceFOK,
+		"PostOnly": TimeInForcePostOnly,
+		"RPI":      TimeInForceRPI,
+	} {
+		t.Run(want, func(t *testing.T) {
+			url, got := newV5CaptureServer(t, "/v5/order/create", `{"result":{}}`)
+
+			_, err := NewTestClient().WithBaseURL(url).WithAuth("test", "test").V5().Order().CreateOrder(V5CreateOrderParam{
+				Category:    CategoryV5Linear,
+				Symbol:      SymbolV5BTCUSDT,
+				Side:        SideBuy,
+				OrderType:   OrderTypeLimit,
+				Qty:         "0.01",
+				Price:       testhelper.Ptr("10000"),
+				TimeInForce: testhelper.Ptr(timeInForce),
+			})
+			require.NoError(t, err)
+
+			var body map[string]interface{}
+			require.NoError(t, json.Unmarshal([]byte(got.Body), &body))
+			assert.Equal(t, want, body["timeInForce"])
+		})
+	}
+}
+
+func TestV5Order_GetHistoryOrders_Status(t *testing.T) {
+	const respBody = `{"result":{"category":"linear","nextPageCursor":"","list":[]}}`
+
+	for _, tt := range []struct {
+		name  string
+		param V5GetHistoryOrdersParam
+		want  map[string]string
+	}{
+		{
+			name:  "one status",
+			param: V5GetHistoryOrdersParam{Category: CategoryV5Linear, OrderStatus: testhelper.Ptr(OrderStatusCancelled)},
+			want:  map[string]string{"category": "linear", "orderStatus": "Cancelled"},
+		},
+		{
+			name:  "several statuses",
+			param: V5GetHistoryOrdersParam{Category: CategoryV5Linear, OrderStatuses: []OrderStatus{OrderStatusFilled, OrderStatusCancelled, OrderStatusRejected}},
+			want:  map[string]string{"category": "linear", "orderStatus": "Filled,Cancelled,Rejected"},
+		},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			url, got := newV5CaptureServer(t, "/v5/order/history", respBody)
+
+			_, err := NewTestClient().WithBaseURL(url).WithAuth("test", "test").V5().Order().GetHistoryOrders(tt.param)
+			require.NoError(t, err)
+			assert.Equal(t, tt.want, got.Query)
+		})
+	}
+
+	t.Run("both params", func(t *testing.T) {
+		_, err := NewTestClient().WithAuth("test", "test").V5().Order().GetHistoryOrders(V5GetHistoryOrdersParam{
+			Category:      CategoryV5Linear,
+			OrderStatus:   testhelper.Ptr(OrderStatusFilled),
+			OrderStatuses: []OrderStatus{OrderStatusCancelled},
+		})
+		assert.ErrorContains(t, err, "can not be used together")
+	})
+}

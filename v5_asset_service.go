@@ -390,7 +390,7 @@ type V5GetInternalDepositRecordsRows []V5GetInternalDepositRecordsRow
 // V5GetInternalDepositRecordsRow :
 type V5GetInternalDepositRecordsRow struct {
 	ID          string                  `json:"id"`
-	Type        string                  `json:"type"`
+	Type        int                     `json:"type"` // 1: Internal deposit
 	Coin        Coin                    `json:"coin"`
 	Amount      string                  `json:"amount"`
 	Status      InternalDepositStatusV5 `json:"status"`
@@ -645,22 +645,36 @@ type V5WithdrawResult struct {
 	ID string `json:"id"`
 }
 
+// V5WithdrawParam :
 type V5WithdrawParam struct {
-	Coin      Coin   `json:"coin"`
-	Address   string `json:"address"`
-	Amount    string `json:"amount"`
-	Timestamp int64  `json:"timestamp"`
+	Coin        Coin                  `json:"coin"`
+	Address     string                `json:"address"` // Wallet address, or Bybit UID when forceChain is 2
+	Amount      string                `json:"amount"`
+	Timestamp   int64                 `json:"timestamp"`
+	AccountType WithdrawAccountTypeV5 `json:"accountType"`
 
-	Chain       *string        `json:"chain,omitempty"`
-	Tag         *string        `json:"tag,omitempty"`
-	ForceChain  *bool          `json:"forceChain,omitempty"`
-	AccountType *AccountTypeV5 `json:"accountType,omitempty"`
-	FeeType     *int           `json:"feeType,omitempty"`
-	RequestID   *string        `json:"requestId,omitempty"`
+	Chain         *string `json:"chain,omitempty"` // Required when forceChain is 0 or 1
+	Tag           *string `json:"tag,omitempty"`
+	ForceChain    *int    `json:"forceChain,omitempty"` // 0 (default): internal transfer if the address is internal, 1: always on-chain, 2: withdraw by UID
+	FeeType       *int    `json:"feeType,omitempty"`    // 0 (default): amount is what is received, 1: the fee is deducted from amount
+	RequestID     *string `json:"requestId,omitempty"`
+	Questionnaire *string `json:"questionnaire,omitempty"` // Travel Rule info as a JSON string
 }
 
+func (p V5WithdrawParam) validate() error {
+	if p.AccountType == "" {
+		return fmt.Errorf("accountType is required")
+	}
+	return nil
+}
+
+// Withdraw :
 func (s *V5AssetService) Withdraw(param V5WithdrawParam) (*V5WithdrawResponse, error) {
 	var res V5WithdrawResponse
+
+	if err := param.validate(); err != nil {
+		return nil, fmt.Errorf("validate param: %w", err)
+	}
 
 	body, err := json.Marshal(param)
 	if err != nil {

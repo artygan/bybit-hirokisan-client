@@ -6,10 +6,12 @@ import (
 
 // V5WebsocketServiceI :
 type V5WebsocketServiceI interface {
-	Public(CategoryV5) (V5WebsocketPublicService, error)
-	Private() (V5WebsocketPrivateService, error)
-	Trade() (V5WebsocketTradeService, error)
+	Public(CategoryV5) (V5WebsocketPublicServiceI, error)
+	Private() (V5WebsocketPrivateServiceI, error)
+	Trade() (V5WebsocketTradeServiceI, error)
 }
+
+var _ V5WebsocketServiceI = (*V5WebsocketService)(nil)
 
 // V5WebsocketService :
 type V5WebsocketService struct {

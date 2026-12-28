@@ -203,7 +203,13 @@ type V5GetOpenOrdersParam struct {
 	Cursor      *string      `url:"cursor,omitempty"`
 }
 
-// V5GetGetHistoryOrderssParam :
+// V5GetHistoryOrdersParam :
+//
+// Since December 3, 2026 the result does not include Cancelled, Rejected and Deactivated orders
+// unless they are requested with OrderStatus or OrderStatuses. Orders in these statuses are available
+// for the past 24 hours only, and the result is then limited to the most recent 10,000 orders.
+// A request with Cancelled does not return partially filled orders: to get them omit the status,
+// or query by OrderID or OrderLinkID.
 type V5GetHistoryOrdersParam struct {
 	Category CategoryV5 `url:"category"`
 
@@ -213,10 +219,22 @@ type V5GetHistoryOrdersParam struct {
 	OrderLinkID *string      `url:"orderLinkId,omitempty"`
 	OrderFilter *OrderFilter `url:"orderFilter,omitempty"` // If not passed, Order by default
 	OrderStatus *OrderStatus `url:"orderStatus,omitempty"`
-	StartTime   *int         `url:"startTime,omitempty"`
-	EndTime     *int         `url:"endTime,omitempty"`
-	Limit       *int         `url:"limit,omitempty"`
-	Cursor      *string      `url:"cursor,omitempty"`
+	// OrderStatuses requests several statuses at once. It can not be combined with OrderStatus.
+	OrderStatuses []OrderStatus `url:"orderStatus,comma,omitempty"`
+	StartTime     *int          `url:"startTime,omitempty"`
+	EndTime       *int          `url:"endTime,omitempty"`
+	Limit         *int          `url:"limit,omitempty"`
+	Cursor        *string       `url:"cursor,omitempty"`
+}
+
+func (p V5GetHistoryOrdersParam) validate() error {
+	if p.Category == "" {
+		return fmt.Errorf("category needed")
+	}
+	if p.OrderStatus != nil && len(p.OrderStatuses) > 0 {
+		return fmt.Errorf("orderStatus and orderStatuses can not be used together")
+	}
+	return nil
 }
 
 // V5GetOrdersResponse :
@@ -294,8 +312,8 @@ func (s *V5OrderService) GetOpenOrders(param V5GetOpenOrdersParam) (*V5GetOrders
 func (s *V5OrderService) GetHistoryOrders(param V5GetHistoryOrdersParam) (*V5GetOrdersResponse, error) {
 	var res V5GetOrdersResponse
 
-	if param.Category == "" {
-		return nil, fmt.Errorf("category needed")
+	if err := param.validate(); err != nil {
+		return nil, fmt.Errorf("validate param: %w", err)
 	}
 
 	queryString, err := query.Values(param)
@@ -315,10 +333,17 @@ func (s *V5OrderService) GetHistoryOrders(param V5GetHistoryOrdersParam) (*V5Get
 type V5CancelAllOrdersParam struct {
 	Category CategoryV5 `json:"category"`
 
-	Symbol      *SymbolV5    `json:"symbol,omitempty"`
-	BaseCoin    *Coin        `json:"baseCoin,omitempty"`
-	SettleCoin  *Coin        `json:"settleCoin,omitempty"`
-	OrderFilter *OrderFilter `json:"orderFilter,omitempty"` // If not passed, Order by default
+	Symbol     *SymbolV5 `json:"symbol,omitempty"`
+	BaseCoin   *Coin     `json:"baseCoin,omitempty"`
+	SettleCoin *Coin     `json:"settleCoin,omitempty"`
+	// If not passed, spot cancels Order only, other categories cancel all kinds of orders.
+	// spot: Order, tpslOrder, StopOrder, OcoOrder, BidirectionalTpslOrder
+	// linear, inverse: Order, StopOrder, OpenOrder
+	// option: Order, StopOrder
+	OrderFilter *OrderFilter `json:"orderFilter,omitempty"`
+	// Stop cancels conditional orders except TP/SL and trailing stop ones.
+	// Used only for linear and inverse with the StopOrder filter.
+	StopOrderType *StopOrderTypeV5 `json:"stopOrderType,omitempty"`
 }
 
 func (p V5CancelAllOrdersParam) validate() error {
@@ -327,8 +352,21 @@ func (p V5CancelAllOrdersParam) validate() error {
 			return fmt.Errorf("symbol or baseCoin or settleCoin is needed for linear and inverse")
 		}
 	}
-	if p.Category != CategoryV5Spot && p.OrderFilter != nil {
-		return fmt.Errorf("orderFilter is for spot only")
+	if p.OrderFilter != nil {
+		switch p.Category {
+		case CategoryV5Linear, CategoryV5Inverse:
+			switch *p.OrderFilter {
+			case OrderFilterOrder, OrderFilterStopOrder, OrderFilterOpenOrder:
+			default:
+				return fmt.Errorf("orderFilter should be Order, StopOrder or OpenOrder for linear and inverse")
+			}
+		case CategoryV5Option:
+			switch *p.OrderFilter {
+			case OrderFilterOrder, OrderFilterStopOrder:
+			default:
+				return fmt.Errorf("orderFilter should be Order or StopOrder for option")
+			}
+		}
 	}
 	return nil
 }

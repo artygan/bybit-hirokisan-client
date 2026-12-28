@@ -28,7 +28,7 @@ func (c *Client) Spot() SpotServiceI {
 
 // NewTimeService :
 func (c *Client) NewTimeService() TimeServiceI {
-	return &TimeService{c}
+	return &TimeService{c.withCheckResponseBody(checkV5ResponseBody)}
 }
 
 // FutureServiceI :

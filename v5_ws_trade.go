@@ -44,24 +44,24 @@ type V5WebsocketTradeTopic string
 const (
 	// V5WebsocketTradeTopicPong :
 	V5WebsocketTradeTopicPong V5WebsocketTradeTopic = "pong"
+
+	// V5WebsocketTradeTopicAuth :
+	V5WebsocketTradeTopicAuth V5WebsocketTradeTopic = "auth"
 )
 
-// judgeTopic :
-func (s *V5WebsocketTradeService) judgeTopic(respBody []byte) (V5WebsocketTradeTopic, error) {
-	parsedData := map[string]interface{}{}
-	if err := json.Unmarshal(respBody, &parsedData); err != nil {
-		return "", err
-	}
-	if retMsg, ok := parsedData["op"].(string); ok && retMsg == "pong" {
-		return V5WebsocketTradeTopicPong, nil
-	}
+// v5WebsocketTradeAck is the part of the response that all operations have in common.
+// Unlike the private channel, this one reports failures in retCode and retMsg.
+type v5WebsocketTradeAck struct {
+	Op      V5WebsocketTradeTopic `json:"op"`
+	RetCode int                   `json:"retCode"`
+	RetMsg  string                `json:"retMsg"`
+}
 
-	if authStatus, ok := parsedData["success"].(bool); ok {
-		if !authStatus {
-			return "", errors.New("auth failed: " + parsedData["ret_msg"].(string))
-		}
+func (r v5WebsocketTradeAck) err() error {
+	if r.RetCode == 0 {
+		return nil
 	}
-	return "", nil
+	return &ErrorResponse{RetCode: r.RetCode, RetMsg: r.RetMsg}
 }
 
 // Login : Apply for authentication when establishing a connection.
@@ -137,11 +137,15 @@ func (s *V5WebsocketTradeService) Run() error {
 		return err
 	}
 
-	topic, err := s.judgeTopic(message)
-	if err != nil {
+	var ack v5WebsocketTradeAck
+	if err := json.Unmarshal(message, &ack); err != nil {
 		return err
 	}
-	switch topic {
+	switch ack.Op {
+	case V5WebsocketTradeTopicAuth:
+		if err := ack.err(); err != nil {
+			return fmt.Errorf("auth failed: %w", err)
+		}
 	case V5WebsocketTradeTopicPong:
 		if err := s.connection.PongHandler()("pong"); err != nil {
 			return fmt.Errorf("pong: %w", err)

@@ -167,8 +167,8 @@ func (l *V5GetMarkPriceKlineList) UnmarshalJSON(data []byte) error {
 func (s *V5MarketService) GetMarkPriceKline(param V5GetMarkPriceKlineParam) (*V5GetMarkPriceKlineResponse, error) {
 	var res V5GetMarkPriceKlineResponse
 
-	if param.Category != CategoryV5Linear && param.Category != CategoryV5Inverse {
-		return nil, fmt.Errorf("category should be linear or inverse")
+	if param.Category != CategoryV5Linear && param.Category != CategoryV5Inverse && param.Category != CategoryV5Option {
+		return nil, fmt.Errorf("category should be linear, inverse or option")
 	}
 
 	queryString, err := query.Values(param)

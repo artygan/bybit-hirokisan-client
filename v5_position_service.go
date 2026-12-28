@@ -142,6 +142,7 @@ type V5SetTradingStopParam struct {
 	Category    CategoryV5  `json:"category"`
 	Symbol      SymbolV5    `json:"symbol"`
 	PositionIdx PositionIdx `json:"positionIdx"`
+	TpslMode    TpSlMode    `json:"tpslMode"` // option supports Full only
 
 	TakeProfit   *string    `json:"takeProfit,omitempty"`
 	StopLoss     *string    `json:"stopLoss,omitempty"`
@@ -151,7 +152,6 @@ type V5SetTradingStopParam struct {
 	ActivePrice  *string    `json:"activePrice,omitempty"`
 	TpSize       *string    `json:"tpSize,omitempty"`
 	SlSize       *string    `json:"slSize,omitempty"`
-	TpslMode     *TpSlMode  `json:"tpslMode,omitempty"`
 	TpLimitPrice *string    `json:"tpLimitPrice,omitempty"`
 	SlLimitPrice *string    `json:"slLimitPrice,omitempty"`
 	TpOrderType  *OrderType `json:"tpOrderType,omitempty"`
@@ -159,11 +159,17 @@ type V5SetTradingStopParam struct {
 }
 
 func (p V5SetTradingStopParam) validate() error {
-	if p.Category != CategoryV5Linear && p.Category != CategoryV5Inverse {
-		return fmt.Errorf("only linear and inverse are supported for category")
+	if p.Category != CategoryV5Linear && p.Category != CategoryV5Inverse && p.Category != CategoryV5Option {
+		return fmt.Errorf("only linear, inverse and option are supported for category")
 	}
-	if p.TakeProfit == nil && p.StopLoss == nil && p.TpLimitPrice == nil && p.SlLimitPrice == nil {
-		return fmt.Errorf("takeProfit or stopLoss or tpLimitPrice or slLimitPrice needed")
+	if p.TpslMode == "" {
+		return fmt.Errorf("tpslMode is required")
+	}
+	if p.Category == CategoryV5Option && p.TpslMode != TpSlModeFull {
+		return fmt.Errorf("option supports only Full for tpslMode")
+	}
+	if p.TakeProfit == nil && p.StopLoss == nil && p.TrailingStop == nil && p.ActivePrice == nil && p.TpLimitPrice == nil && p.SlLimitPrice == nil {
+		return fmt.Errorf("takeProfit or stopLoss or trailingStop or activePrice or tpLimitPrice or slLimitPrice needed")
 	}
 	return nil
 }

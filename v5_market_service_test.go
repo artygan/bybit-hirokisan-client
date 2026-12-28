@@ -104,6 +104,33 @@ func TestV5Market_GetMarkPriceKline(t *testing.T) {
 	assert.Equal(t, respBody["result"].(map[string]interface{})["list"].([][]string)[0][4], resp.Result.List[0].Close)
 }
 
+func TestV5Market_GetMarkPriceKline_Category(t *testing.T) {
+	for _, tt := range []struct {
+		category CategoryV5
+		wantErr  bool
+	}{
+		{category: CategoryV5Linear},
+		{category: CategoryV5Inverse},
+		{category: CategoryV5Option},
+		{category: CategoryV5Spot, wantErr: true},
+	} {
+		t.Run(string(tt.category), func(t *testing.T) {
+			url, _ := newV5CaptureServer(t, "/v5/market/mark-price-kline", `{"result":{"category":"option","symbol":"BTC-26MAR27-100000-C-USDT","list":[]}}`)
+
+			_, err := NewTestClient().WithBaseURL(url).V5().Market().GetMarkPriceKline(V5GetMarkPriceKlineParam{
+				Category: tt.category,
+				Symbol:   "BTC-26MAR27-100000-C-USDT",
+				Interval: IntervalD,
+			})
+			if tt.wantErr {
+				assert.Error(t, err)
+				return
+			}
+			assert.NoError(t, err)
+		})
+	}
+}
+
 func TestV5Market_GetIndexPriceKline(t *testing.T) {
 	param := V5GetIndexPriceKlineParam{
 		Category: CategoryV5Linear,

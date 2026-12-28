@@ -187,16 +187,31 @@ func (c *Client) Request(req *http.Request, dst interface{}) (err error) {
 		c.debugf("response body: %v", string(body))
 		return nil
 	case resp.StatusCode == http.StatusBadRequest:
-		return fmt.Errorf("%v: Need to send the request with GET / POST (must be capitalized)", ErrBadRequest)
+		return fmt.Errorf("%w: Need to send the request with GET / POST (must be capitalized)%s", ErrBadRequest, readErrorBody(resp.Body))
 	case resp.StatusCode == http.StatusUnauthorized:
-		return fmt.Errorf("%w: invalid key/secret", ErrInvalidRequest)
+		return fmt.Errorf("%w: invalid key/secret%s", ErrInvalidRequest, readErrorBody(resp.Body))
 	case resp.StatusCode == http.StatusForbidden:
-		return fmt.Errorf("%w: not permitted", ErrForbiddenRequest)
+		return fmt.Errorf("%w: not permitted%s", ErrForbiddenRequest, readErrorBody(resp.Body))
 	case resp.StatusCode == http.StatusNotFound:
-		return fmt.Errorf("%w: wrong path", ErrPathNotFound)
+		return fmt.Errorf("%w: wrong path%s", ErrPathNotFound, readErrorBody(resp.Body))
 	default:
-		return fmt.Errorf("unexpected status code %d", resp.StatusCode)
+		return fmt.Errorf("unexpected status code %d%s", resp.StatusCode, readErrorBody(resp.Body))
 	}
+}
+
+// maxErrorBodySize limits how much of the response body gets into an error message.
+const maxErrorBodySize = 4096
+
+// readErrorBody returns the response body as a suffix for an error message.
+func readErrorBody(r io.Reader) string {
+	body, err := io.ReadAll(io.LimitReader(r, maxErrorBodySize))
+	if err != nil {
+		return fmt.Sprintf(", failed to read response body: %v", err)
+	}
+	if len(body) == 0 {
+		return ""
+	}
+	return fmt.Sprintf(", response body: %s", body)
 }
 
 // hasAuth : check has auth key and secret

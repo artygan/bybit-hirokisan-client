@@ -211,6 +211,7 @@ func TestV5Position_SetTradingStop(t *testing.T) {
 			Category:    CategoryV5Linear,
 			Symbol:      SymbolV5BTCUSDT,
 			PositionIdx: PositionIdxOneWay,
+			TpslMode:    TpSlModeFull,
 			TakeProfit:  &price,
 		}
 
@@ -244,6 +245,7 @@ func TestV5Position_SetTradingStop(t *testing.T) {
 			Category:    CategoryV5Linear,
 			Symbol:      SymbolV5BTCUSDT,
 			PositionIdx: PositionIdxOneWay,
+			TpslMode:    TpSlModeFull,
 			TakeProfit:  &price,
 		}
 
@@ -634,4 +636,58 @@ func TestV5Position_SetRiskLimit(t *testing.T) {
 		_, err = client.V5().Position().SetRiskLimit(param)
 		assert.Error(t, err)
 	})
+}
+
+func TestV5Position_SetTradingStop_Request(t *testing.T) {
+	const option = SymbolV5("BTC-26MAR27-100000-C-USDT")
+
+	for _, tt := range []struct {
+		name    string
+		param   V5SetTradingStopParam
+		want    string
+		wantErr string
+	}{
+		{
+			name:  "trailing stop only",
+			param: V5SetTradingStopParam{Category: CategoryV5Linear, Symbol: SymbolV5BTCUSDT, TpslMode: TpSlModeFull, TrailingStop: testhelper.Ptr("100")},
+			want:  `{"category":"linear","symbol":"BTCUSDT","positionIdx":0,"tpslMode":"Full","trailingStop":"100"}`,
+		},
+		{
+			name:  "option",
+			param: V5SetTradingStopParam{Category: CategoryV5Option, Symbol: option, TpslMode: TpSlModeFull, TakeProfit: testhelper.Ptr("500")},
+			want:  `{"category":"option","symbol":"BTC-26MAR27-100000-C-USDT","positionIdx":0,"tpslMode":"Full","takeProfit":"500"}`,
+		},
+		{
+			name:    "option does not support partial mode",
+			param:   V5SetTradingStopParam{Category: CategoryV5Option, Symbol: option, TpslMode: TpSlModePartial, TakeProfit: testhelper.Ptr("500")},
+			wantErr: "tpslMode",
+		},
+		{
+			name:    "tpslMode is required",
+			param:   V5SetTradingStopParam{Category: CategoryV5Linear, Symbol: SymbolV5BTCUSDT, TakeProfit: testhelper.Ptr("40000")},
+			wantErr: "tpslMode is required",
+		},
+		{
+			name:    "nothing to set",
+			param:   V5SetTradingStopParam{Category: CategoryV5Linear, Symbol: SymbolV5BTCUSDT, TpslMode: TpSlModeFull},
+			wantErr: "needed",
+		},
+		{
+			name:    "spot is not supported",
+			param:   V5SetTradingStopParam{Category: CategoryV5Spot, Symbol: SymbolV5BTCUSDT, TpslMode: TpSlModeFull, TakeProfit: testhelper.Ptr("40000")},
+			wantErr: "category",
+		},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			url, got := newV5CaptureServer(t, "/v5/position/trading-stop", `{"result":{}}`)
+
+			_, err := NewTestClient().WithBaseURL(url).WithAuth("test", "test").V5().Position().SetTradingStop(tt.param)
+			if tt.wantErr != "" {
+				assert.ErrorContains(t, err, tt.wantErr)
+				return
+			}
+			require.NoError(t, err)
+			assert.JSONEq(t, tt.want, got.Body)
+		})
+	}
 }

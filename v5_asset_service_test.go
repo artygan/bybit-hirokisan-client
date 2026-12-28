@@ -482,8 +482,18 @@ func TestV5Asset_GetInternalDepositRecords(t *testing.T) {
 		status := http.StatusOK
 		respBody := map[string]interface{}{
 			"result": map[string]interface{}{
-				"rows":           []map[string]interface{}{},
-				"nextPageCursor": "",
+				"rows": []map[string]interface{}{
+					{
+						"id":          "1103",
+						"amount":      "0.1",
+						"type":        1,
+						"coin":        "ETH",
+						"address":     "xxxx***@gmail.com",
+						"status":      2,
+						"createdTime": "1705393280",
+					},
+				},
+				"nextPageCursor": "eyJtaW5JRCI6MTEwMywibWF4SUQiOjExMDN9",
 			},
 		}
 		bytesBody, err := json.Marshal(respBody)
@@ -840,8 +850,8 @@ func TestV5Asset_Withdraw(t *testing.T) {
 			Tag:         nil,
 			Amount:      "24",
 			Timestamp:   1672196561407,
-			ForceChain:  testhelper.Ptr(true),
-			AccountType: testhelper.Ptr(AccountTypeV5FUND),
+			ForceChain:  testhelper.Ptr(1),
+			AccountType: WithdrawAccountTypeV5FUND,
 			FeeType:     testhelper.Ptr(0),
 		}
 
@@ -880,8 +890,8 @@ func TestV5Asset_Withdraw(t *testing.T) {
 			Tag:         nil,
 			Amount:      "24",
 			Timestamp:   1672196561407,
-			ForceChain:  testhelper.Ptr(true),
-			AccountType: testhelper.Ptr(AccountTypeV5FUND),
+			ForceChain:  testhelper.Ptr(1),
+			AccountType: WithdrawAccountTypeV5FUND,
 			FeeType:     testhelper.Ptr(0),
 		}
 
@@ -907,4 +917,37 @@ func TestV5Asset_Withdraw(t *testing.T) {
 		_, err = client.V5().Asset().Withdraw(param)
 		assert.Error(t, err)
 	})
+}
+
+func TestV5Asset_Withdraw_Request(t *testing.T) {
+	param := V5WithdrawParam{
+		Coin:          CoinETH,
+		Chain:         testhelper.Ptr("ETH"),
+		Address:       "0x99ced129603abc771c0dabe935c326ff6c86645d",
+		Amount:        "24",
+		Timestamp:     1672196561407,
+		ForceChain:    testhelper.Ptr(0),
+		AccountType:   WithdrawAccountTypeV5UTA,
+		Questionnaire: testhelper.Ptr(`{"key":"value"}`),
+	}
+
+	url, got := newV5CaptureServer(t, "/v5/asset/withdraw/create", `{"result":{"id":"10195"}}`)
+	client := NewTestClient().WithBaseURL(url).WithAuth("test", "test")
+
+	_, err := client.V5().Asset().Withdraw(param)
+	require.NoError(t, err)
+	assert.JSONEq(t, `{
+		"coin": "ETH",
+		"chain": "ETH",
+		"address": "0x99ced129603abc771c0dabe935c326ff6c86645d",
+		"amount": "24",
+		"timestamp": 1672196561407,
+		"forceChain": 0,
+		"accountType": "UTA",
+		"questionnaire": "{\"key\":\"value\"}"
+	}`, got.Body)
+
+	param.AccountType = ""
+	_, err = client.V5().Asset().Withdraw(param)
+	assert.ErrorContains(t, err, "accountType")
 }

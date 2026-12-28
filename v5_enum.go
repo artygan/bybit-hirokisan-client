@@ -71,7 +71,7 @@ const (
 	IsLeverageTrue = IsLeverage(1)
 )
 
-// OrderFilter : Valid for spot only
+// OrderFilter :
 type OrderFilter string
 
 const (
@@ -81,6 +81,38 @@ const (
 	OrderFilterStopOrder = OrderFilter("StopOrder")
 	// OrderFilterTpSlOrder :
 	OrderFilterTpSlOrder = OrderFilter("tpslOrder")
+	// OrderFilterOcoOrder : spot only
+	OrderFilterOcoOrder = OrderFilter("OcoOrder")
+	// OrderFilterBidirectionalTpSlOrder : spot only
+	OrderFilterBidirectionalTpSlOrder = OrderFilter("BidirectionalTpslOrder")
+	// OrderFilterOpenOrder : linear and inverse only
+	OrderFilterOpenOrder = OrderFilter("OpenOrder")
+)
+
+// StopOrderTypeV5 :
+type StopOrderTypeV5 string
+
+const (
+	// StopOrderTypeV5TakeProfit :
+	StopOrderTypeV5TakeProfit = StopOrderTypeV5("TakeProfit")
+	// StopOrderTypeV5StopLoss :
+	StopOrderTypeV5StopLoss = StopOrderTypeV5("StopLoss")
+	// StopOrderTypeV5TrailingStop :
+	StopOrderTypeV5TrailingStop = StopOrderTypeV5("TrailingStop")
+	// StopOrderTypeV5Stop :
+	StopOrderTypeV5Stop = StopOrderTypeV5("Stop")
+	// StopOrderTypeV5PartialTakeProfit :
+	StopOrderTypeV5PartialTakeProfit = StopOrderTypeV5("PartialTakeProfit")
+	// StopOrderTypeV5PartialStopLoss :
+	StopOrderTypeV5PartialStopLoss = StopOrderTypeV5("PartialStopLoss")
+	// StopOrderTypeV5TpSlOrder : spot TP/SL order
+	StopOrderTypeV5TpSlOrder = StopOrderTypeV5("tpslOrder")
+	// StopOrderTypeV5OcoOrder : spot OCO order
+	StopOrderTypeV5OcoOrder = StopOrderTypeV5("OcoOrder")
+	// StopOrderTypeV5MmRateClose : set on web or app to close the position by MMR
+	StopOrderTypeV5MmRateClose = StopOrderTypeV5("MmRateClose")
+	// StopOrderTypeV5BidirectionalTpSlOrder : spot bidirectional TP/SL order
+	StopOrderTypeV5BidirectionalTpSlOrder = StopOrderTypeV5("BidirectionalTpslOrder")
 )
 
 // TriggerBy :
@@ -239,6 +271,20 @@ const (
 	// Classic: Funding Account
 	// UTA: 	Funding Account
 	AccountTypeV5FUND = AccountTypeV5("FUND")
+)
+
+// WithdrawAccountTypeV5 : wallet to withdraw from
+type WithdrawAccountTypeV5 string
+
+const (
+	// WithdrawAccountTypeV5FUND : Funding wallet
+	WithdrawAccountTypeV5FUND = WithdrawAccountTypeV5("FUND")
+	// WithdrawAccountTypeV5UTA : the funds are moved to the Funding wallet first
+	WithdrawAccountTypeV5UTA = WithdrawAccountTypeV5("UTA")
+	// WithdrawAccountTypeV5EARN : some coins can not be withdrawn from the Earn account
+	WithdrawAccountTypeV5EARN = WithdrawAccountTypeV5("EARN")
+	// WithdrawAccountTypeV5Combo : takes from Funding first, then from UTA and Earn
+	WithdrawAccountTypeV5Combo = WithdrawAccountTypeV5("FUND,UTA,EARN")
 )
 
 // UnifiedMarginStatus :

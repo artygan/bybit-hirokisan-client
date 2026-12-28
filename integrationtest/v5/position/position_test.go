@@ -99,6 +99,7 @@ func TestSetTradingStop(t *testing.T) {
 		Category:    category,
 		Symbol:      symbol,
 		PositionIdx: bybit.PositionIdxOneWay,
+		TpslMode:    bybit.TpSlModeFull,
 		TakeProfit:  &price,
 	})
 	require.NoError(t, err)
