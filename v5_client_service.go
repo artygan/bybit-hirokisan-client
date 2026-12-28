@@ -7,6 +7,7 @@ type V5ServiceI interface {
 	Position() V5PositionServiceI
 	Execution() V5ExecutionServiceI
 	Account() V5AccountServiceI
+	// Deprecated: Bybit removed leveraged tokens on 2025-07-04, there is no replacement.
 	SpotLeverageToken() V5SpotLeverageTokenServiceI
 	SpotMarginTrade() V5SpotMarginTradeServiceI
 	Asset() V5AssetServiceI
@@ -44,6 +45,8 @@ func (s *V5Service) Account() V5AccountServiceI {
 }
 
 // SpotLeverageToken :
+//
+// Deprecated: Bybit removed leveraged tokens on 2025-07-04, there is no replacement.
 func (s *V5Service) SpotLeverageToken() V5SpotLeverageTokenServiceI {
 	return &V5SpotLeverageTokenService{s.client}
 }

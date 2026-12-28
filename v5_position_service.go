@@ -12,10 +12,13 @@ type V5PositionServiceI interface {
 	GetPositionInfo(V5GetPositionInfoParam) (*V5GetPositionInfoResponse, error)
 	SetLeverage(V5SetLeverageParam) (*V5SetLeverageResponse, error)
 	SetTradingStop(V5SetTradingStopParam) (*V5SetTradingStopResponse, error)
+	// Deprecated: set TpslMode in SetTradingStop instead.
 	SetTpSlMode(V5SetTpSlModeParam) (*V5SetTpSlModeResponse, error)
 	SwitchPositionMode(V5SwitchPositionModeParam) (*V5SwitchPositionModeResponse, error)
 	GetClosedPnL(V5GetClosedPnLParam) (*V5GetClosedPnLResponse, error)
+	// Deprecated: the margin mode belongs to the whole account now. Use SetMarginMode of the account service.
 	SwitchPositionMarginMode(V5SwitchPositionMarginModeParam) (*V5SwitchPositionMarginModeResponse, error)
+	// Deprecated: the risk limit is adjusted automatically, there is no replacement.
 	SetRiskLimit(V5SetRiskLimitParam) (*V5SetRiskLimitResponse, error)
 }
 
@@ -236,6 +239,8 @@ type V5SetTpSlModeResult struct {
 }
 
 // SetTpSlMode :
+//
+// Deprecated: set TpslMode in SetTradingStop instead.
 func (s *V5PositionService) SetTpSlMode(param V5SetTpSlModeParam) (*V5SetTpSlModeResponse, error) {
 	var res V5SetTpSlModeResponse
 
@@ -389,6 +394,8 @@ type V5SwitchPositionMarginModeResponse struct {
 }
 
 // SwitchPositionMarginMode :
+//
+// Deprecated: the margin mode belongs to the whole account now. Use SetMarginMode of the account service.
 func (s *V5PositionService) SwitchPositionMarginMode(param V5SwitchPositionMarginModeParam) (*V5SwitchPositionMarginModeResponse, error) {
 	var res V5SwitchPositionMarginModeResponse
 
@@ -431,6 +438,8 @@ type V5SetRiskLimitResult struct {
 }
 
 // SetRiskLimit :
+//
+// Deprecated: the risk limit is adjusted automatically, there is no replacement.
 func (s *V5PositionService) SetRiskLimit(param V5SetRiskLimitParam) (*V5SetRiskLimitResponse, error) {
 	var res V5SetRiskLimitResponse
 

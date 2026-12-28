@@ -44,9 +44,21 @@ const (
 	SymbolV5ETHUSD = SymbolV5("ETHUSD")
 
 	// Inverse Futures
+	// SymbolV5BTCUSDH23 :
+	//
+	// Deprecated: the contract has expired. Pass the symbol as a string, e.g. SymbolV5("BTCUSDH27").
 	SymbolV5BTCUSDH23 = SymbolV5("BTCUSDH23")
+	// SymbolV5BTCUSDM23 :
+	//
+	// Deprecated: the contract has expired. Pass the symbol as a string, e.g. SymbolV5("BTCUSDH27").
 	SymbolV5BTCUSDM23 = SymbolV5("BTCUSDM23")
+	// SymbolV5BTCUSDU23 :
+	//
+	// Deprecated: the contract has expired. Pass the symbol as a string, e.g. SymbolV5("BTCUSDH27").
 	SymbolV5BTCUSDU23 = SymbolV5("BTCUSDU23")
+	// SymbolV5BTCUSDZ23 :
+	//
+	// Deprecated: the contract has expired. Pass the symbol as a string, e.g. SymbolV5("BTCUSDH27").
 	SymbolV5BTCUSDZ23 = SymbolV5("BTCUSDZ23")
 
 	// Spot
@@ -155,12 +167,10 @@ type InstrumentStatus string
 
 // InstrumentStatus :
 const (
-	// linear & inverse:
-	InstrumentStatusPending  = InstrumentStatus("Pending")
-	InstrumentStatusTrading  = InstrumentStatus("Trading")
-	InstrumentStatusSettling = InstrumentStatus("Settling")
-	InstrumentStatusClosed   = InstrumentStatus("Closed")
-
+	// InstrumentStatusTrading :
+	InstrumentStatusTrading = InstrumentStatus("Trading")
+	// InstrumentStatusClosed :
+	InstrumentStatusClosed = InstrumentStatus("Closed")
 	// InstrumentStatusPreLaunch : pre-market contract
 	InstrumentStatusPreLaunch = InstrumentStatus("PreLaunch")
 	// InstrumentStatusPendingOpen : futures that are not open for trading yet
@@ -168,11 +178,30 @@ const (
 	// InstrumentStatusV5Delivering : InstrumentStatusDelivering is the value of the previous API
 	InstrumentStatusV5Delivering = InstrumentStatus("Delivering")
 
-	// option
+	// InstrumentStatusPending :
+	//
+	// Deprecated: V5 does not return it. Use InstrumentStatusPreLaunch or InstrumentStatusPendingOpen.
+	InstrumentStatusPending = InstrumentStatus("Pending")
+	// InstrumentStatusSettling :
+	//
+	// Deprecated: V5 does not return it. Use InstrumentStatusV5Delivering.
+	InstrumentStatusSettling = InstrumentStatus("Settling")
+	// InstrumentStatusWaitingOnline :
+	//
+	// Deprecated: V5 does not return it. Use InstrumentStatusPreLaunch or InstrumentStatusPendingOpen.
 	InstrumentStatusWaitingOnline = InstrumentStatus("WAITING_ONLINE")
-	InstrumentStatusOnline        = InstrumentStatus("ONLINE")
-	InstrumentStatusDelivering    = InstrumentStatus("DELIVERING")
-	InstrumentStatusOffline       = InstrumentStatus("OFFLINE")
+	// InstrumentStatusOnline :
+	//
+	// Deprecated: V5 does not return it. Use InstrumentStatusTrading.
+	InstrumentStatusOnline = InstrumentStatus("ONLINE")
+	// InstrumentStatusDelivering :
+	//
+	// Deprecated: V5 does not return it. Use InstrumentStatusV5Delivering.
+	InstrumentStatusDelivering = InstrumentStatus("DELIVERING")
+	// InstrumentStatusOffline :
+	//
+	// Deprecated: V5 does not return it. Use InstrumentStatusClosed.
+	InstrumentStatusOffline = InstrumentStatus("OFFLINE")
 
 	// spot
 	InstrumentStatusAvailable = InstrumentStatus("1")
@@ -273,16 +302,23 @@ const (
 	// AccountTypeV5CONTRACT
 	// Classic: Derivatives Account
 	// UTA: 	Inverse Derivatives Account
+	//
+	// Deprecated: classic accounts and UTA 1.0 were switched off on 2025-11-03. Use AccountTypeV5UNIFIED or AccountTypeV5FUND.
 	AccountTypeV5CONTRACT = AccountTypeV5("CONTRACT")
 	// AccountTypeV5SPOT
 	// Classic: Spot Account
+	//
+	// Deprecated: classic accounts and UTA 1.0 were switched off on 2025-11-03. Use AccountTypeV5UNIFIED or AccountTypeV5FUND.
 	AccountTypeV5SPOT = AccountTypeV5("SPOT")
 	// AccountTypeV5INVESTMENT
 	// Classic: ByFi Account
-	// Deprecated: this service is now offline
+	//
+	// Deprecated: this service is now offline. Use AccountTypeV5UNIFIED or AccountTypeV5FUND.
 	AccountTypeV5INVESTMENT = AccountTypeV5("INVESTMENT")
 	// AccountTypeV5OPTION
 	// Classic: USDC Derivatives
+	//
+	// Deprecated: classic accounts and UTA 1.0 were switched off on 2025-11-03. Use AccountTypeV5UNIFIED or AccountTypeV5FUND.
 	AccountTypeV5OPTION = AccountTypeV5("OPTION")
 	// AccountTypeV5UNIFIED
 	// UTA: Unified Trading Account

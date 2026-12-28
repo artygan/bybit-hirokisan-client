@@ -1,6 +1,8 @@
 package bybit
 
 // SpotWebsocketService :
+//
+// Deprecated: this is a previous generation of the API. Use the services of V5().
 type SpotWebsocketService struct {
 	client *WebSocketClient
 }
@@ -11,6 +13,8 @@ func (s *SpotWebsocketService) V1() *SpotWebsocketV1Service {
 }
 
 // Spot :
+//
+// Deprecated: this is a previous generation of the API. Use the services of V5().
 func (c *WebSocketClient) Spot() *SpotWebsocketService {
 	return &SpotWebsocketService{c}
 }

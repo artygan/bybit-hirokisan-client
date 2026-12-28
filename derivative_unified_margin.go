@@ -1,6 +1,8 @@
 package bybit
 
 // DerivativeUnifiedMarginServiceI :
+//
+// Deprecated: this is a previous generation of the API. Use the services of V5().
 type DerivativeUnifiedMarginServiceI interface {
 	// Market Data Endpoints
 	DerivativesOrderBook(DerivativesOrderBookParam) (*DerivativesOrderBookResponse, error)
@@ -14,6 +16,8 @@ type DerivativeUnifiedMarginServiceI interface {
 }
 
 // DerivativeUnifiedMarginService :
+//
+// Deprecated: this is a previous generation of the API. Use the services of V5().
 type DerivativeUnifiedMarginService struct {
 	client *Client
 

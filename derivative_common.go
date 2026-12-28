@@ -9,6 +9,8 @@ import (
 )
 
 // DerivativeCommonService :
+//
+// Deprecated: this is a previous generation of the API. Use the services of V5().
 type DerivativeCommonService struct {
 	client *Client
 }

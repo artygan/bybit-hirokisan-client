@@ -50,6 +50,7 @@ type V5WebsocketPublicServiceI interface {
 		func(V5WebsocketPublicTradeResponse) error,
 	) (func() error, error)
 
+	// Deprecated: Bybit switched the liquidation topic off on 2025-09-11. Use SubscribeAllLiquidation.
 	SubscribeLiquidation(
 		V5WebsocketPublicLiquidationParamKey,
 		func(V5WebsocketPublicLiquidationResponse) error,

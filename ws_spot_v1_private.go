@@ -12,6 +12,8 @@ import (
 )
 
 // SpotWebsocketV1PrivateService :
+//
+// Deprecated: this is a previous generation of the API. Use the services of V5().
 type SpotWebsocketV1PrivateService struct {
 	client     *WebSocketClient
 	connection *websocket.Conn

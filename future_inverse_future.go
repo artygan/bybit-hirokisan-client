@@ -9,6 +9,8 @@ import (
 )
 
 // FutureInverseFutureServiceI :
+//
+// Deprecated: this is a previous generation of the API. Use the services of V5().
 type FutureInverseFutureServiceI interface {
 	// Market Data Endpoints
 	OrderBook(SymbolFuture) (*OrderBookResponse, error)
@@ -43,6 +45,8 @@ type FutureInverseFutureServiceI interface {
 }
 
 // FutureInverseFutureService :
+//
+// Deprecated: this is a previous generation of the API. Use the services of V5().
 type FutureInverseFutureService struct {
 	client *Client
 
