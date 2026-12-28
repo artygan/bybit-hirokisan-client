@@ -18,6 +18,24 @@ res, err := client.V5().Account().GetWalletBalance(bybit.AccountTypeV5UNIFIED, n
 // do as you want
 ```
 
+### Cancellation and timeouts
+
+`WithContext` returns a copy of the client that sends its requests with the context:
+
+```golang
+ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+defer cancel()
+
+res, err := client.WithContext(ctx).V5().Account().GetWalletBalance(bybit.AccountTypeV5UNIFIED, nil)
+if errors.Is(err, context.DeadlineExceeded) {
+	// no answer in time
+}
+```
+
+Without it a request times out after 30 seconds. Pass your own `http.Client` to `WithHTTPClient` to change that.
+
+A cancelled or timed out request may still have reached Bybit. After such an error of `CreateOrder`, look the order up by its `OrderLinkID` before you send it again.
+
 ### Hosts
 
 By default the clients use the mainnet hosts `api.bybit.com` and `stream.bybit.com`. An account of a regional site works only with the hosts of that site. Select them with `WithBaseURL`:

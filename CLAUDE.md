@@ -58,6 +58,7 @@ Everything public lives in the single root package `bybit`; file name prefixes d
 - `Client.Request` checks the envelope with `checkV5ResponseBody`: rate-limit errors come back as `*RateLimitV5Error`, other API errors as `*ErrorResponse`, which also keeps the raw `Result` and `RetExtInfo`.
 - Batch endpoints answer `retCode: 0` even when orders are rejected: the statuses are in `RetExtInfo` (`V5BatchRetExtInfo.Err()`).
 - `V5()` returns a service over a **copy** of the client. Later changes to the original client (`SyncServerTime`, `With*`) do not reach services obtained earlier.
+- `WithContext` also returns a **copy** (the other `With*` change the client itself); the transport helpers take the context from `requestContext()`. The default `http.Client` has a 30 s timeout.
 - RSA auth (`WithAuthRSA`) works for REST and for WebSocket auth.
 
 ### WebSocket

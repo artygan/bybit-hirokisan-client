@@ -1,7 +1,6 @@
 package bybit
 
 import (
-	"net/http"
 	"os"
 )
 
@@ -19,7 +18,7 @@ type TestClient struct {
 func NewTestClient() *TestClient {
 	return &TestClient{
 		Client: &Client{
-			httpClient: &http.Client{},
+			httpClient: newDefaultHTTPClient(),
 			baseURL:    TestNetBaseURL,
 		},
 	}

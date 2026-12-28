@@ -2,6 +2,7 @@ package bybit
 
 import (
 	"bytes"
+	"context"
 	"crypto"
 	"crypto/hmac"
 	"crypto/rand"
@@ -29,9 +30,15 @@ const (
 	MainNetBaseURL2 = "https://api.bytick.com"
 )
 
+// defaultHTTPTimeout limits a whole request, from the connection to the end of the response body.
+const defaultHTTPTimeout = 30 * time.Second
+
 // Client :
 type Client struct {
 	httpClient *http.Client
+
+	// ctx is the context of the requests, see WithContext. nil means context.Background().
+	ctx context.Context
 
 	debug  bool
 	logger *log.Logger
@@ -55,10 +62,14 @@ func (c *Client) debugf(format string, v ...any) {
 	}
 }
 
-// NewClient :
+func newDefaultHTTPClient() *http.Client {
+	return &http.Client{Timeout: defaultHTTPTimeout}
+}
+
+// NewClient returns a client of the mainnet. Its requests time out after 30 seconds, use WithHTTPClient to change that.
 func NewClient() *Client {
 	return &Client{
-		httpClient: &http.Client{},
+		httpClient: newDefaultHTTPClient(),
 
 		logger: newDefaultLogger(),
 
@@ -66,11 +77,31 @@ func NewClient() *Client {
 	}
 }
 
-// WithHTTPClient :
+// WithHTTPClient replaces the HTTP client together with its default timeout.
 func (c *Client) WithHTTPClient(httpClient *http.Client) *Client {
 	c.httpClient = httpClient
 
 	return c
+}
+
+// WithContext returns a copy of the client that sends requests with ctx, which can cancel them or set a deadline.
+// Unlike the other With methods, it does not change c, so requests with different contexts can share one client:
+//
+//	res, err := client.WithContext(ctx).V5().Market().GetKline(param)
+//
+// SyncServerTime called on the copy does not reach c. Request uses the context of the request it gets and not ctx.
+func (c *Client) WithContext(ctx context.Context) *Client {
+	client := *c
+	client.ctx = ctx
+
+	return &client
+}
+
+func (c *Client) requestContext() context.Context {
+	if c.ctx == nil {
+		return context.Background()
+	}
+	return c.ctx
 }
 
 // WithDebug :
@@ -291,7 +322,7 @@ func (c *Client) getPublicly(path string, query url.Values, dst any) error {
 	u.Path = path
 	u.RawQuery = query.Encode()
 
-	req, err := http.NewRequest(http.MethodGet, u.String(), nil)
+	req, err := http.NewRequestWithContext(c.requestContext(), http.MethodGet, u.String(), nil)
 	if err != nil {
 		return err
 	}
@@ -325,7 +356,7 @@ func (c *Client) getV5Privately(path string, query url.Values, dst any) error {
 		sign = getV5Signature(timestamp, c.key, query.Encode(), c.secret)
 	}
 
-	req, err := http.NewRequest(http.MethodGet, u.String(), nil)
+	req, err := http.NewRequestWithContext(c.requestContext(), http.MethodGet, u.String(), nil)
 	if err != nil {
 		return err
 	}
@@ -365,7 +396,7 @@ func (c *Client) postV5JSON(path string, body []byte, dst any) error {
 		sign = getV5SignatureForBody(timestamp, c.key, body, c.secret)
 	}
 
-	req, err := http.NewRequest(http.MethodPost, u.String(), bytes.NewBuffer(body))
+	req, err := http.NewRequestWithContext(c.requestContext(), http.MethodPost, u.String(), bytes.NewBuffer(body))
 	if err != nil {
 		return err
 	}
