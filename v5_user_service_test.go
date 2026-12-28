@@ -852,7 +852,7 @@ func TestV5APIKeyPermissionsParam_MarshalJSON(t *testing.T) {
 
 	// Every field has to be sent under its own tag.
 	full, params := map[string]any{}, reflect.New(reflect.TypeOf(permissions)).Elem()
-	for i := 0; i < params.NumField(); i++ {
+	for i := range params.NumField() {
 		tag := params.Type().Field(i).Tag.Get("json")
 		params.Field(i).Set(reflect.ValueOf([]string{tag}))
 		full[tag] = []string{tag}

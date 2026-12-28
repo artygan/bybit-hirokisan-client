@@ -78,13 +78,13 @@ func (p V5CreateInternalTransferParam) validate() error {
 		return fmt.Errorf("%w: parse amount", err)
 	}
 	if amount <= 0 {
-		return fmt.Errorf("amount must be positive")
+		return errors.New("amount must be positive")
 	}
 	if p.Coin == "" || p.FromAccountType == "" || p.ToAccountType == "" {
-		return fmt.Errorf("coin, fromAccountType and toAccountType needed")
+		return errors.New("coin, fromAccountType and toAccountType needed")
 	}
 	if p.FromAccountType == p.ToAccountType {
-		return fmt.Errorf("toAccountType and fromAccountType must differ")
+		return errors.New("toAccountType and fromAccountType must differ")
 	}
 	return nil
 }
@@ -193,10 +193,10 @@ func (p V5CreateUniversalTransferParam) validate() error {
 		return fmt.Errorf("%w: parse amount", err)
 	}
 	if amount <= 0 {
-		return fmt.Errorf("amount must be positive")
+		return errors.New("amount must be positive")
 	}
 	if p.Coin == "" || p.FromAccountType == "" || p.ToAccountType == "" {
-		return fmt.Errorf("coin, fromAccountType and toAccountType needed")
+		return errors.New("coin, fromAccountType and toAccountType needed")
 	}
 	return nil
 }
@@ -729,7 +729,7 @@ type V5WithdrawParam struct {
 
 func (p V5WithdrawParam) validate() error {
 	if p.AccountType == "" {
-		return fmt.Errorf("accountType is required")
+		return errors.New("accountType is required")
 	}
 	return nil
 }

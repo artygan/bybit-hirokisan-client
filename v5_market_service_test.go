@@ -548,8 +548,8 @@ func TestV5Market_GetOrderbook(t *testing.T) {
 
 	require.NotNil(t, resp)
 	assert.Equal(t, respBody["result"].(map[string]any)["s"], string(resp.Result.Symbol))
-	assert.Equal(t, respBody["result"].(map[string]any)["a"].([][]any)[0][0], string(resp.Result.Asks[0].Price))
-	assert.Equal(t, respBody["result"].(map[string]any)["b"].([][]any)[0][0], string(resp.Result.Bids[0].Price))
+	assert.Equal(t, respBody["result"].(map[string]any)["a"].([][]any)[0][0], resp.Result.Asks[0].Price)
+	assert.Equal(t, respBody["result"].(map[string]any)["b"].([][]any)[0][0], resp.Result.Bids[0].Price)
 }
 
 func TestV5Market_GetTickers(t *testing.T) {

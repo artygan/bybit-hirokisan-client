@@ -336,7 +336,7 @@ func (c *Client) getPublicly(path string, query url.Values, dst any) error {
 
 func (c *Client) getV5Privately(path string, query url.Values, dst any) error {
 	if !c.hasAuth() {
-		return fmt.Errorf("this is private endpoint, please set api key and secret")
+		return errors.New("this is private endpoint, please set api key and secret")
 	}
 
 	u, err := url.Parse(c.baseURL)
@@ -377,7 +377,7 @@ func (c *Client) getV5Privately(path string, query url.Values, dst any) error {
 
 func (c *Client) postV5JSON(path string, body []byte, dst any) error {
 	if !c.hasAuth() {
-		return fmt.Errorf("this is private endpoint, please set api key and secret")
+		return errors.New("this is private endpoint, please set api key and secret")
 	}
 
 	u, err := url.Parse(c.baseURL)

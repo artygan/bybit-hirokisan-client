@@ -59,5 +59,5 @@ func (r *V5WebsocketPrivateFastExecutionResponse) category() CategoryV5 {
 	if len(r.Data) == 0 {
 		return ""
 	}
-	return CategoryV5(r.Data[0].Category)
+	return r.Data[0].Category
 }

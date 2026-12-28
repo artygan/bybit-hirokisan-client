@@ -2,6 +2,7 @@ package bybit
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 
 	"github.com/google/go-querystring/query"
@@ -142,7 +143,7 @@ func (s *V5PositionService) SetLeverage(param V5SetLeverageParam) (*V5SetLeverag
 	var res V5SetLeverageResponse
 
 	if param.Category == "" || param.Symbol == "" || param.BuyLeverage == "" || param.SellLeverage == "" {
-		return nil, fmt.Errorf("category, Symbol, BuyLeverage and SellLeverage needed")
+		return nil, errors.New("category, Symbol, BuyLeverage and SellLeverage needed")
 	}
 
 	body, err := json.Marshal(param)
@@ -180,16 +181,16 @@ type V5SetTradingStopParam struct {
 
 func (p V5SetTradingStopParam) validate() error {
 	if p.Category != CategoryV5Linear && p.Category != CategoryV5Inverse && p.Category != CategoryV5Option {
-		return fmt.Errorf("only linear, inverse and option are supported for category")
+		return errors.New("only linear, inverse and option are supported for category")
 	}
 	if p.TpslMode == "" {
-		return fmt.Errorf("tpslMode is required")
+		return errors.New("tpslMode is required")
 	}
 	if p.Category == CategoryV5Option && p.TpslMode != TpSlModeFull {
-		return fmt.Errorf("option supports only Full for tpslMode")
+		return errors.New("option supports only Full for tpslMode")
 	}
 	if p.TakeProfit == nil && p.StopLoss == nil && p.TrailingStop == nil && p.ActivePrice == nil && p.TpLimitPrice == nil && p.SlLimitPrice == nil {
-		return fmt.Errorf("takeProfit or stopLoss or trailingStop or activePrice or tpLimitPrice or slLimitPrice needed")
+		return errors.New("takeProfit or stopLoss or trailingStop or activePrice or tpLimitPrice or slLimitPrice needed")
 	}
 	return nil
 }
@@ -229,7 +230,7 @@ type V5SetTpSlModeParam struct {
 
 func (p V5SetTpSlModeParam) validate() error {
 	if p.Category != CategoryV5Linear && p.Category != CategoryV5Inverse {
-		return fmt.Errorf("only linear and inverse are supported for category")
+		return errors.New("only linear and inverse are supported for category")
 	}
 	return nil
 }
@@ -278,7 +279,7 @@ type V5SwitchPositionModeParam struct {
 
 func (p V5SwitchPositionModeParam) validate() error {
 	if p.Symbol == nil && p.Coin == nil {
-		return fmt.Errorf("symbol or coin is required")
+		return errors.New("symbol or coin is required")
 	}
 	return nil
 }
@@ -386,10 +387,10 @@ type V5SwitchPositionMarginModeParam struct {
 
 func (p V5SwitchPositionMarginModeParam) validate() error {
 	if p.Category != CategoryV5Linear && p.Category != CategoryV5Inverse {
-		return fmt.Errorf("only linear and inverse are supported for category")
+		return errors.New("only linear and inverse are supported for category")
 	}
 	if p.Symbol == "" || p.BuyLeverage == "" || p.SellLeverage == "" {
-		return fmt.Errorf("symbol, BuyLeverage and SellLeverage needed")
+		return errors.New("symbol, BuyLeverage and SellLeverage needed")
 	}
 	return nil
 }

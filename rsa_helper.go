@@ -4,6 +4,7 @@ import (
 	"crypto/rsa"
 	"crypto/x509"
 	"encoding/pem"
+	"errors"
 	"fmt"
 	"os"
 )
@@ -22,7 +23,7 @@ func LoadRSAPrivateKeyFromFile(path string) (string, error) {
 func LoadRSAPrivateKeyFromBytes(keyData []byte) (*rsa.PrivateKey, error) {
 	block, _ := pem.Decode(keyData)
 	if block == nil {
-		return nil, fmt.Errorf("failed to parse PEM block containing the private key")
+		return nil, errors.New("failed to parse PEM block containing the private key")
 	}
 
 	privateKey, err := x509.ParsePKCS1PrivateKey(block.Bytes)
@@ -35,7 +36,7 @@ func LoadRSAPrivateKeyFromBytes(keyData []byte) (*rsa.PrivateKey, error) {
 		var ok bool
 		privateKey, ok = parsedKey.(*rsa.PrivateKey)
 		if !ok {
-			return nil, fmt.Errorf("not an RSA private key")
+			return nil, errors.New("not an RSA private key")
 		}
 	}
 

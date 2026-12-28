@@ -179,7 +179,7 @@ func (s *V5MarketService) GetMarkPriceKline(param V5GetMarkPriceKlineParam) (*V5
 	var res V5GetMarkPriceKlineResponse
 
 	if param.Category != CategoryV5Linear && param.Category != CategoryV5Inverse && param.Category != CategoryV5Option {
-		return nil, fmt.Errorf("category should be linear, inverse or option")
+		return nil, errors.New("category should be linear, inverse or option")
 	}
 
 	queryString, err := query.Values(param)
@@ -255,7 +255,7 @@ func (s *V5MarketService) GetIndexPriceKline(param V5GetIndexPriceKlineParam) (*
 	var res V5GetIndexPriceKlineResponse
 
 	if param.Category != CategoryV5Linear && param.Category != CategoryV5Inverse {
-		return nil, fmt.Errorf("category should be linear or inverse")
+		return nil, errors.New("category should be linear or inverse")
 	}
 
 	queryString, err := query.Values(param)
@@ -332,7 +332,7 @@ func (s *V5MarketService) GetPremiumIndexPriceKline(param V5GetPremiumIndexPrice
 	var res V5GetPremiumIndexPriceKlineResponse
 
 	if param.Category != CategoryV5Linear {
-		return nil, fmt.Errorf("category should be linear")
+		return nil, errors.New("category should be linear")
 	}
 
 	queryString, err := query.Values(param)
@@ -673,13 +673,13 @@ type V5GetTickersParam struct {
 
 func (p V5GetTickersParam) validate() error {
 	if p.Category == CategoryV5Option && (p.Symbol == nil && p.BaseCoin == nil) {
-		return fmt.Errorf("symbol or baseCoin must be passed for option")
+		return errors.New("symbol or baseCoin must be passed for option")
 	}
 	if p.BaseCoin != nil && p.Category != CategoryV5Option {
-		return fmt.Errorf("baseCoin is for option only")
+		return errors.New("baseCoin is for option only")
 	}
 	if p.ExpDate != nil && p.Category != CategoryV5Option {
-		return fmt.Errorf("expDate is for option only")
+		return errors.New("expDate is for option only")
 	}
 	return nil
 }
@@ -854,7 +854,7 @@ type V5GetFundingRateHistoryParam struct {
 
 func (p V5GetFundingRateHistoryParam) validate() error {
 	if p.Category != CategoryV5Linear && p.Category != CategoryV5Inverse {
-		return fmt.Errorf("only linear and inverse are supported for category")
+		return errors.New("only linear and inverse are supported for category")
 	}
 	return nil
 }
@@ -913,10 +913,10 @@ type V5GetPublicTradingHistoryParam struct {
 
 func (p V5GetPublicTradingHistoryParam) validate() error {
 	if p.BaseCoin != nil && p.Category != CategoryV5Option {
-		return fmt.Errorf("baseCoin is for option only")
+		return errors.New("baseCoin is for option only")
 	}
 	if p.Symbol == "" && p.Category != CategoryV5Option {
-		return fmt.Errorf("symbol is required except for option")
+		return errors.New("symbol is required except for option")
 	}
 	return nil
 }
@@ -983,7 +983,7 @@ type V5GetOpenInterestParam struct {
 
 func (p V5GetOpenInterestParam) validate() error {
 	if p.Category != CategoryV5Linear && p.Category != CategoryV5Inverse {
-		return fmt.Errorf("only linear and inverse are supported for category")
+		return errors.New("only linear and inverse are supported for category")
 	}
 	return nil
 }
@@ -1041,7 +1041,7 @@ type V5GetHistoricalVolatilityParam struct {
 
 func (p V5GetHistoricalVolatilityParam) validate() error {
 	if p.Category != CategoryV5Option {
-		return fmt.Errorf("only option is supported")
+		return errors.New("only option is supported")
 	}
 	return nil
 }
@@ -1156,7 +1156,7 @@ type V5GetRiskLimitParam struct {
 
 func (p V5GetRiskLimitParam) validate() error {
 	if p.Category != CategoryV5Linear && p.Category != CategoryV5Inverse {
-		return fmt.Errorf("only linear and inverse are supported for category")
+		return errors.New("only linear and inverse are supported for category")
 	}
 	return nil
 }

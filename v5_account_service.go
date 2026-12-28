@@ -116,7 +116,7 @@ func (s *V5AccountService) GetWalletBalance(at AccountTypeV5, coins []Coin) (*V5
 	switch at {
 	case AccountTypeV5UNIFIED, AccountTypeV5CONTRACT, AccountTypeV5SPOT:
 	default:
-		return nil, fmt.Errorf("wrong account type")
+		return nil, errors.New("wrong account type")
 	}
 	var (
 		res   V5GetWalletBalanceResponse

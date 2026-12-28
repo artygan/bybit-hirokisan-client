@@ -1,13 +1,39 @@
 version: "2"
 linters:
   enable:
+    - durationcheck
+    - errorlint
+    - forcetypeassert
+    - intrange
+    - makezero
+    - misspell
+    - modernize
+    - musttag
+    - nilerr
+    - nilnesserr
+    - noctx
+    - nolintlint
+    - perfsprint
+    - reassign
+    - recvcheck
     - revive
+    - unconvert
+    - usestdlibvars
+    - usetesting
+    - wastedassign
   settings:
+    errcheck:
+      check-type-assertions: true
+    nolintlint:
+      require-explanation: true
+      require-specific: true
     revive:
       rules:
         - name: if-return
           severity: warning
           disabled: true
+    usetesting:
+      os-temp-dir: true
   exclusions:
     generated: lax
     presets:
@@ -17,3 +43,14 @@ linters:
       - std-error-handling
     paths:
       - sandbox
+    rules:
+      # Tests may panic on a wrong type and send requests without a context.
+      - path: _test\.go$
+        linters:
+          - forcetypeassert
+          - noctx
+      # The message of check-type-assertions. Other errcheck findings have the name of the function.
+      - path: _test\.go$
+        linters:
+          - errcheck
+        text: ^Error return value is not checked$

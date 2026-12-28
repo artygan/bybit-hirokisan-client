@@ -119,10 +119,10 @@ type V5AmendOrderParam struct {
 
 func (p V5AmendOrderParam) validate() error {
 	if p.OrderID == nil && p.OrderLinkID == nil {
-		return fmt.Errorf("orderId or orderLinkId must be passed")
+		return errors.New("orderId or orderLinkId must be passed")
 	}
 	if p.Category != CategoryV5Option && p.OrderIv != nil {
-		return fmt.Errorf("orderIv is for option only")
+		return errors.New("orderIv is for option only")
 	}
 	return nil
 }
@@ -186,7 +186,7 @@ func (s *V5OrderService) CancelOrder(param V5CancelOrderParam) (*V5CancelOrderRe
 	var res V5CancelOrderResponse
 
 	if param.OrderID == nil && param.OrderLinkID == nil {
-		return nil, fmt.Errorf("either OrderID or OrderLinkID needed")
+		return nil, errors.New("either OrderID or OrderLinkID needed")
 	}
 
 	body, err := json.Marshal(param)
@@ -243,10 +243,10 @@ type V5GetHistoryOrdersParam struct {
 
 func (p V5GetHistoryOrdersParam) validate() error {
 	if p.Category == "" {
-		return fmt.Errorf("category needed")
+		return errors.New("category needed")
 	}
 	if p.OrderStatus != nil && len(p.OrderStatuses) > 0 {
-		return fmt.Errorf("orderStatus and orderStatuses can not be used together")
+		return errors.New("orderStatus and orderStatuses can not be used together")
 	}
 	return nil
 }
@@ -325,7 +325,7 @@ func (s *V5OrderService) GetOpenOrders(param V5GetOpenOrdersParam) (*V5GetOrders
 	var res V5GetOrdersResponse
 
 	if param.Category == "" {
-		return nil, fmt.Errorf("category needed")
+		return nil, errors.New("category needed")
 	}
 
 	queryString, err := query.Values(param)
@@ -381,7 +381,7 @@ type V5CancelAllOrdersParam struct {
 func (p V5CancelAllOrdersParam) validate() error {
 	if p.Category == CategoryV5Linear || p.Category == CategoryV5Inverse {
 		if p.Symbol == nil && p.BaseCoin == nil && p.SettleCoin == nil {
-			return fmt.Errorf("symbol or baseCoin or settleCoin is needed for linear and inverse")
+			return errors.New("symbol or baseCoin or settleCoin is needed for linear and inverse")
 		}
 	}
 	if p.OrderFilter != nil {
@@ -390,13 +390,13 @@ func (p V5CancelAllOrdersParam) validate() error {
 			switch *p.OrderFilter {
 			case OrderFilterOrder, OrderFilterStopOrder, OrderFilterOpenOrder:
 			default:
-				return fmt.Errorf("orderFilter should be Order, StopOrder or OpenOrder for linear and inverse")
+				return errors.New("orderFilter should be Order, StopOrder or OpenOrder for linear and inverse")
 			}
 		case CategoryV5Option:
 			switch *p.OrderFilter {
 			case OrderFilterOrder, OrderFilterStopOrder:
 			default:
-				return fmt.Errorf("orderFilter should be Order or StopOrder for option")
+				return errors.New("orderFilter should be Order or StopOrder for option")
 			}
 		}
 	}
@@ -478,7 +478,7 @@ func validateV5BatchSize(category CategoryV5, size int) error {
 		return fmt.Errorf("unsupported category: %q", category)
 	}
 	if size == 0 {
-		return fmt.Errorf("request needs at least one order")
+		return errors.New("request needs at least one order")
 	}
 	if size > limit {
 		return fmt.Errorf("request has %d orders, the limit for %s is %d", size, category, limit)
