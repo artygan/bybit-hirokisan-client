@@ -195,6 +195,20 @@ var v5DocExamples = []struct {
 	{page: "asset/convert-small-balance/request-quote", resp: V5RequestSmallBalanceQuoteResponse{}},
 	{page: "asset/convert-small-balance/confirm-quote", resp: V5ConfirmSmallBalanceQuoteResponse{}},
 	{page: "asset/convert-small-balance/exchange-history", resp: V5GetSmallBalanceHistoryResponse{}},
+	{page: "user/modify-master-apikey", resp: V5UpdateAPIKeyResponse{}},
+	{page: "user/modify-sub-apikey", resp: V5UpdateSubUIDAPIKeyResponse{}},
+	{page: "user/rm-master-apikey", resp: V5DeleteAPIKeyResponse{}},
+	{page: "user/rm-sub-apikey", resp: V5DeleteSubUIDAPIKeyResponse{}},
+	{page: "user/list-sub-apikeys", resp: V5GetSubUIDAPIKeysResponse{}},
+	{page: "user/page-subuid", resp: V5GetSubMembersResponse{}},
+	{page: "user/fund-subuid-list", resp: V5GetEscrowSubMembersResponse{}},
+	{page: "user/rm-subuid", resp: V5DeleteSubUIDResponse{}},
+	{page: "user/froze-subuid", resp: V5FreezeSubUIDResponse{}},
+	{page: "user/wallet-type", resp: V5GetMemberTypeResponse{}},
+	{page: "user/sign-agreement", resp: V5SignAgreementResponse{}},
+	{page: "user/referral-code", resp: V5GetReferralCodesResponse{}},
+	{page: "user/friend-referral", resp: V5GetFriendReferralsResponse{}},
+	{page: "affiliate/affiliate-info", resp: V5GetAffiliateUserInfoResponse{}},
 }
 
 // v5DocTicker chooses the ticker type by the symbol of an example, as the messages have no category.

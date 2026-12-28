@@ -258,6 +258,21 @@ The following API endpoints have been implemented
 - [`/v5/user/create-sub-member` Create Sub UID](https://bybit-exchange.github.io/docs/v5/user/create-subuid)
 - [`/v5/user/create-sub-api` Create Sub UID API Key](https://bybit-exchange.github.io/docs/v5/user/create-subuid-apikey)
 - [`/v5/user/query-sub-members` Get Sub UID List (Limited Quantity)](https://bybit-exchange.github.io/docs/v5/user/subuid-list)
+- [`/v5/user/update-api` Modify Master API Key](https://bybit-exchange.github.io/docs/v5/user/modify-master-apikey)
+- [`/v5/user/update-sub-api` Modify Sub API Key](https://bybit-exchange.github.io/docs/v5/user/modify-sub-apikey)
+- [`/v5/user/delete-api` Delete Master API Key](https://bybit-exchange.github.io/docs/v5/user/rm-master-apikey)
+- [`/v5/user/delete-sub-api` Delete Sub API Key](https://bybit-exchange.github.io/docs/v5/user/rm-sub-apikey)
+- [`/v5/user/sub-apikeys` Get Sub Account All API Keys](https://bybit-exchange.github.io/docs/v5/user/list-sub-apikeys)
+- [`/v5/user/submembers` Get Sub UID List (Unlimited)](https://bybit-exchange.github.io/docs/v5/user/page-subuid)
+- [`/v5/user/escrow_sub_members` Get Fund Custodial Sub Acct](https://bybit-exchange.github.io/docs/v5/user/fund-subuid-list)
+- [`/v5/user/del-submember` Delete Sub UID](https://bybit-exchange.github.io/docs/v5/user/rm-subuid)
+- [`/v5/user/frozen-sub-member` Freeze Sub UID](https://bybit-exchange.github.io/docs/v5/user/froze-subuid)
+- [`/v5/user/create-demo-member` Create Demo Account](https://bybit-exchange.github.io/docs/v5/demo#create-demo-account)
+- [`/v5/user/get-member-type` Get UID Wallet Type](https://bybit-exchange.github.io/docs/v5/user/wallet-type)
+- [`/v5/user/agreement` Sign Agreement](https://bybit-exchange.github.io/docs/v5/user/sign-agreement)
+- [`/v5/user/invitation/code` Get Referral Code](https://bybit-exchange.github.io/docs/v5/user/referral-code)
+- [`/v5/user/invitation/referrals` Get Friend Referrals](https://bybit-exchange.github.io/docs/v5/user/friend-referral)
+- [`/v5/user/aff-customer-info` Get Affiliate User Info](https://bybit-exchange.github.io/docs/v5/affiliate/affiliate-info)
 
 #### Spot Margin Trade
 
