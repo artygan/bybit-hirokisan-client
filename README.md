@@ -18,6 +18,39 @@ res, err := client.Future().InversePerpetual().Balance(bybit.CoinBTC)
 // do as you want
 ```
 
+V5 usage
+```golang
+import "github.com/hirokisan/bybit/v2"
+
+client := bybit.NewClient().WithAuth("your api key", "your api secret")
+res, err := client.V5().Account().GetWalletBalance(bybit.AccountTypeV5UNIFIED, nil)
+// do as you want
+```
+
+### Hosts
+
+By default the clients use the mainnet hosts `api.bybit.com` and `stream.bybit.com`. An account of a regional site works only with the hosts of that site. Select them with `WithBaseURL`:
+
+```golang
+import "github.com/hirokisan/bybit/v2"
+
+client := bybit.NewClient().WithBaseURL(bybit.KazakhstanBaseURL).WithAuth("your api key", "your api secret")
+wsClient := bybit.NewWebsocketClient().WithBaseURL(bybit.KazakhstanWebsocketBaseURL).WithAuth("your api key", "your api secret")
+```
+
+| Site | REST | WebSocket |
+| --- | --- | --- |
+| Mainnet, also Brazil and Argentina | `MainNetBaseURL`, `MainNetBaseURL2` | `WebsocketBaseURL`, `WebsocketBaseURL2` |
+| Testnet | `TestNetBaseURL` | `TestWebsocketBaseURL` |
+| Turkey | `TurkeyBaseURL` | `TurkeyWebsocketBaseURL` |
+| Kazakhstan | `KazakhstanBaseURL` | `KazakhstanWebsocketBaseURL` |
+| EU | `EUBaseURL` | `EUWebsocketBaseURL` |
+| Georgia | `GeorgiaBaseURL` | `GeorgiaWebsocketBaseURL` |
+| Indonesia | `IndonesiaBaseURL` | `IndonesiaWebsocketBaseURL` |
+| United Arab Emirates | `UAEBaseURL` | not documented by Bybit |
+| Japan | `JapanBaseURL` | `JapanWebsocketBaseURL` |
+| Spark Fintech (Hong Kong) | `SparkFintechBaseURL` | `SparkFintechWebsocketBaseURL` |
+
 ### WebSocket API
 
 for single use
@@ -81,7 +114,7 @@ V5 usage
 ```golang
 import "github.com/hirokisan/bybit/v2"
 
-wsClient := bybit.NewWebsocketClient().WithBaseURL("wss://stream-testnet.bybit.com").WithAuth("key", "secret")
+wsClient := bybit.NewWebsocketClient().WithBaseURL(bybit.TestWebsocketBaseURL).WithAuth("key", "secret")
 svc, err := wsClient.V5().Private()
 if err != nil {
 	// handle dialing error
