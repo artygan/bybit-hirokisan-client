@@ -6,6 +6,7 @@ import (
 	"crypto/sha256"
 	"encoding/base64"
 	"encoding/json"
+	"fmt"
 	"io"
 	"net/http"
 	"net/http/httptest"
@@ -122,10 +123,42 @@ func TestRSAModeWebSocket(t *testing.T) {
 	wsClient := NewWebsocketClient().
 		WithAuthRSA(TestAPIKey, privateKeyPEM)
 	require.True(t, wsClient.useRSA)
+	require.True(t, wsClient.hasAuth())
 
-	// Use the WebSocket client
-	// The client will automatically use RSA signatures for authentication
-	_ = wsClient
+	buf, err := wsClient.buildAuthParam()
+	require.NoError(t, err)
+
+	var param struct {
+		Op   string            `json:"op"`
+		Args []json.RawMessage `json:"args"`
+	}
+	require.NoError(t, json.Unmarshal(buf, &param))
+	require.Equal(t, "auth", param.Op)
+	require.Len(t, param.Args, 3)
+
+	var (
+		key       string
+		expires   int64
+		signature string
+	)
+	require.NoError(t, json.Unmarshal(param.Args[0], &key))
+	require.NoError(t, json.Unmarshal(param.Args[1], &expires))
+	require.NoError(t, json.Unmarshal(param.Args[2], &signature))
+	require.Equal(t, TestAPIKey, key)
+
+	// The signature must be verifiable with the public part of the key
+	sig, err := base64.StdEncoding.DecodeString(signature)
+	require.NoError(t, err)
+	hashed := sha256.Sum256([]byte(fmt.Sprintf("GET/realtime%d", expires)))
+	require.NoError(t, rsa.VerifyPKCS1v15(&wsClient.privateKey.PublicKey, crypto.SHA256, hashed[:], sig))
+}
+
+func TestWebSocketClient_hasAuth(t *testing.T) {
+	require.False(t, NewWebsocketClient().hasAuth())
+	require.False(t, NewWebsocketClient().WithAuth(TestAPIKey, "").hasAuth())
+	require.True(t, NewWebsocketClient().WithAuth(TestAPIKey, "secret").hasAuth())
+	require.False(t, NewWebsocketClient().WithAuthRSA("", TestRSAPrivateKey).hasAuth())
+	require.True(t, NewWebsocketClient().WithAuthRSA(TestAPIKey, TestRSAPrivateKey).hasAuth())
 }
 
 // TestRSAPrivateKey for testing only DO NOT USE ON YOUR OWN ACCOUNT

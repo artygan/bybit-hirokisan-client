@@ -129,6 +129,9 @@ func (c *WebSocketClient) WithDialer(dialer *websocket.Dialer) *WebSocketClient 
 
 // hasAuth : check has auth key and secret
 func (c *WebSocketClient) hasAuth() bool {
+	if c.useRSA {
+		return c.key != "" && c.privateKey != nil
+	}
 	return c.key != "" && c.secret != ""
 }
 
