@@ -1,12 +1,16 @@
 # Changelog
 
-## Unreleased
-
-This release brings the V5 API in line with the Bybit documentation of December 2026. It has breaking changes: read the next section before the update.
+## v2.41.0
 
 ### Breaking changes
 
 The module path is `github.com/artygan/bybit-hirokisan-client/v2` instead of `github.com/hirokisan/bybit/v2`. Change it in your imports and in `go.mod`, and remove the `replace` directive if you have one. The package name is still `bybit`.
+
+## v2.40.0
+
+This release brings the V5 API in line with the Bybit documentation of December 2026. It has breaking changes: read the next section before the update.
+
+### Breaking changes
 
 The module requires Go 1.27 or later.
 
