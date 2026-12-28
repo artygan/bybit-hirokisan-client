@@ -201,13 +201,15 @@ func (s *V5AssetService) CreateUniversalTransfer(param V5CreateUniversalTransfer
 }
 
 type V5GetUniversalTransferRecordsParam struct {
-	TransferID *string           `url:"transferId,omitempty"`
-	Coin       *Coin             `url:"coin,omitempty"`
-	Status     *TransferStatusV5 `url:"status,omitempty"`
-	StartTime  *int64            `url:"startTime,omitempty"` // The start timestamp (ms)
-	EndTime    *int64            `url:"endTime,omitempty"`   // The start timestamp (ms)
-	Limit      *int              `url:"limit,omitempty"`     // Limit for data size per page. [1, 50]. Default: 20
-	Cursor     *string           `url:"cursor,omitempty"`
+	TransferID   *string           `url:"transferId,omitempty"`
+	Coin         *Coin             `url:"coin,omitempty"`
+	Status       *TransferStatusV5 `url:"status,omitempty"`
+	StartTime    *int64            `url:"startTime,omitempty"` // The start timestamp (ms)
+	EndTime      *int64            `url:"endTime,omitempty"`   // The start timestamp (ms)
+	FromMemberID *string           `url:"fromMemberId,omitempty"`
+	ToMemberID   *string           `url:"toMemberId,omitempty"`
+	Limit        *int              `url:"limit,omitempty"` // Limit for data size per page. [1, 50]. Default: 20
+	Cursor       *string           `url:"cursor,omitempty"`
 }
 
 type V5GetUniversalTransferRecordsResponse struct {
@@ -232,6 +234,8 @@ type V5GetUniversalTransferRecordsItem struct {
 	ToAccountType   AccountTypeV5    `json:"toAccountType"`
 	Timestamp       string           `json:"timestamp"`
 	Status          TransferStatusV5 `json:"status"`
+	WithdrawReqID   string           `json:"withdrawReqId"`
+	DepositReqID    string           `json:"depositReqId"`
 }
 
 func (s *V5AssetService) GetUniversalTransferRecords(param V5GetUniversalTransferRecordsParam) (*V5GetUniversalTransferRecordsResponse, error) {
@@ -256,6 +260,8 @@ type V5GetDepositRecordsParam struct {
 	EndTime   *int64  `url:"endTime,omitempty"`   // End time (ms). Default value: current time
 	Limit     *int    `url:"limit,omitempty"`     // Number of items per page, [1, 50]. Default value: 50
 	Cursor    *string `url:"cursor,omitempty"`
+	ID        *string `url:"id,omitempty"` // Internal ID, takes the highest priority
+	TxID      *string `url:"txID,omitempty"`
 }
 
 // V5GetDepositRecordsResponse :
@@ -275,18 +281,26 @@ type V5GetDepositRecordsRows []V5GetDepositRecordsRow
 
 // V5GetDepositRecordsRow :
 type V5GetDepositRecordsRow struct {
-	Coin          Coin            `json:"coin"`
-	Chain         string          `json:"chain"`
-	Amount        string          `json:"amount"`
-	TxID          string          `json:"txID"`
-	Status        DepositStatusV5 `json:"status"`
-	ToAddress     string          `json:"toAddress"`
-	Tag           string          `json:"tag"`
-	DepositFee    string          `json:"depositFee"`
-	SuccessAt     string          `json:"successAt"`
-	Confirmations string          `json:"confirmations"`
-	TxIndex       string          `json:"txIndex"`
-	BlockHash     string          `json:"blockHash"`
+	Coin                Coin            `json:"coin"`
+	Chain               string          `json:"chain"`
+	Amount              string          `json:"amount"`
+	TxID                string          `json:"txID"`
+	Status              DepositStatusV5 `json:"status"`
+	ToAddress           string          `json:"toAddress"`
+	Tag                 string          `json:"tag"`
+	DepositFee          string          `json:"depositFee"`
+	SuccessAt           string          `json:"successAt"`
+	Confirmations       string          `json:"confirmations"`
+	TxIndex             string          `json:"txIndex"`
+	BlockHash           string          `json:"blockHash"`
+	ID                  string          `json:"id"`
+	RequestID           string          `json:"requestId"`
+	BatchReleaseLimit   string          `json:"batchReleaseLimit"` // "-1" means no limit
+	DepositType         string          `json:"depositType"`
+	FromAddress         string          `json:"fromAddress"`
+	TaxDepositRecordsID string          `json:"taxDepositRecordsId"`
+	TaxStatus           int             `json:"taxStatus"`
+	TravelRuleStatus    int             `json:"travelRuleStatus"`
 }
 
 // GetDepositRecords :
@@ -314,6 +328,8 @@ type V5GetSubDepositRecordsParam struct {
 	EndTime   *int64  `url:"endTime,omitempty"`   // The start timestamp (ms)
 	Limit     *int    `url:"limit,omitempty"`     // Limit for data size per page. [1, 50]. Default: 50
 	Cursor    *string `url:"cursor,omitempty"`
+	ID        *string `url:"id,omitempty"` // Internal ID, takes the highest priority
+	TxID      *string `url:"txID,omitempty"`
 }
 
 // V5GetSubDepositRecordsResponse :
@@ -333,18 +349,26 @@ type V5GetSubDepositRecordsRows []V5GetSubDepositRecordsRow
 
 // V5GetSubDepositRecordsRow :
 type V5GetSubDepositRecordsRow struct {
-	Coin          Coin            `json:"coin"`
-	Chain         string          `json:"chain"`
-	Amount        string          `json:"amount"`
-	TxID          string          `json:"txID"`
-	Status        DepositStatusV5 `json:"status"`
-	ToAddress     string          `json:"toAddress"`
-	Tag           string          `json:"tag"`
-	DepositFee    string          `json:"depositFee"`
-	SuccessAt     string          `json:"successAt"`
-	Confirmations string          `json:"confirmations"`
-	TxIndex       string          `json:"txIndex"`
-	BlockHash     string          `json:"blockHash"`
+	Coin                Coin            `json:"coin"`
+	Chain               string          `json:"chain"`
+	Amount              string          `json:"amount"`
+	TxID                string          `json:"txID"`
+	Status              DepositStatusV5 `json:"status"`
+	ToAddress           string          `json:"toAddress"`
+	Tag                 string          `json:"tag"`
+	DepositFee          string          `json:"depositFee"`
+	SuccessAt           string          `json:"successAt"`
+	Confirmations       string          `json:"confirmations"`
+	TxIndex             string          `json:"txIndex"`
+	BlockHash           string          `json:"blockHash"`
+	ID                  string          `json:"id"`
+	RequestID           string          `json:"requestId"`
+	BatchReleaseLimit   string          `json:"batchReleaseLimit"` // "-1" means no limit
+	DepositType         string          `json:"depositType"`
+	FromAddress         string          `json:"fromAddress"`
+	TaxDepositRecordsID string          `json:"taxDepositRecordsId"`
+	TaxStatus           int             `json:"taxStatus"`
+	TravelRuleStatus    int             `json:"travelRuleStatus"`
 }
 
 // GetSubDepositRecords :
@@ -370,6 +394,7 @@ type V5GetInternalDepositRecordsParam struct {
 	Coin      *Coin   `url:"coin,omitempty"`
 	Cursor    *string `url:"cursor,omitempty"`
 	Limit     *int    `url:"limit,omitempty"` // Number of items per page, [1, 50]. Default value: 50
+	TxID      *string `url:"txID,omitempty"`
 }
 
 // V5GetInternalDepositRecordsResponse :
@@ -389,13 +414,18 @@ type V5GetInternalDepositRecordsRows []V5GetInternalDepositRecordsRow
 
 // V5GetInternalDepositRecordsRow :
 type V5GetInternalDepositRecordsRow struct {
-	ID          string                  `json:"id"`
-	Type        int                     `json:"type"` // 1: Internal deposit
-	Coin        Coin                    `json:"coin"`
-	Amount      string                  `json:"amount"`
-	Status      InternalDepositStatusV5 `json:"status"`
-	Address     string                  `json:"address"` // Email address or phone number
-	CreatedTime string                  `json:"createdTime"`
+	ID                  string                  `json:"id"`
+	Type                int                     `json:"type"` // 1: Internal deposit
+	Coin                Coin                    `json:"coin"`
+	Amount              string                  `json:"amount"`
+	Status              InternalDepositStatusV5 `json:"status"`
+	Address             string                  `json:"address"` // Email address or phone number
+	CreatedTime         string                  `json:"createdTime"`
+	FromMemberID        string                  `json:"fromMemberId"`
+	TxID                string                  `json:"txID"`
+	ComplianceStatus    int                     `json:"complianceStatus"`
+	TaxDepositRecordsID string                  `json:"taxDepositRecordsId"`
+	TaxStatus           int                     `json:"taxStatus"`
 }
 
 // GetInternalDepositRecords :
@@ -436,6 +466,7 @@ type V5GetMasterDepositAddressChain struct {
 	TagDeposit        string `json:"tagDeposit"`
 	Chain             string `json:"chain"`
 	BatchReleaseLimit string `json:"batchReleaseLimit"`
+	ContractAddress   string `json:"contractAddress"` // The last 6 characters
 }
 
 type V5GetMasterDepositAddressResult struct {
@@ -465,7 +496,8 @@ func (s *V5AssetService) GetMasterDepositAddress(param V5GetMasterDepositAddress
 
 // V5GetWithdrawalRecordsParam :
 type V5GetWithdrawalRecordsParam struct {
-	WithdrawID   *string         `url:"withdrawId,omitempty"`
+	WithdrawID   *string         `url:"withdrawID,omitempty"`
+	TxID         *string         `url:"txID,omitempty"`
 	Coin         *Coin           `url:"coin,omitempty"`
 	WithdrawType *WithdrawTypeV5 `url:"withdrawType,omitempty"`
 	StartTime    *int64          `url:"startTime,omitempty"` // The start timestamp (ms)
@@ -492,7 +524,7 @@ type V5GetWithdrawalRecordsRows []V5GetWithdrawalRecordsRow
 // V5GetWithdrawalRecordsRow :
 type V5GetWithdrawalRecordsRow struct {
 	WithdrawID   string           `json:"withdrawId"`
-	TxID         string           `json:"txId"`
+	TxID         string           `json:"txID"`
 	WithdrawType WithdrawTypeV5   `json:"withdrawType"`
 	Coin         Coin             `json:"coin"`
 	Chain        string           `json:"chain"`
@@ -503,6 +535,9 @@ type V5GetWithdrawalRecordsRow struct {
 	Tag          string           `json:"tag"`
 	CreatedTime  string           `json:"createTime"`
 	UpdatedTime  string           `json:"updateTime"`
+	Tax          string           `json:"tax"`
+	TaxRate      string           `json:"taxRate"`
+	TaxType      string           `json:"taxType"`
 }
 
 // GetWithdrawalRecords :
@@ -564,6 +599,8 @@ type V5GetCoinInfoChain struct {
 	ChainWithdraw         string `json:"chainWithdraw"`
 	WithdrawPercentageFee string `json:"withdrawPercentageFee"`
 	ContractAddress       string `json:"contractAddress"`
+	SafeConfirmNumber     string `json:"safeConfirmNumber"`
+	WithdrawMax           string `json:"withdrawMax"` // "-1" means no limit
 }
 
 // GetCoinInfo :
@@ -586,7 +623,7 @@ func (s *V5AssetService) GetCoinInfo(param V5GetCoinInfoParam) (*V5GetCoinInfoRe
 type V5GetAllCoinsBalanceParam struct {
 	AccountType AccountTypeV5 `url:"accountType"`
 	MemberID    string        `url:"memberId,omitempty"`
-	WithBonus   string        `url:"withBonus,omitempty"`
+	WithBonus   int           `url:"withBonus,omitempty"` // 0 (default): without bonus, 1: with bonus
 	Coins       []Coin
 }
 

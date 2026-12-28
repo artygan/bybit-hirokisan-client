@@ -19,17 +19,21 @@ func TestV5Account_GetWalletBalance(t *testing.T) {
 			"result": map[string]interface{}{
 				"list": []map[string]interface{}{
 					{
-						"totalEquity":            "18070.32797922",
-						"accountIMRate":          "0.0101",
-						"totalMarginBalance":     "18070.32797922",
-						"totalInitialMargin":     "182.60183684",
-						"accountType":            "UNIFIED",
-						"totalAvailableBalance":  "17887.72614237",
-						"accountMMRate":          "0",
-						"totalPerpUPL":           "-0.11001349",
-						"totalWalletBalance":     "18070.43799271",
-						"accountLTV":             "0",
-						"totalMaintenanceMargin": "0.38106773",
+						"totalEquity":                "18070.32797922",
+						"accountIMRate":              "0.0101",
+						"totalMarginBalance":         "18070.32797922",
+						"totalInitialMargin":         "182.60183684",
+						"accountType":                "UNIFIED",
+						"totalAvailableBalance":      "17887.72614237",
+						"accountMMRate":              "0",
+						"totalPerpUPL":               "-0.11001349",
+						"totalWalletBalance":         "18070.43799271",
+						"accountLTV":                 "0",
+						"totalMaintenanceMargin":     "0.38106773",
+						"accountIMRateByMp":          "0",
+						"accountMMRateByMp":          "0",
+						"totalInitialMarginByMp":     "0",
+						"totalMaintenanceMarginByMp": "0",
 						"coin": []map[string]interface{}{
 							{
 								"availableToBorrow":   "2.5",
@@ -50,6 +54,8 @@ func TestV5Account_GetWalletBalance(t *testing.T) {
 								"locked":              "",
 								"cumRealisedPnl":      "0",
 								"marginCollateral":    true,
+								"colRes":              "",
+								"spotBorrow":          "0",
 								"coin":                "BTC",
 							},
 						},
@@ -189,6 +195,7 @@ func TestV5Account_GetCollateralInfo(t *testing.T) {
 						"borrowUsageRate":     "0",
 						"collateralSwitch":    true,
 						"borrowAmount":        "0",
+						"otherBorrowAmount":   "0",
 						"borrowable":          true,
 						"currency":            "BTC",
 						"marginCollateral":    true,
@@ -226,6 +233,11 @@ func TestV5Account_GetAccountInfo(t *testing.T) {
 		respBody := map[string]interface{}{
 			"result": map[string]interface{}{
 				"marginMode":          "REGULAR_MARGIN",
+				"isMasterTrader":      false,
+				"spotHedgingStatus":   "OFF",
+				"dcpStatus":           "OFF",
+				"timeWindow":          10,
+				"smpGroup":            0,
 				"updatedTime":         "1672106576000",
 				"unifiedMarginStatus": 3,
 			},
@@ -264,6 +276,10 @@ func TestV5Account_GetTransactionLog(t *testing.T) {
 				"list": []map[string]interface{}{
 					{
 						"symbol":          "BTCUSDT",
+						"id":              "592324_XRPUSDT_161440249321",
+						"transSubType":    "",
+						"extraFees":       "",
+						"displayType":     "",
 						"category":        "linear",
 						"side":            "Sell",
 						"transactionTime": "1680525485078",
@@ -352,4 +368,37 @@ func TestV5Account_GetTransactionLog(t *testing.T) {
 		_, err = client.V5().Account().GetTransactionLog(param)
 		assert.Error(t, err)
 	})
+}
+
+func TestV5Account_GetFeeRate(t *testing.T) {
+	symbol := SymbolV5BTCUSDT
+	v5EndpointTest{
+		method:    http.MethodGet,
+		path:      "/v5/account/fee-rate",
+		wantQuery: map[string]string{"category": "linear", "symbol": "BTCUSDT"},
+		respBody: `{
+			"retCode": 0,
+			"retMsg": "OK",
+			"result": {
+				"list": [
+					{
+						"symbol": "BTCUSDT",
+						"baseCoin": "",
+						"takerFeeRate": "0.0006",
+						"makerFeeRate": "0.0001",
+						"rpiMakerFeeRate": "0.00005"
+					}
+				]
+			},
+			"retExtInfo": {},
+			"time": 1676360412576
+		}`,
+		call: func(s V5ServiceI) (interface{}, error) {
+			res, err := s.Account().GetFeeRate(V5GetFeeRateParam{Category: CategoryV5Linear, Symbol: &symbol})
+			if err != nil {
+				return nil, err
+			}
+			return res.Result, nil
+		},
+	}.run(t)
 }

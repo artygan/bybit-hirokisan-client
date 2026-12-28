@@ -57,23 +57,29 @@ type V5WalletBalanceCoin struct {
 	MarginCollateral    bool   `json:"marginCollateral"`
 	CollateralSwitch    bool   `json:"collateralSwitch"`
 	AvailableToBorrow   string `json:"availableToBorrow"`
+	ColRes              string `json:"colRes"` // Platform level collateral restriction status
+	SpotBorrow          string `json:"spotBorrow"`
 }
 
 // V5WalletBalanceList :
 type V5WalletBalanceList struct {
 	AccountType string `json:"accountType"`
 	// Deprecated:
-	AccountLTV             string                `json:"accountLTV"`
-	AccountIMRate          string                `json:"accountIMRate"`
-	AccountMMRate          string                `json:"accountMMRate"`
-	TotalEquity            string                `json:"totalEquity"`
-	TotalWalletBalance     string                `json:"totalWalletBalance"`
-	TotalMarginBalance     string                `json:"totalMarginBalance"`
-	TotalAvailableBalance  string                `json:"totalAvailableBalance"`
-	TotalPerpUPL           string                `json:"totalPerpUPL"`
-	TotalInitialMargin     string                `json:"totalInitialMargin"`
-	TotalMaintenanceMargin string                `json:"totalMaintenanceMargin"`
-	Coin                   []V5WalletBalanceCoin `json:"coin"`
+	AccountLTV                 string                `json:"accountLTV"`
+	AccountIMRate              string                `json:"accountIMRate"`
+	AccountMMRate              string                `json:"accountMMRate"`
+	TotalEquity                string                `json:"totalEquity"`
+	TotalWalletBalance         string                `json:"totalWalletBalance"`
+	TotalMarginBalance         string                `json:"totalMarginBalance"`
+	TotalAvailableBalance      string                `json:"totalAvailableBalance"`
+	TotalPerpUPL               string                `json:"totalPerpUPL"`
+	TotalInitialMargin         string                `json:"totalInitialMargin"`
+	TotalMaintenanceMargin     string                `json:"totalMaintenanceMargin"`
+	AccountIMRateByMp          string                `json:"accountIMRateByMp"`
+	AccountMMRateByMp          string                `json:"accountMMRateByMp"`
+	TotalInitialMarginByMp     string                `json:"totalInitialMarginByMp"`
+	TotalMaintenanceMarginByMp string                `json:"totalMaintenanceMarginByMp"`
+	Coin                       []V5WalletBalanceCoin `json:"coin"`
 }
 
 // GetWalletBalance :
@@ -183,7 +189,7 @@ type V5GetCollateralInfoParam struct {
 // V5GetCollateralInfoResponse :
 type V5GetCollateralInfoResponse struct {
 	CommonV5Response `json:",inline"`
-	Result           V5GetCollateralInfoResult
+	Result           V5GetCollateralInfoResult `json:"result"`
 }
 
 // V5GetCollateralInfoResult :
@@ -199,6 +205,7 @@ type V5GetCollateralInfoList struct {
 	FreeBorrowingLimit  string `json:"freeBorrowingLimit"`
 	FreeBorrowAmount    string `json:"freeBorrowAmount"`
 	BorrowAmount        string `json:"borrowAmount"`
+	OtherBorrowAmount   string `json:"otherBorrowAmount"`
 	FreeBorrowingAmount string `json:"freeBorrowingAmount"`
 	AvailableToBorrow   string `json:"availableToBorrow"`
 	Borrowable          bool   `json:"borrowable"`
@@ -235,6 +242,11 @@ type V5AccountInfoResult struct {
 	MarginMode          MarginMode          `json:"marginMode"`
 	UpdatedTime         string              `json:"updatedTime"`
 	UnifiedMarginStatus UnifiedMarginStatus `json:"unifiedMarginStatus"`
+	IsMasterTrader      bool                `json:"isMasterTrader"`
+	SpotHedgingStatus   string              `json:"spotHedgingStatus"` // ON, OFF
+	DcpStatus           string              `json:"dcpStatus"`         // Always OFF, use the DCP info endpoint
+	TimeWindow          int                 `json:"timeWindow"`        // Always 0, use the DCP info endpoint
+	SmpGroup            int                 `json:"smpGroup"`          // Always 0, use the SMP group endpoint
 }
 
 // GetAccountInfo :
@@ -253,15 +265,16 @@ func (s *V5AccountService) GetAccountInfo() (*V5GetAccountInfoResponse, error) {
 
 // V5GetTransactionLogParam :
 type V5GetTransactionLogParam struct {
-	AccountType *AccountTypeV5        `url:"accountType,omitempty"`
-	Category    *CategoryV5           `url:"category,omitempty"`
-	Currency    *string               `url:"currency,omitempty"`
-	BaseCoin    *Coin                 `url:"baseCoin,omitempty"`
-	Type        *TransactionLogTypeV5 `url:"type,omitempty"`
-	StartTime   *int64                `url:"startTime,omitempty"` // The start timestamp (ms)
-	EndTime     *int64                `url:"endTime,omitempty"`   // The start timestamp (ms)
-	Limit       *int                  `url:"limit,omitempty"`     // Limit for data size per page. [1, 50]. Default: 20
-	Cursor      *string               `url:"cursor,omitempty"`
+	AccountType  *AccountTypeV5        `url:"accountType,omitempty"`
+	Category     *CategoryV5           `url:"category,omitempty"`
+	Currency     *string               `url:"currency,omitempty"`
+	BaseCoin     *Coin                 `url:"baseCoin,omitempty"`
+	Type         *TransactionLogTypeV5 `url:"type,omitempty"`
+	TransSubType *string               `url:"transSubType,omitempty"` // movePosition
+	StartTime    *int64                `url:"startTime,omitempty"`    // The start timestamp (ms)
+	EndTime      *int64                `url:"endTime,omitempty"`      // The start timestamp (ms)
+	Limit        *int                  `url:"limit,omitempty"`        // Limit for data size per page. [1, 50]. Default: 20
+	Cursor       *string               `url:"cursor,omitempty"`
 }
 
 // V5GetTransactionLogResponse :
@@ -300,6 +313,10 @@ type V5GetTransactionLogItem struct {
 	TradeID         string               `json:"tradeId"`
 	OrderID         string               `json:"orderId"`
 	OrderLinkID     string               `json:"orderLinkId"`
+	ID              string               `json:"id"`
+	TransSubType    string               `json:"transSubType"`
+	ExtraFees       string               `json:"extraFees"`
+	DisplayType     string               `json:"displayType"`
 }
 
 // GetTransactionLog :
@@ -343,10 +360,11 @@ type V5GetFeeRateList []V5GetFeeRateItem
 
 // V5GetFeeRateItem :
 type V5GetFeeRateItem struct {
-	Symbol       SymbolV5 `json:"symbol"`
-	BaseCoin     Coin     `json:"baseCoin"`
-	TakerFeeRate string   `json:"takerFeeRate"`
-	MakerFeeRate string   `json:"makerFeeRate"`
+	Symbol          SymbolV5 `json:"symbol"`
+	BaseCoin        Coin     `json:"baseCoin"`
+	TakerFeeRate    string   `json:"takerFeeRate"`
+	MakerFeeRate    string   `json:"makerFeeRate"`
+	RpiMakerFeeRate string   `json:"rpiMakerFeeRate"`
 }
 
 // GetFeeRate :

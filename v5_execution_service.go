@@ -20,6 +20,7 @@ type V5GetExecutionParam struct {
 	OrderID     *string     `url:"orderId,omitempty"`
 	OrderLinkID *string     `url:"orderLinkId,omitempty"`
 	BaseCoin    *Coin       `url:"baseCoin,omitempty"`
+	SettleCoin  *Coin       `url:"settleCoin,omitempty"`
 	StartTime   *int        `url:"startTime,omitempty"`
 	EndTime     *int        `url:"endTime,omitempty"`
 	ExecType    *ExecTypeV5 `url:"execType,omitempty"`
@@ -42,32 +43,36 @@ type V5GetExecutionListResult struct {
 
 // V5GetExecutionListItem :
 type V5GetExecutionListItem struct {
-	Symbol          SymbolV5   `json:"symbol"`
-	OrderID         string     `json:"orderId"`
-	OrderLinkID     string     `json:"orderLinkId"`
-	Side            Side       `json:"side"`
-	OrderPrice      string     `json:"orderPrice"`
-	OrderQty        string     `json:"orderQty"`
-	LeavesQty       string     `json:"leavesQty"`
-	OrderType       OrderType  `json:"orderType"`
-	StopOrderType   string     `json:"stopOrderType"`
-	ExecFee         string     `json:"execFee"`
-	ExecID          string     `json:"execId"`
-	ExecPrice       string     `json:"execPrice"`
-	ExecQty         string     `json:"execQty"`
-	ExecType        ExecTypeV5 `json:"execType"`
-	ExecValue       string     `json:"execValue"`
-	ExecTime        string     `json:"execTime"`
-	FeeCurrency     Coin       `json:"feeCurrency"`
-	IsMaker         bool       `json:"isMaker"`
-	FeeRate         string     `json:"feeRate"`
-	TradeIv         string     `json:"tradeIv"`
-	MarkIv          string     `json:"markIv"`
-	MarkPrice       string     `json:"markPrice"`
-	IndexPrice      string     `json:"indexPrice"`
-	UnderlyingPrice string     `json:"underlyingPrice"`
-	BlockTradeID    string     `json:"blockTradeId"`
-	ClosedSize      string     `json:"closedSize"`
+	Symbol          SymbolV5     `json:"symbol"`
+	OrderID         string       `json:"orderId"`
+	OrderLinkID     string       `json:"orderLinkId"`
+	Side            Side         `json:"side"`
+	OrderPrice      string       `json:"orderPrice"`
+	OrderQty        string       `json:"orderQty"`
+	LeavesQty       string       `json:"leavesQty"`
+	OrderType       OrderType    `json:"orderType"`
+	StopOrderType   string       `json:"stopOrderType"`
+	ExecFee         string       `json:"execFee"`
+	ExecID          string       `json:"execId"`
+	ExecPrice       string       `json:"execPrice"`
+	ExecQty         string       `json:"execQty"`
+	ExecType        ExecTypeV5   `json:"execType"`
+	ExecValue       string       `json:"execValue"`
+	ExecTime        string       `json:"execTime"`
+	FeeCurrency     Coin         `json:"feeCurrency"`
+	IsMaker         bool         `json:"isMaker"`
+	FeeRate         string       `json:"feeRate"`
+	TradeIv         string       `json:"tradeIv"`
+	MarkIv          string       `json:"markIv"`
+	MarkPrice       string       `json:"markPrice"`
+	IndexPrice      string       `json:"indexPrice"`
+	UnderlyingPrice string       `json:"underlyingPrice"`
+	BlockTradeID    string       `json:"blockTradeId"`
+	ClosedSize      string       `json:"closedSize"`
+	CreateType      CreateTypeV5 `json:"createType"`
+	ExecFeeV2       string       `json:"execFeeV2"` // Fee of the spot leg, for execType FutureSpread only
+	Seq             int64        `json:"seq"`
+	ExtraFees       string       `json:"extraFees"`
 }
 
 func (s *V5ExecutionService) GetExecutionList(param V5GetExecutionParam) (*V5GetExecutionListResponse, error) {

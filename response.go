@@ -56,7 +56,7 @@ func checkV5ResponseBody(body []byte) error {
 	}
 
 	switch {
-	case commonResponse.RetCode == 10006, commonResponse.RetCode == 10018:
+	case commonResponse.RetCode == RetCodeV5TooManyVisits, commonResponse.RetCode == RetCodeV5IPRateLimit:
 		rateLimitError := &RateLimitV5Error{}
 		if err := json.Unmarshal(body, rateLimitError); err != nil {
 			return err

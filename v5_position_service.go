@@ -85,6 +85,16 @@ type V5GetPositionInfoItem struct {
 	StopLoss               string           `json:"stopLoss"`
 	TradeMode              int              `json:"tradeMode"`
 	AutoAddMargin          int              `json:"autoAddMargin"`
+	BreakEvenPrice         string           `json:"breakEvenPrice"`
+	PositionIMByMp         string           `json:"positionIMByMp"`
+	PositionMMByMp         string           `json:"positionMMByMp"`
+	SessionAvgPrice        string           `json:"sessionAvgPrice"`
+	Delta                  string           `json:"delta"`
+	Gamma                  string           `json:"gamma"`
+	Vega                   string           `json:"vega"`
+	Theta                  string           `json:"theta"`
+	NetDeltaRatio          string           `json:"netDeltaRatio"`
+	OpenTime               int64            `json:"openTime"`
 }
 
 // GetPositionInfo :
@@ -331,6 +341,8 @@ type V5GetClosedPnLItem struct {
 	ClosedPnl     string     `json:"closedPnl"`
 	FillCount     string     `json:"fillCount"`
 	Leverage      string     `json:"leverage"`
+	OpenFee       string     `json:"openFee"`
+	CloseFee      string     `json:"closeFee"`
 	CreatedTime   string     `json:"createdTime"`
 	UpdatedTime   string     `json:"updatedTime"`
 }

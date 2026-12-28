@@ -342,10 +342,12 @@ func (s *V5MarketService) GetPremiumIndexPriceKline(param V5GetPremiumIndexPrice
 type V5GetInstrumentsInfoParam struct {
 	Category CategoryV5 `url:"category"`
 
-	Symbol   *SymbolV5 `url:"symbol,omitempty"`
-	BaseCoin *Coin     `url:"baseCoin,omitempty"` // Base coin. linear,inverse,option only
-	Limit    *int      `url:"limit,omitempty"`    // Limit for data size per page. [1, 1000]. Default: 500
-	Cursor   *string   `url:"cursor,omitempty"`
+	Symbol     *SymbolV5         `url:"symbol,omitempty"`
+	SymbolType *SymbolTypeV5     `url:"symbolType,omitempty"` // linear, inverse and spot only
+	Status     *InstrumentStatus `url:"status,omitempty"`     // By default Trading and PendingOpen for linear, inverse and spot; PreLaunch, Trading and Delivering for option
+	BaseCoin   *Coin             `url:"baseCoin,omitempty"`   // Base coin. linear,inverse,option only
+	Limit      *int              `url:"limit,omitempty"`      // Limit for data size per page. [1, 1000]. Default: 500
+	Cursor     *string           `url:"cursor,omitempty"`
 }
 
 // V5GetInstrumentsInfoResponse :
@@ -403,22 +405,37 @@ type LinearInverseLeverageFilterV5 struct {
 }
 
 type V5GetInstrumentsInfoLinearInverseItem struct {
-	Symbol             SymbolV5                      `json:"symbol"`
-	ContractType       ContractType                  `json:"contractType"`
-	Status             InstrumentStatus              `json:"status"`
-	BaseCoin           Coin                          `json:"baseCoin"`
-	QuoteCoin          Coin                          `json:"quoteCoin"`
-	SettleCoin         Coin                          `json:"settleCoin"`
-	LaunchTime         string                        `json:"launchTime"`
-	DeliveryTime       string                        `json:"deliveryTime"`
-	DeliveryFeeRate    string                        `json:"deliveryFeeRate"`
-	PriceScale         string                        `json:"priceScale"`
-	LeverageFilter     LinearInverseLeverageFilterV5 `json:"leverageFilter"`
-	PriceFilter        LinearInversePriceFilterV5    `json:"priceFilter"`
-	LotSizeFilter      LinearInverseLotSizeFilterV5  `json:"lotSizeFilter"`
-	UnifiedMarginTrade bool                          `json:"unifiedMarginTrade"`
-	FundingInterval    int                           `json:"fundingInterval"`
-	CopyTrading        CopyTradingSupport            `json:"copyTrading"`
+	Symbol              SymbolV5                      `json:"symbol"`
+	ContractType        ContractType                  `json:"contractType"`
+	Status              InstrumentStatus              `json:"status"`
+	BaseCoin            Coin                          `json:"baseCoin"`
+	QuoteCoin           Coin                          `json:"quoteCoin"`
+	SettleCoin          Coin                          `json:"settleCoin"`
+	LaunchTime          string                        `json:"launchTime"`
+	DeliveryTime        string                        `json:"deliveryTime"`
+	DeliveryFeeRate     string                        `json:"deliveryFeeRate"`
+	PriceScale          string                        `json:"priceScale"`
+	LeverageFilter      LinearInverseLeverageFilterV5 `json:"leverageFilter"`
+	PriceFilter         LinearInversePriceFilterV5    `json:"priceFilter"`
+	LotSizeFilter       LinearInverseLotSizeFilterV5  `json:"lotSizeFilter"`
+	UnifiedMarginTrade  bool                          `json:"unifiedMarginTrade"`
+	FundingInterval     int                           `json:"fundingInterval"`
+	CopyTrading         CopyTradingSupport            `json:"copyTrading"`
+	SymbolID            int                           `json:"symbolId"`
+	SymbolType          SymbolTypeV5                  `json:"symbolType"`
+	IsPLP               bool                          `json:"isPLP"`       // Whether Passive Liquidity Protection is applied
+	SpeedBumpMs         string                        `json:"speedBumpMs"` // Delay of taker orders under PLP (ms)
+	UpperFundingRate    string                        `json:"upperFundingRate"`
+	LowerFundingRate    string                        `json:"lowerFundingRate"`
+	DisplayName         string                        `json:"displayName"`
+	FullName            string                        `json:"fullName"`
+	MarketRegion        string                        `json:"marketRegion"`
+	UnderlyingTicker    string                        `json:"underlyingTicker"`
+	Tags                []string                      `json:"tags"`
+	ForbidUplWithdrawal bool                          `json:"forbidUplWithdrawal"`
+	RiskParameters      RiskParametersV5              `json:"riskParameters"`
+	IsPreListing        bool                          `json:"isPreListing"`
+	PreListingInfo      *PreListingInfoV5             `json:"preListingInfo"` // nil unless isPreListing is true
 }
 
 type LinearInversePriceFilterV5 struct {
@@ -455,11 +472,21 @@ type V5GetInstrumentsInfoOptionItem struct {
 	DeliveryFeeRate string                `json:"deliveryFeeRate"`
 	PriceFilter     OptionPriceFilterV5   `json:"priceFilter"`
 	LotSizeFilter   OptionLotSizeFilterV5 `json:"lotSizeFilter"`
+	SymbolID        int                   `json:"symbolId"`
+	DisplayName     string                `json:"displayName"`
 }
 
 type OptionPriceFilterV5 struct {
-	MinPrice string `json:"minPrice"`
-	MaxPrice string `json:"maxPrice"`
+	MinPrice     string                 `json:"minPrice"`
+	MaxPrice     string                 `json:"maxPrice"`
+	TickSize     string                 `json:"tickSize"`
+	TickSizeStep []OptionTickSizeStepV5 `json:"tickSizeStep"`
+}
+
+// OptionTickSizeStepV5 : Order price tick size within a price range
+type OptionTickSizeStepV5 struct {
+	Min      string `json:"min"`
+	Max      string `json:"max"` // Empty if there is no upper bound
 	TickSize string `json:"tickSize"`
 }
 
@@ -476,23 +503,59 @@ type V5GetInstrumentsInfoSpotResult struct {
 }
 
 type V5GetInstrumentsInfoSpotItem struct {
-	Symbol        SymbolV5            `json:"symbol"`
-	BaseCoin      Coin                `json:"baseCoin"`
-	QuoteCoin     Coin                `json:"quoteCoin"`
-	Innovation    Innovation          `json:"innovation"`
-	Status        InstrumentStatus    `json:"status"`
-	MarginTrading string              `json:"marginTrading"`
-	LotSizeFilter SpotLotSizeFilterV5 `json:"lotSizeFilter"`
-	PriceFilter   SpotPriceFilterV5   `json:"priceFilter"`
+	Symbol           SymbolV5            `json:"symbol"`
+	BaseCoin         Coin                `json:"baseCoin"`
+	QuoteCoin        Coin                `json:"quoteCoin"`
+	Innovation       Innovation          `json:"innovation"`
+	Status           InstrumentStatus    `json:"status"`
+	MarginTrading    string              `json:"marginTrading"`
+	LotSizeFilter    SpotLotSizeFilterV5 `json:"lotSizeFilter"`
+	PriceFilter      SpotPriceFilterV5   `json:"priceFilter"`
+	SymbolID         int                 `json:"symbolId"`
+	SymbolType       SymbolTypeV5        `json:"symbolType"`
+	XstockMultiplier string              `json:"xstockMultiplier"`
+	StTag            string              `json:"stTag"`
+	RiskParameters   RiskParametersV5    `json:"riskParameters"`
 }
 
 type SpotLotSizeFilterV5 struct {
-	BasePrecision  string `json:"basePrecision"`
-	QuotePrecision string `json:"quotePrecision"`
-	MaxOrderQty    string `json:"maxOrderQty"`
-	MinOrderQty    string `json:"minOrderQty"`
-	MinOrderAmt    string `json:"minOrderAmt"`
-	MaxOrderAmt    string `json:"maxOrderAmt"`
+	BasePrecision             string `json:"basePrecision"`
+	QuotePrecision            string `json:"quotePrecision"`
+	MaxOrderQty               string `json:"maxOrderQty"`
+	MinOrderQty               string `json:"minOrderQty"`
+	MinOrderAmt               string `json:"minOrderAmt"`
+	MaxOrderAmt               string `json:"maxOrderAmt"`
+	MaxLimitOrderQty          string `json:"maxLimitOrderQty"`
+	MaxMarketOrderQty         string `json:"maxMarketOrderQty"`
+	PostOnlyMaxLimitOrderSize string `json:"postOnlyMaxLimitOrderSize"`
+}
+
+// RiskParametersV5 : Price limit parameters of linear, inverse and spot instruments
+type RiskParametersV5 struct {
+	PriceLimitRatioX string `json:"priceLimitRatioX"`
+	PriceLimitRatioY string `json:"priceLimitRatioY"`
+}
+
+// PreListingInfoV5 : Pre-market contract information
+type PreListingInfoV5 struct {
+	CurAuctionPhase AuctionPhaseV5             `json:"curAuctionPhase"`
+	Phases          []PreListingPhaseV5        `json:"phases"`
+	AuctionFeeInfo  PreListingAuctionFeeInfoV5 `json:"auctionFeeInfo"`
+	SkipCallAuction bool                       `json:"skipCallAuction"`
+}
+
+// PreListingPhaseV5 :
+type PreListingPhaseV5 struct {
+	Phase     AuctionPhaseV5 `json:"phase"`
+	StartTime string         `json:"startTime"`
+	EndTime   string         `json:"endTime"`
+}
+
+// PreListingAuctionFeeInfoV5 :
+type PreListingAuctionFeeInfoV5 struct {
+	AuctionFeeRate string `json:"auctionFeeRate"`
+	TakerFeeRate   string `json:"takerFeeRate"`
+	MakerFeeRate   string `json:"makerFeeRate"`
 }
 
 type SpotPriceFilterV5 struct {
@@ -520,8 +583,8 @@ type V5GetOrderbookParam struct {
 	Category CategoryV5 `url:"category"`
 	Symbol   SymbolV5   `url:"symbol"`
 
-	// spot: [1, 50]. Default: 1.
-	// linear&inverse: [1, 200]. Default: 25.
+	// spot: [1, 1000]. Default: 1.
+	// linear&inverse: [1, 1000]. Default: 25.
 	// option: [1, 25]. Default: 1.
 	Limit *int `url:"limit,omitempty"`
 }
@@ -534,11 +597,13 @@ type V5GetOrderbookResponse struct {
 
 // V5GetOrderbookResult :
 type V5GetOrderbookResult struct {
-	Symbol    SymbolV5              `json:"s"`
-	Bids      V5GetOrderbookBidAsks `json:"b"`
-	Asks      V5GetOrderbookBidAsks `json:"a"`
-	Timestamp int64                 `json:"ts"`
-	UpdateID  int                   `json:"u"`
+	Symbol                  SymbolV5              `json:"s"`
+	Bids                    V5GetOrderbookBidAsks `json:"b"`
+	Asks                    V5GetOrderbookBidAsks `json:"a"`
+	Timestamp               int64                 `json:"ts"`
+	UpdateID                int                   `json:"u"`
+	Seq                     int64                 `json:"seq"` // Cross sequence
+	MatchingEngineTimestamp int64                 `json:"cts"` // The timestamp (ms) from the matching engine when this orderbook data is produced
 }
 
 // V5GetOrderbookBidAsks :
@@ -657,29 +722,38 @@ type V5GetTickersLinearInverseResult struct {
 }
 
 type V5GetTickersLinearInverseItem struct {
-	Symbol                 SymbolV5 `json:"symbol"`
-	LastPrice              string   `json:"lastPrice"`
-	IndexPrice             string   `json:"indexPrice"`
-	MarkPrice              string   `json:"markPrice"`
-	PrevPrice24H           string   `json:"prevPrice24h"`
-	Price24HPcnt           string   `json:"price24hPcnt"`
-	HighPrice24H           string   `json:"highPrice24h"`
-	LowPrice24H            string   `json:"lowPrice24h"`
-	PrevPrice1H            string   `json:"prevPrice1h"`
-	OpenInterest           string   `json:"openInterest"`
-	OpenInterestValue      string   `json:"openInterestValue"`
-	Turnover24H            string   `json:"turnover24h"`
-	Volume24H              string   `json:"volume24h"`
-	FundingRate            string   `json:"fundingRate"`
-	NextFundingTime        string   `json:"nextFundingTime"`
-	PredictedDeliveryPrice string   `json:"predictedDeliveryPrice"`
-	BasisRate              string   `json:"basisRate"`
-	DeliveryFeeRate        string   `json:"deliveryFeeRate"`
-	DeliveryTime           string   `json:"deliveryTime"`
-	Ask1Size               string   `json:"ask1Size"`
-	Bid1Price              string   `json:"bid1Price"`
-	Ask1Price              string   `json:"ask1Price"`
-	Bid1Size               string   `json:"bid1Size"`
+	Symbol                  SymbolV5       `json:"symbol"`
+	LastPrice               string         `json:"lastPrice"`
+	IndexPrice              string         `json:"indexPrice"`
+	MarkPrice               string         `json:"markPrice"`
+	PrevPrice24H            string         `json:"prevPrice24h"`
+	Price24HPcnt            string         `json:"price24hPcnt"`
+	HighPrice24H            string         `json:"highPrice24h"`
+	LowPrice24H             string         `json:"lowPrice24h"`
+	PrevPrice1H             string         `json:"prevPrice1h"`
+	OpenInterest            string         `json:"openInterest"`
+	OpenInterestValue       string         `json:"openInterestValue"`
+	Turnover24H             string         `json:"turnover24h"`
+	Volume24H               string         `json:"volume24h"`
+	FundingRate             string         `json:"fundingRate"`
+	NextFundingTime         string         `json:"nextFundingTime"`
+	PredictedDeliveryPrice  string         `json:"predictedDeliveryPrice"`
+	BasisRate               string         `json:"basisRate"`
+	DeliveryFeeRate         string         `json:"deliveryFeeRate"`
+	DeliveryTime            string         `json:"deliveryTime"`
+	Ask1Size                string         `json:"ask1Size"`
+	Bid1Price               string         `json:"bid1Price"`
+	Ask1Price               string         `json:"ask1Price"`
+	Bid1Size                string         `json:"bid1Size"`
+	SingleOpenInterest      string         `json:"singleOpenInterest"`
+	SingleOpenInterestValue string         `json:"singleOpenInterestValue"`
+	Basis                   string         `json:"basis"`
+	BasisRateYear           string         `json:"basisRateYear"`
+	PreOpenPrice            string         `json:"preOpenPrice"`
+	PreQty                  string         `json:"preQty"`
+	CurPreListingPhase      AuctionPhaseV5 `json:"curPreListingPhase"`
+	FundingIntervalHour     string         `json:"fundingIntervalHour"`
+	FundingCap              string         `json:"fundingCap"`
 }
 
 // V5GetTickersOptionResult :
@@ -816,7 +890,7 @@ func (s *V5MarketService) GetFundingRateHistory(param V5GetFundingRateHistoryPar
 // V5GetPublicTradingHistoryParam :
 type V5GetPublicTradingHistoryParam struct {
 	Category CategoryV5 `url:"category"`
-	Symbol   SymbolV5   `url:"symbol"`
+	Symbol   SymbolV5   `url:"symbol,omitempty"` // Required for spot, linear and inverse. Optional for option
 
 	BaseCoin   *Coin        `url:"baseCoin,omitempty"` // For option only. If not passed, return BTC data by default
 	OptionType *OptionsType `url:"optionType,omitempty"`
@@ -830,6 +904,9 @@ type V5GetPublicTradingHistoryParam struct {
 func (p V5GetPublicTradingHistoryParam) validate() error {
 	if p.BaseCoin != nil && p.Category != CategoryV5Option {
 		return fmt.Errorf("baseCoin is for option only")
+	}
+	if p.Symbol == "" && p.Category != CategoryV5Option {
+		return fmt.Errorf("symbol is required except for option")
 	}
 	return nil
 }
@@ -854,6 +931,12 @@ type V5GetPublicTradingHistoryItem struct {
 	Side         Side     `json:"side"`
 	Time         string   `json:"time"`
 	IsBlockTrade bool     `json:"isBlockTrade"`
+	IsRPITrade   bool     `json:"isRPITrade"`
+	MarkPrice    string   `json:"mP,omitempty"`  // option only
+	IndexPrice   string   `json:"iP,omitempty"`  // option only
+	MarkIv       string   `json:"mIv,omitempty"` // option only
+	Iv           string   `json:"iv,omitempty"`  // option only
+	Seq          string   `json:"seq"`           // Cross sequence
 }
 
 // GetPublicTradingHistory :
@@ -910,8 +993,9 @@ type V5GetOpenInterestResult struct {
 }
 
 type V5GetOpenInterestItem struct {
-	OpenInterest string `json:"openInterest"`
-	Timestamp    string `json:"timestamp"`
+	OpenInterest       string `json:"openInterest"`
+	SingleOpenInterest string `json:"singleOpenInterest"`
+	Timestamp          string `json:"timestamp"`
 }
 
 // GetOpenInterest :
@@ -939,6 +1023,7 @@ type V5GetHistoricalVolatilityParam struct {
 	Category CategoryV5 `url:"category"` // option only
 
 	BaseCoin  *Coin  `url:"baseCoin,omitempty"`
+	QuoteCoin *Coin  `url:"quoteCoin,omitempty"` // USD (default) or USDT
 	Period    *int   `url:"period,omitempty"`
 	StartTime *int64 `url:"startTime,omitempty"` // The start timestamp (ms)
 	EndTime   *int64 `url:"endTime,omitempty"`   // The start timestamp (ms)
@@ -1013,7 +1098,7 @@ func (s *V5MarketService) GetHistoricalVolatility(param V5GetHistoricalVolatilit
 
 // V5GetInsuranceParam :
 type V5GetInsuranceParam struct {
-	Coin *Coin `url:"coin"`
+	Coin *Coin `url:"coin,omitempty"`
 }
 
 // V5GetInsuranceResponse :
@@ -1032,6 +1117,7 @@ type V5GetInsuranceItem struct {
 	Coin    Coin   `json:"coin"`
 	Balance string `json:"balance"`
 	Value   string `json:"value"`
+	Symbols string `json:"symbols"` // Comma-separated symbols of an isolated pool
 }
 
 // GetInsurance :
@@ -1086,6 +1172,7 @@ type V5GetRiskLimitItem struct {
 	InitialMargin     string       `json:"initialMargin"`
 	IsLowestRisk      IsLowestRisk `json:"isLowestRisk"`
 	MaxLeverage       string       `json:"maxLeverage"`
+	MmDeduction       string       `json:"mmDeduction"`
 }
 
 // GetRiskLimit :

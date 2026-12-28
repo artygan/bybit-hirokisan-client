@@ -26,6 +26,7 @@ type V5CreateSubUIDParam struct {
 	Password   *string `json:"password,omitempty"`
 	Switch     *int    `json:"switch,omitempty"`
 	Note       *string `json:"note,omitempty"`
+	IsUta      *bool   `json:"isUta,omitempty"`
 }
 
 // V5CreateSubUIDResponse :
@@ -84,6 +85,8 @@ type V5APIKeyPermissionsParam struct {
 	BlockTrade    []string `json:"BlockTrade,omitempty"`
 	Exchange      []string `json:"Exchange,omitempty"`
 	NFT           []string `json:"NFT,omitempty"`
+	Earn          []string `json:"Earn,omitempty"`
+	FiatBitPay    []string `json:"FiatBitPay,omitempty"`
 }
 
 // V5CreateSubUIDAPIKeyResponse :
@@ -104,15 +107,20 @@ type V5CreateSubUIDAPIKeyResult struct {
 
 // V5APIKeyPermissions :
 type V5APIKeyPermissions struct {
-	ContractTrade []string `json:"ContractTrade"`
-	Spot          []string `json:"Spot"`
-	Wallet        []string `json:"Wallet"`
-	Options       []string `json:"Options"`
-	Derivatives   []string `json:"Derivatives"`
-	CopyTrading   []string `json:"CopyTrading"`
-	BlockTrade    []string `json:"BlockTrade"`
-	Exchange      []string `json:"Exchange"`
-	NFT           []string `json:"NFT"`
+	ContractTrade     []string `json:"ContractTrade"`
+	Spot              []string `json:"Spot"`
+	Wallet            []string `json:"Wallet"`
+	Options           []string `json:"Options"`
+	Derivatives       []string `json:"Derivatives"`
+	CopyTrading       []string `json:"CopyTrading"`
+	BlockTrade        []string `json:"BlockTrade"`
+	Exchange          []string `json:"Exchange"`
+	NFT               []string `json:"NFT"`
+	Earn              []string `json:"Earn"`
+	Affiliate         []string `json:"Affiliate"`
+	FiatP2P           []string `json:"FiatP2P"`
+	FiatBitPay        []string `json:"FiatBitPay"`
+	FiatConvertBroker []string `json:"FiatConvertBroker"`
 }
 
 // V5APIKeyResponse :
@@ -129,15 +137,24 @@ type V5ApiKeyResult struct {
 	ReadOnly    int    `json:"readOnly"`
 	Secret      string `json:"secret"`
 	Permissions struct {
-		ContractTrade []string `json:"ContractTrade"`
-		Spot          []string `json:"Spot"`
-		Wallet        []string `json:"Wallet"`
-		Options       []string `json:"Options"`
-		Derivatives   []string `json:"Derivatives"`
-		CopyTrading   []string `json:"CopyTrading"`
-		BlockTrade    []string `json:"BlockTrade"`
-		Exchange      []string `json:"Exchange"`
-		Nft           []string `json:"NFT"`
+		ContractTrade     []string `json:"ContractTrade"`
+		Spot              []string `json:"Spot"`
+		Wallet            []string `json:"Wallet"`
+		Options           []string `json:"Options"`
+		Derivatives       []string `json:"Derivatives"`
+		CopyTrading       []string `json:"CopyTrading"`
+		BlockTrade        []string `json:"BlockTrade"`
+		Exchange          []string `json:"Exchange"`
+		Nft               []string `json:"NFT"`
+		Earn              []string `json:"Earn"`
+		Affiliate         []string `json:"Affiliate"`
+		FiatP2P           []string `json:"FiatP2P"`
+		FiatBitPay        []string `json:"FiatBitPay"`
+		FiatConvertBroker []string `json:"FiatConvertBroker"`
+		BitCard           []string `json:"BitCard"`
+		ByXPost           []string `json:"ByXPost"`
+		Compliance        []string `json:"Compliance"`
+		FiatGlobalPay     []string `json:"FiatGlobalPay"`
 	} `json:"permissions"`
 	Ips           []string  `json:"ips"`
 	Type          int       `json:"type"`
@@ -151,6 +168,12 @@ type V5ApiKeyResult struct {
 	VipLevel      string    `json:"vipLevel"`
 	MktMakerLevel string    `json:"mktMakerLevel"`
 	AffiliateID   int       `json:"affiliateID"`
+	RsaPublicKey  string    `json:"rsaPublicKey"`
+	IsFixAPI      bool      `json:"isFixApi"`
+	IsMaster      bool      `json:"isMaster"`
+	ParentUID     string    `json:"parentUid"`
+	KycLevel      string    `json:"kycLevel"`
+	KycRegion     string    `json:"kycRegion"`
 }
 
 // CreateSubUID :

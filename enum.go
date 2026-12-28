@@ -66,6 +66,8 @@ const (
 	OrderStatusPartiallyFilled = OrderStatus("PartiallyFilled")
 	// OrderStatusFilled :
 	OrderStatusFilled = OrderStatus("Filled")
+	// OrderStatusPartiallyFilledCanceled : spot only
+	OrderStatusPartiallyFilledCanceled = OrderStatus("PartiallyFilledCanceled")
 	// OrderStatusCancelled :
 	OrderStatusCancelled = OrderStatus("Cancelled")
 	// OrderStatusPendingCancel :

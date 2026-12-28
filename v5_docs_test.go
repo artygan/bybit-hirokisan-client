@@ -1,0 +1,343 @@
+package bybit
+
+import (
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"os"
+	"path/filepath"
+	"reflect"
+	"regexp"
+	"sort"
+	"strings"
+	"testing"
+
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+)
+
+// v5DocsDir is a git submodule. The test is skipped when it is not checked out.
+const v5DocsDir = "docs/bybit/docs/v5"
+
+// v5DocExamples lists the pages of the official documentation whose response examples are decoded into the types of
+// this package. A field that is in an example but not in the type fails the test.
+var v5DocExamples = []struct {
+	page string
+	resp interface{}
+	// reshaped is for types that turn arrays into objects, so that the decoded value cannot be compared with the example
+	reshaped bool
+	// ignore lists the fields that are left out on purpose, by their path without indexes
+	ignore []string
+}{
+	{page: "market/kline", resp: V5GetKlineResponse{}, reshaped: true},
+	{page: "market/mark-kline", resp: V5GetMarkPriceKlineResponse{}, reshaped: true},
+	{page: "market/index-kline", resp: V5GetIndexPriceKlineResponse{}, reshaped: true},
+	{page: "market/premium-index-kline", resp: V5GetPremiumIndexPriceKlineResponse{}, reshaped: true},
+	{page: "market/instrument", resp: V5GetInstrumentsInfoResponse{}},
+	{page: "market/orderbook", resp: V5GetOrderbookResponse{}, reshaped: true},
+	{page: "market/tickers", resp: V5GetTickersResponse{}},
+	{page: "market/history-fund-rate", resp: V5GetFundingRateHistoryResponse{}},
+	{page: "market/recent-trade", resp: V5GetPublicTradingHistoryResponse{}},
+	{page: "market/open-interest", resp: V5GetOpenInterestResponse{}},
+	{page: "market/iv", resp: V5GetHistoricalVolatilityResponse{}, reshaped: true},
+	{page: "market/insurance", resp: V5GetInsuranceResponse{}},
+	{page: "market/risk-limit", resp: V5GetRiskLimitResponse{}},
+
+	{page: "order/create-order", resp: V5CreateOrderResponse{}},
+	{page: "order/amend-order", resp: V5AmendOrderResponse{}},
+	{page: "order/cancel-order", resp: V5CancelOrderResponse{}},
+	{page: "order/open-order", resp: V5GetOrdersResponse{}},
+	{page: "order/order-list", resp: V5GetOrdersResponse{}},
+	{page: "order/cancel-all", resp: V5CancelAllOrdersResponse{}},
+	{page: "order/execution", resp: V5GetExecutionListResponse{}},
+
+	// a typo in the example, the field is mmrSysUpdatedTime
+	{page: "position/position", resp: V5GetPositionInfoResponse{}, ignore: []string{"result.list.mmrSysUpdateTime"}},
+	{page: "position/leverage", resp: V5SetLeverageResponse{}},
+	{page: "position/trading-stop", resp: V5SetTradingStopResponse{}},
+	{page: "position/position-mode", resp: V5SwitchPositionModeResponse{}},
+	{page: "position/close-pnl", resp: V5GetClosedPnLResponse{}},
+	{page: "abandon/tpsl-mode", resp: V5SetTpSlModeResponse{}},
+	{page: "abandon/cross-isolate", resp: V5SwitchPositionMarginModeResponse{}},
+	{page: "abandon/set-risk-limit", resp: V5SetRiskLimitResponse{}},
+
+	{page: "account/wallet-balance", resp: V5GetWalletBalanceResponse{}},
+	{page: "account/set-collateral", resp: V5SetCollateralCoinResponse{}},
+	{page: "account/batch-set-collateral", resp: V5BatchSetCollateralCoinResponse{}},
+	{page: "account/collateral-info", resp: V5GetCollateralInfoResponse{}},
+	{page: "account/account-info", resp: V5GetAccountInfoResponse{}},
+	{page: "account/transaction-log", resp: V5GetTransactionLogResponse{}},
+	{page: "account/fee-rate", resp: V5GetFeeRateResponse{}},
+
+	{page: "asset/transfer/create-inter-transfer", resp: V5CreateInternalTransferResponse{}},
+	{page: "asset/transfer/inter-transfer-list", resp: V5GetInternalTransferRecordsResponse{}},
+	{page: "asset/transfer/unitransfer", resp: V5CreateUniversalTransferResponse{}},
+	{page: "asset/transfer/unitransfer-list", resp: V5GetUniversalTransferRecordsResponse{}},
+	{page: "asset/deposit/deposit-record", resp: V5GetDepositRecordsResponse{}},
+	{page: "asset/deposit/sub-deposit-record", resp: V5GetSubDepositRecordsResponse{}},
+	{page: "asset/deposit/internal-deposit-record", resp: V5GetInternalDepositRecordsResponse{}},
+	{page: "asset/deposit/master-deposit-addr", resp: V5GetMasterDepositAddressResponse{}},
+	// only in the example, the documented field is withdrawFee
+	{page: "asset/withdraw/withdraw-record", resp: V5GetWithdrawalRecordsResponse{}, ignore: []string{"result.rows.fee"}},
+	{page: "asset/withdraw/withdraw", resp: V5WithdrawResponse{}},
+	{page: "asset/coin-info", resp: V5GetCoinInfoResponse{}},
+	{page: "asset/balance/all-balance", resp: V5GetAllCoinsBalanceResponse{}},
+
+	{page: "user/create-subuid", resp: V5CreateSubUIDResponse{}},
+	{page: "user/subuid-list", resp: V5GetSubUIDListResponse{}},
+	{page: "user/create-subuid-apikey", resp: V5CreateSubUIDAPIKeyResponse{}},
+	// only in the example, not documented
+	{page: "user/apikey-info", resp: V5APIKeyResponse{}, ignore: []string{"result.userIDInt64", "result.inviterIDInt64", "result.affiliateIDInt64"}},
+
+	{page: "websocket/public/kline", resp: V5WebsocketPublicKlineResponse{}},
+	{page: "websocket/public/orderbook", resp: V5WebsocketPublicOrderBookResponse{}, reshaped: true},
+	{page: "websocket/public/ticker", resp: v5DocTicker{}},
+	{page: "websocket/public/trade", resp: V5WebsocketPublicTradeResponse{}},
+	{page: "websocket/private/order", resp: V5WebsocketPrivateOrderResponse{}},
+	{page: "websocket/private/position", resp: V5WebsocketPrivatePositionResponse{}},
+	{page: "websocket/private/execution", resp: V5WebsocketPrivateExecutionResponse{}},
+	{page: "websocket/private/wallet", resp: V5WebsocketPrivateWalletResponse{}},
+}
+
+// v5DocTicker chooses the ticker type by the symbol of an example, as the messages have no category.
+type v5DocTicker struct {
+	Topic     string      `json:"topic"`
+	Type      string      `json:"type"`
+	TimeStamp int64       `json:"ts"`
+	CrossSeq  int64       `json:"cs"`
+	ID        string      `json:"id"`
+	Data      interface{} `json:"data"`
+}
+
+func (r *v5DocTicker) UnmarshalJSON(data []byte) error {
+	var resp V5WebsocketPublicTickerResponse
+	var symbol struct {
+		Topic string `json:"topic"`
+		Data  struct {
+			UsdIndexPrice *string `json:"usdIndexPrice"`
+		} `json:"data"`
+	}
+	if err := json.Unmarshal(data, &symbol); err != nil {
+		return err
+	}
+	switch {
+	case strings.Count(symbol.Topic, "-") > 1:
+		resp.Data.category = CategoryV5Option
+	case symbol.Data.UsdIndexPrice != nil:
+		resp.Data.category = CategoryV5Spot
+	default:
+		resp.Data.category = CategoryV5Linear
+	}
+	if err := json.Unmarshal(data, &resp); err != nil {
+		return err
+	}
+	*r = v5DocTicker{Topic: resp.Topic, Type: resp.Type, TimeStamp: resp.TimeStamp, CrossSeq: resp.CrossSeq, ID: resp.ID}
+	switch resp.Data.category {
+	case CategoryV5Option:
+		r.Data = resp.Data.Option
+	case CategoryV5Spot:
+		r.Data = resp.Data.Spot
+	default:
+		r.Data = resp.Data.LinearInverse
+	}
+	return nil
+}
+
+func TestV5DocsExamples(t *testing.T) {
+	if _, err := os.Stat(filepath.Join(v5DocsDir, "intro.mdx")); err != nil {
+		t.Skip("the documentation submodule is not checked out, run: git submodule update --init")
+	}
+
+	for _, tt := range v5DocExamples {
+		t.Run(tt.page, func(t *testing.T) {
+			examples := readV5DocExamples(t, tt.page)
+			require.NotEmpty(t, examples)
+
+			for i, example := range examples {
+				// The original example must decode as is.
+				resp := reflect.New(reflect.TypeOf(tt.resp)).Interface()
+				require.NoError(t, json.Unmarshal(marshalJSON(t, example), resp), "example %d", i)
+				if tt.reshaped {
+					continue
+				}
+
+				// Then the empty values are filled in: omitempty would drop them, and they would look like lost fields.
+				filled := fillEmptyJSON(example)
+				resp = reflect.New(reflect.TypeOf(tt.resp)).Interface()
+				if err := json.Unmarshal(marshalJSON(t, filled), resp); err != nil {
+					filled = example
+					resp = reflect.New(reflect.TypeOf(tt.resp)).Interface()
+					require.NoError(t, json.Unmarshal(marshalJSON(t, filled), resp))
+				}
+
+				var got interface{}
+				require.NoError(t, json.Unmarshal(marshalJSON(t, flattenV5Result(t, resp)), &got))
+
+				var lost []string
+				diffJSON("", filled, got, &lost)
+				lost = removeIgnored(lost, tt.ignore)
+				assert.Empty(t, lost, "example %d", i)
+			}
+		})
+	}
+}
+
+var (
+	docSection     = regexp.MustCompile(`(?m)^#{2,4} `)
+	docJSONFence   = regexp.MustCompile("(?s)```json[^\n]*\n(.*?)```")
+	docLineComment = regexp.MustCompile(`(?m)(^|[\s,\[{])//.*$`)
+	docLabel       = regexp.MustCompile(`(?m)^\s*[A-Za-z][A-Za-z ]*$`)
+	docEllipsis    = regexp.MustCompile(`(?m)^\s*\.{3,},?\s*$`)
+	docLastComma   = regexp.MustCompile(`,(\s*[\]}])`)
+)
+
+// readV5DocExamples returns the JSON documents of the response examples of a page.
+func readV5DocExamples(t *testing.T, page string) (examples []map[string]interface{}) {
+	t.Helper()
+
+	content, err := os.ReadFile(filepath.Join(v5DocsDir, page+".mdx"))
+	require.NoError(t, err)
+
+	for _, section := range docSection.Split(string(content), -1) {
+		title, body, _ := strings.Cut(section, "\n")
+		if !strings.HasPrefix(title, "Response Example") && !strings.HasPrefix(title, "Stream Example") {
+			continue
+		}
+		for _, fence := range docJSONFence.FindAllStringSubmatch(body, -1) {
+			source := docLineComment.ReplaceAllString(fence[1], "$1")
+			source = docLabel.ReplaceAllString(source, "")
+			source = docEllipsis.ReplaceAllString(source, "")
+			source = docLastComma.ReplaceAllString(source, "$1")
+			source = strings.ReplaceAll(source, "，", ",") // full-width comma
+			decoder := json.NewDecoder(strings.NewReader(source))
+			for {
+				var example map[string]interface{}
+				if err := decoder.Decode(&example); errors.Is(err, io.EOF) {
+					break
+				} else {
+					require.NoError(t, err, "invalid example in the documentation")
+				}
+				examples = append(examples, example)
+			}
+		}
+	}
+	return examples
+}
+
+// flattenV5Result merges the pointers of a result whose shape depends on the category, such as LinearInverse and Spot,
+// back into one object.
+func flattenV5Result(t *testing.T, resp interface{}) interface{} {
+	t.Helper()
+
+	field := reflect.ValueOf(resp).Elem().FieldByName("Result")
+	if !field.IsValid() || field.Kind() != reflect.Struct || field.NumField() == 0 {
+		return resp
+	}
+	merged := map[string]interface{}{}
+	for i := 0; i < field.NumField(); i++ {
+		if field.Field(i).Kind() != reflect.Ptr || field.Type().Field(i).Tag.Get("json") != "" {
+			return resp
+		}
+		if !field.Field(i).IsNil() {
+			require.NoError(t, json.Unmarshal(marshalJSON(t, field.Field(i).Interface()), &merged))
+		}
+	}
+	return map[string]interface{}{"result": merged}
+}
+
+// fillEmptyJSON returns a copy of a JSON value without empty strings, zeros and false.
+func fillEmptyJSON(value interface{}) interface{} {
+	switch v := value.(type) {
+	case map[string]interface{}:
+		filled := make(map[string]interface{}, len(v))
+		for key, item := range v {
+			filled[key] = fillEmptyJSON(item)
+		}
+		return filled
+	case []interface{}:
+		filled := make([]interface{}, len(v))
+		for i, item := range v {
+			filled[i] = fillEmptyJSON(item)
+		}
+		return filled
+	case string:
+		if v == "" {
+			return "1"
+		}
+	case float64:
+		if v == 0 {
+			return float64(1)
+		}
+	case bool:
+		return true
+	}
+	return value
+}
+
+// diffJSON collects the paths of the fields of want that are missing or different in got.
+func diffJSON(path string, want, got interface{}, lost *[]string) {
+	switch w := want.(type) {
+	case map[string]interface{}:
+		g, ok := got.(map[string]interface{})
+		if !ok {
+			if len(w) != 0 {
+				*lost = append(*lost, path)
+			}
+			return
+		}
+		keys := make([]string, 0, len(w))
+		for key := range w {
+			keys = append(keys, key)
+		}
+		sort.Strings(keys)
+		for _, key := range keys {
+			if path == "" && (key == "retCode" || key == "retMsg" || key == "retExtInfo" || key == "time") {
+				continue
+			}
+			item, ok := g[key]
+			if !ok {
+				*lost = append(*lost, strings.TrimPrefix(path+"."+key, "."))
+				continue
+			}
+			diffJSON(strings.TrimPrefix(path+"."+key, "."), w[key], item, lost)
+		}
+	case []interface{}:
+		g, ok := got.([]interface{})
+		if !ok || len(g) != len(w) {
+			if len(w) != 0 {
+				*lost = append(*lost, path)
+			}
+			return
+		}
+		for i := range w {
+			diffJSON(path, w[i], g[i], lost)
+		}
+	case nil:
+	default:
+		if !reflect.DeepEqual(want, got) {
+			*lost = append(*lost, fmt.Sprintf("%s (%v, got %v)", path, want, got))
+		}
+	}
+}
+
+func removeIgnored(paths, ignore []string) (rest []string) {
+	seen := map[string]bool{}
+	for _, path := range ignore {
+		seen[path] = true
+	}
+	for _, path := range paths {
+		if !seen[path] {
+			seen[path] = true
+			rest = append(rest, path)
+		}
+	}
+	return rest
+}
+
+func marshalJSON(t *testing.T, value interface{}) []byte {
+	t.Helper()
+	body, err := json.Marshal(value)
+	require.NoError(t, err)
+	return body
+}

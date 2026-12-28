@@ -65,10 +65,11 @@ func (k *V5WebsocketPublicOrderBookParamKey) Topic() string {
 
 // V5WebsocketPublicOrderBookResponse :
 type V5WebsocketPublicOrderBookResponse struct {
-	Topic     string                         `json:"topic"`
-	Type      string                         `json:"type"`
-	TimeStamp int64                          `json:"ts"`
-	Data      V5WebsocketPublicOrderBookData `json:"data"`
+	Topic                   string                         `json:"topic"`
+	Type                    string                         `json:"type"`
+	TimeStamp               int64                          `json:"ts"`
+	Data                    V5WebsocketPublicOrderBookData `json:"data"`
+	MatchingEngineTimestamp int64                          `json:"cts"` // The timestamp (ms) from the matching engine when this orderbook data is produced
 }
 
 // V5WebsocketPublicOrderBookData :

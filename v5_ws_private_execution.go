@@ -61,34 +61,39 @@ type V5WebsocketPrivateExecutionResponse struct {
 
 // V5WebsocketPrivateExecutionData :
 type V5WebsocketPrivateExecutionData struct {
-	Category        CategoryV5 `json:"category"`
-	Symbol          SymbolV5   `json:"symbol"`
-	ExecFee         string     `json:"execFee"`
-	ExecID          string     `json:"execId"`
-	ExecPrice       string     `json:"execPrice"`
-	ExecQty         string     `json:"execQty"`
-	ExecType        ExecTypeV5 `json:"execType"`
-	ExecValue       string     `json:"execValue"`
-	IsMaker         bool       `json:"isMaker"`
-	FeeRate         string     `json:"feeRate"`
-	TradeIv         string     `json:"tradeIv"`
-	MarkIv          string     `json:"markIv"`
-	BlockTradeID    string     `json:"blockTradeId"`
-	MarkPrice       string     `json:"markPrice"`
-	IndexPrice      string     `json:"indexPrice"`
-	UnderlyingPrice string     `json:"underlyingPrice"`
-	LeavesQty       string     `json:"leavesQty"`
-	OrderID         string     `json:"orderId"`
-	OrderLinkID     string     `json:"orderLinkId"`
-	OrderPrice      string     `json:"orderPrice"`
-	OrderQty        string     `json:"orderQty"`
-	OrderType       OrderType  `json:"orderType"`
-	StopOrderType   OrderType  `json:"stopOrderType"`
-	Side            Side       `json:"side"`
-	ExecTime        string     `json:"execTime"`
-	IsLeverage      string     `json:"isLeverage"`
-	ClosedSize      string     `json:"closedSize"`
-	CrossSequence   int64      `json:"seq"`
+	Category        CategoryV5   `json:"category"`
+	Symbol          SymbolV5     `json:"symbol"`
+	ExecFee         string       `json:"execFee"`
+	ExecID          string       `json:"execId"`
+	ExecPrice       string       `json:"execPrice"`
+	ExecQty         string       `json:"execQty"`
+	ExecType        ExecTypeV5   `json:"execType"`
+	ExecValue       string       `json:"execValue"`
+	IsMaker         bool         `json:"isMaker"`
+	FeeRate         string       `json:"feeRate"`
+	TradeIv         string       `json:"tradeIv"`
+	MarkIv          string       `json:"markIv"`
+	BlockTradeID    string       `json:"blockTradeId"`
+	MarkPrice       string       `json:"markPrice"`
+	IndexPrice      string       `json:"indexPrice"`
+	UnderlyingPrice string       `json:"underlyingPrice"`
+	LeavesQty       string       `json:"leavesQty"`
+	OrderID         string       `json:"orderId"`
+	OrderLinkID     string       `json:"orderLinkId"`
+	OrderPrice      string       `json:"orderPrice"`
+	OrderQty        string       `json:"orderQty"`
+	OrderType       OrderType    `json:"orderType"`
+	StopOrderType   string       `json:"stopOrderType"`
+	Side            Side         `json:"side"`
+	ExecTime        string       `json:"execTime"`
+	IsLeverage      string       `json:"isLeverage"`
+	ClosedSize      string       `json:"closedSize"`
+	CrossSequence   int64        `json:"seq"`
+	CreateType      CreateTypeV5 `json:"createType"`
+	ExecPnl         string       `json:"execPnl"`
+	ExtraFees       V5ExtraFees  `json:"extraFees"`
+	FeeCurrency     string       `json:"feeCurrency"`
+	MarketUnit      MarketUnit   `json:"marketUnit"`
 }
 
 // Key :

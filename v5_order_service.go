@@ -56,6 +56,9 @@ type V5CreateOrderParam struct {
 	MarketUnit            *MarketUnit            `json:"marketUnit,omitempty"`            // The unit for qty when create Spot market orders for UTA account.
 	SlippageToleranceType *SlippageToleranceType `json:"slippageToleranceType,omitempty"` // Slippage tolerance type for market order, TickSize or Percent
 	SlippageTolerance     *string                `json:"slippageTolerance,omitempty"`     // Slippage tolerance value
+	BboSideType           *BboSideTypeV5         `json:"bboSideType,omitempty"`           // linear and inverse only
+	BboLevel              *string                `json:"bboLevel,omitempty"`              // 1 to 5, linear and inverse only
+	RpiTakerAccess        *bool                  `json:"rpiTakerAccess,omitempty"`        // Whether the order may match RPI quotes. For market orders and for limit orders with IOC or FOK
 }
 
 // V5CreateOrderResponse :
@@ -102,6 +105,9 @@ type V5AmendOrderParam struct {
 	TpTriggerBy  *TriggerBy `json:"tpTriggerBy,omitempty"`
 	SlTriggerBy  *TriggerBy `json:"slTriggerBy,omitempty"`
 	TriggerBy    *TriggerBy `json:"triggerBy,omitempty"`
+	TpSlMode     *TpSlMode  `json:"tpslMode,omitempty"`
+	TpLimitPrice *string    `json:"tpLimitPrice,omitempty"`
+	SlLimitPrice *string    `json:"slLimitPrice,omitempty"`
 }
 
 func (p V5AmendOrderParam) validate() error {
@@ -215,6 +221,7 @@ type V5GetHistoryOrdersParam struct {
 
 	Symbol      *SymbolV5    `url:"symbol,omitempty"`
 	BaseCoin    *Coin        `url:"baseCoin,omitempty"`
+	SettleCoin  *Coin        `url:"settleCoin,omitempty"`
 	OrderID     *string      `url:"orderId,omitempty"`
 	OrderLinkID *string      `url:"orderLinkId,omitempty"`
 	OrderFilter *OrderFilter `url:"orderFilter,omitempty"` // If not passed, Order by default
@@ -286,6 +293,24 @@ type V5GetOrder struct {
 	TriggerBy             TriggerBy             `json:"triggerBy"`
 	SlippageToleranceType SlippageToleranceType `json:"slippageToleranceType"`
 	SlippageTolerance     string                `json:"slippageTolerance"`
+	ParentOrderLinkID     string                `json:"parentOrderLinkId"`
+	BlockTradeID          string                `json:"blockTradeId"`
+	IsPLP                 bool                  `json:"isPLP"`
+	CreateType            CreateTypeV5          `json:"createType"`
+	MarketUnit            MarketUnit            `json:"marketUnit"`
+	TpSlMode              TpSlMode              `json:"tpslMode"`
+	OcoTriggerBy          string                `json:"ocoTriggerBy"`
+	TpLimitPrice          string                `json:"tpLimitPrice"`
+	SlLimitPrice          string                `json:"slLimitPrice"`
+	BasePrice             string                `json:"basePrice"`
+	PlaceType             string                `json:"placeType"`
+	SmpType               SmpTypeV5             `json:"smpType"`
+	SmpGroup              string                `json:"smpGroup"`
+	SmpOrderID            string                `json:"smpOrderId"`
+	CumFeeDetail          V5CumFeeDetail        `json:"cumFeeDetail"`
+	ExtraFees             string                `json:"extraFees,omitempty"`      // Order history only
+	RpiTakerAccess        bool                  `json:"rpiTakerAccess,omitempty"` // Order history only
+	RpiMatchedQty         string                `json:"rpiMatchedQty,omitempty"`  // Order history only
 }
 
 // GetOpenOrders :
