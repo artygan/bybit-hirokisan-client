@@ -40,6 +40,7 @@ func TestV5WebsocketTrade_Login(t *testing.T) {
 		require.NoError(t, svc.Login())
 
 		err := svc.Run()
+
 		var errResp *ErrorResponse
 		require.ErrorAs(t, err, &errResp)
 		assert.Equal(t, 10004, errResp.RetCode)

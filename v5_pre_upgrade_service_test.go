@@ -71,6 +71,7 @@ func TestV5PreUpgrade_GetOrderHistory(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -130,6 +131,7 @@ func TestV5PreUpgrade_GetExecutionList(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -179,6 +181,7 @@ func TestV5PreUpgrade_GetClosedPnL(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -228,6 +231,7 @@ func TestV5PreUpgrade_GetTransactionLog(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -267,6 +271,7 @@ func TestV5PreUpgrade_GetDeliveryRecord(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -307,6 +312,7 @@ func TestV5PreUpgrade_GetSettlementRecord(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)

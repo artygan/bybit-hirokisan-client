@@ -73,19 +73,24 @@ func (p V5CreateInternalTransferParam) validate() error {
 	if _, err := uuid.Parse(p.TransferID); err != nil {
 		return fmt.Errorf("%w: transferId must be a valid UUID", err)
 	}
+
 	amount, err := strconv.ParseFloat(p.Amount, 64)
 	if err != nil {
 		return fmt.Errorf("%w: parse amount", err)
 	}
+
 	if amount <= 0 {
 		return errors.New("amount must be positive")
 	}
+
 	if p.Coin == "" || p.FromAccountType == "" || p.ToAccountType == "" {
 		return errors.New("coin, fromAccountType and toAccountType needed")
 	}
+
 	if p.FromAccountType == p.ToAccountType {
 		return errors.New("toAccountType and fromAccountType must differ")
 	}
+
 	return nil
 }
 
@@ -188,16 +193,20 @@ func (p V5CreateUniversalTransferParam) validate() error {
 	if _, err := uuid.Parse(p.TransferID); err != nil {
 		return fmt.Errorf("%w: transferId must be a valid UUID", err)
 	}
+
 	amount, err := strconv.ParseFloat(p.Amount, 64)
 	if err != nil {
 		return fmt.Errorf("%w: parse amount", err)
 	}
+
 	if amount <= 0 {
 		return errors.New("amount must be positive")
 	}
+
 	if p.Coin == "" || p.FromAccountType == "" || p.ToAccountType == "" {
 		return errors.New("coin, fromAccountType and toAccountType needed")
 	}
+
 	return nil
 }
 
@@ -692,6 +701,7 @@ func (s *V5AssetService) GetAllCoinsBalance(param V5GetAllCoinsBalanceParam) (*V
 		for _, coin := range param.Coins {
 			coinsToQuery = append(coinsToQuery, string(coin))
 		}
+
 		queryString.Set("coin", strings.Join(coinsToQuery, ","))
 	}
 
@@ -731,6 +741,7 @@ func (p V5WithdrawParam) validate() error {
 	if p.AccountType == "" {
 		return errors.New("accountType is required")
 	}
+
 	return nil
 }
 
@@ -783,10 +794,12 @@ func (r *V5SubmitDepositOriginatorInfoResult) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, &result); err != nil {
 		return err
 	}
+
 	r.TravelRuleStatus = result.SnakeCase
 	if r.TravelRuleStatus == nil {
 		r.TravelRuleStatus = result.CamelCase
 	}
+
 	return nil
 }
 
@@ -1122,6 +1135,7 @@ func (p V5GetFundingAccountHistoryParam) validate() error {
 	if (p.CreateTimeFrom == nil) != (p.CreateTimeTo == nil) {
 		return errors.New("createTimeFrom and createTimeTo must be passed together")
 	}
+
 	return nil
 }
 
@@ -1339,11 +1353,14 @@ func (c *V5SubDepositAddressChains) UnmarshalJSON(data []byte) error {
 	if !bytes.HasPrefix(bytes.TrimSpace(data), []byte("{")) {
 		return json.Unmarshal(data, (*[]V5GetMasterDepositAddressChain)(c))
 	}
+
 	var chain V5GetMasterDepositAddressChain
 	if err := json.Unmarshal(data, &chain); err != nil {
 		return err
 	}
+
 	*c = V5SubDepositAddressChains{chain}
+
 	return nil
 }
 
@@ -1381,6 +1398,7 @@ func (p V5GetAccountCoinBalanceParam) validate() error {
 	if p.WithLTVTransferSafeAmount != nil && *p.WithLTVTransferSafeAmount == 1 && p.ToAccountType == nil {
 		return errors.New("toAccountType is required with withLtvTransferSafeAmount")
 	}
+
 	return nil
 }
 

@@ -22,6 +22,7 @@ func TestWebsocketServer(t *testing.T) {
 		}
 		bytesBody, err := json.Marshal(respBody)
 		require.NoError(t, err)
+
 		server, teardown := NewWebsocketServer(WithWebsocketHandlerOption(path, bytesBody))
 		defer teardown()
 
@@ -36,6 +37,7 @@ func TestWebsocketServer(t *testing.T) {
 	})
 	t.Run("path not exist", func(t *testing.T) {
 		path := "/test"
+
 		server, teardown := NewWebsocketServer()
 		defer teardown()
 
@@ -61,6 +63,7 @@ func TestWebsocketServerWithCustomDialer(t *testing.T) {
 		}
 		bytesBody, err := json.Marshal(respBody)
 		require.NoError(t, err)
+
 		server, teardown := NewWebsocketServer(WithWebsocketHandlerOption(path, bytesBody))
 		defer teardown()
 
@@ -76,6 +79,7 @@ func TestWebsocketServerWithCustomDialer(t *testing.T) {
 
 	t.Run("custom dialer failure", func(t *testing.T) {
 		path := "/custom"
+
 		server, teardown := NewWebsocketServer()
 		defer teardown()
 

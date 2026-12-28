@@ -17,6 +17,7 @@ func v5TopicFilter(topic string, name string) string {
 	if !strings.HasPrefix(topic, name+".") {
 		return ""
 	}
+
 	return strings.TrimPrefix(topic, name+".")
 }
 
@@ -35,22 +36,27 @@ func parseV5WebsocketCommandResponse(respBody []byte) error {
 	if err := json.Unmarshal(respBody, &resp); err != nil {
 		return err
 	}
+
 	op := resp.Op
 	if op == "" {
 		op = "request"
 	}
+
 	var data struct {
 		FailTopics []string `json:"failTopics"`
 	}
+
 	_ = json.Unmarshal(resp.Data, &data)
 
 	reason := resp.RetMsg
 	if len(data.FailTopics) != 0 {
 		reason = strings.TrimSpace(strings.Join(data.FailTopics, ", ") + " " + reason)
 	}
+
 	if len(data.FailTopics) != 0 || (resp.Success != nil && !*resp.Success) {
 		return fmt.Errorf("%s failed: %s", op, reason)
 	}
+
 	return nil
 }
 
@@ -77,16 +83,20 @@ func subscribeV5Topic[K comparable, R any](
 	if _, exist := funcs[key]; exist {
 		return nil, ErrAlreadyRegistered
 	}
+
 	funcs[key] = f
 	if err := send("subscribe", topic); err != nil {
 		delete(funcs, key)
 		return nil, err
 	}
+
 	return func() error {
 		if err := send("unsubscribe", topic); err != nil {
 			return err
 		}
+
 		delete(funcs, key)
+
 		return nil
 	}, nil
 }
@@ -97,5 +107,6 @@ func callV5TopicFunc[K comparable, R any](funcs map[K]func(R) error, key K, resp
 	if !exist {
 		return ErrFuncNotFound
 	}
+
 	return f(resp)
 }

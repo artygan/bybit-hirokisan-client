@@ -15,6 +15,7 @@ func NewWebsocketServer(opts ...func(*http.ServeMux)) (*httptest.Server, func())
 	for _, opt := range opts {
 		opt(mux)
 	}
+
 	ts := httptest.NewServer(mux)
 	ts.URL = makeWsProtocol(ts.URL)
 
@@ -36,12 +37,14 @@ func WithWebsocketHandlerOption(
 				return
 			}
 			defer c.Close()
+
 			for {
 				mt, _, err := c.ReadMessage()
 				if err != nil {
 					log.Println("read:", err)
 					break
 				}
+
 				if err := c.WriteMessage(mt, respBody); err != nil {
 					log.Println("write:", err)
 					break
@@ -55,8 +58,10 @@ func makeWsProtocol(u string) string {
 	if after, ok := strings.CutPrefix(u, "https"); ok {
 		return "wss" + after
 	}
+
 	if after, ok := strings.CutPrefix(u, "http"); ok {
 		return "ws" + after
 	}
+
 	return u
 }

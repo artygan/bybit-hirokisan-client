@@ -22,6 +22,7 @@ func checkV5ResponseBody(body []byte) error {
 		if err := json.Unmarshal(body, rateLimitError); err != nil {
 			return err
 		}
+
 		return rateLimitError
 
 	case commonResponse.RetCode != 0:

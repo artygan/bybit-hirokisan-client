@@ -144,6 +144,7 @@ func (p V5APIKeyPermissionsParam) MarshalJSON() ([]byte, error) {
 			delete(permissions, name)
 		}
 	}
+
 	return json.Marshal(permissions)
 }
 
@@ -678,6 +679,7 @@ func (p V5SignAgreementParam) validate() error {
 	if p.Category == nil && p.CategoryV2 == nil {
 		return errors.New("category or categoryV2 is required")
 	}
+
 	return nil
 }
 

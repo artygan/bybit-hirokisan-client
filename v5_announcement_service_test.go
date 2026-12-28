@@ -49,6 +49,7 @@ func TestV5Announcement_GetAnnouncements(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)

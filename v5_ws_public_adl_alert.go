@@ -58,10 +58,12 @@ func (d *V5WebsocketPublicAdlAlertData) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, &parsedData); err != nil {
 		return err
 	}
+
 	number := func(raw json.RawMessage) string {
 		if string(raw) == "null" {
 			return ""
 		}
+
 		return strings.Trim(string(raw), `"`)
 	}
 	*d = V5WebsocketPublicAdlAlertData{
@@ -74,6 +76,7 @@ func (d *V5WebsocketPublicAdlAlertData) UnmarshalJSON(data []byte) error {
 		AdlTriggerThreshold: number(parsedData.AdlTriggerThreshold),
 		AdlStopRatio:        number(parsedData.AdlStopRatio),
 	}
+
 	return nil
 }
 

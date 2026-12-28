@@ -16,7 +16,9 @@ func TestV5_NilResponseWithError(t *testing.T) {
 	defer server.Close()
 
 	const transferID = "42c0cfb0-6bca-c242-bc76-4e6df6cbab16"
+
 	svc := NewTestClient().WithBaseURL(server.URL).WithAuth("test", "test").V5()
+
 	for name, call := range map[string]func() (any, error){
 		"CreateInternalTransfer": func() (any, error) {
 			return svc.Asset().CreateInternalTransfer(V5CreateInternalTransferParam{
@@ -122,6 +124,7 @@ func testRegistrationErrors[K comparable, R any](
 	t.Helper()
 
 	var key K
+
 	_, err := retrieve(key)
 	require.ErrorIs(t, err, ErrFuncNotFound)
 

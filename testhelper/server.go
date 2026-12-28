@@ -11,7 +11,9 @@ func NewServer(opts ...func(*http.ServeMux)) (*httptest.Server, func()) {
 	for _, opt := range opts {
 		opt(mux)
 	}
+
 	ts := httptest.NewServer(mux)
+
 	return ts, ts.Close
 }
 
@@ -24,6 +26,7 @@ func WithHandlerOption(
 	return func(mux *http.ServeMux) {
 		mux.HandleFunc(path, func(w http.ResponseWriter, r *http.Request) {
 			w.Header().Set("Content-Type", "application/json")
+
 			if r.Method == method {
 				w.WriteHeader(status)
 				_, _ = w.Write(respBody)

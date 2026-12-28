@@ -40,7 +40,9 @@ func TestClient_WithContext(t *testing.T) {
 		for name, request := range requests {
 			require.NoError(t, request(withContext), name)
 		}
+
 		cancel()
+
 		for name, request := range requests {
 			require.ErrorIs(t, request(withContext), context.Canceled, name)
 			require.NoError(t, request(client), "%s: the original client must not change", name)
@@ -49,6 +51,7 @@ func TestClient_WithContext(t *testing.T) {
 
 	t.Run("deadline of a request in progress", func(t *testing.T) {
 		release := make(chan struct{})
+
 		server := httptest.NewServer(http.HandlerFunc(func(http.ResponseWriter, *http.Request) {
 			<-release
 		}))
@@ -56,6 +59,7 @@ func TestClient_WithContext(t *testing.T) {
 		defer close(release)
 
 		client := NewClient().WithBaseURL(server.URL).WithAuth("key", "secret")
+
 		for name, request := range requests {
 			ctx, cancel := context.WithTimeout(t.Context(), 50*time.Millisecond)
 			require.ErrorIs(t, request(client.WithContext(ctx)), context.DeadlineExceeded, name)

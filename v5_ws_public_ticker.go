@@ -29,6 +29,7 @@ func (s *V5WebsocketPublicService) subscribeTickers(
 	f func(V5WebsocketPublicTickerResponse) error,
 ) (func() error, error) {
 	var args []any
+
 	for _, key := range keys {
 		if err := s.addParamTickerFunc(key, f); err != nil {
 			return nil, err
@@ -44,13 +45,16 @@ func (s *V5WebsocketPublicService) subscribeTickers(
 		Op:   "subscribe",
 		Args: args,
 	}
+
 	buf, err := json.Marshal(param)
 	if err != nil {
 		return nil, err
 	}
+
 	if err := s.writeMessage(websocket.TextMessage, buf); err != nil {
 		return nil, err
 	}
+
 	return func() error {
 		param := struct {
 			Op   string `json:"op"`
@@ -59,10 +63,12 @@ func (s *V5WebsocketPublicService) subscribeTickers(
 			Op:   "unsubscribe",
 			Args: args,
 		}
+
 		buf, err := json.Marshal(param)
 		if err != nil {
 			return err
 		}
+
 		if err := s.writeMessage(websocket.TextMessage, buf); err != nil {
 			return err
 		}
@@ -70,6 +76,7 @@ func (s *V5WebsocketPublicService) subscribeTickers(
 		for _, key := range keys {
 			s.removeParamTickerFunc(key)
 		}
+
 		return nil
 	}, nil
 }
@@ -184,6 +191,7 @@ type V5WebsocketPublicTickerSpotResult struct {
 // Key :
 func (r *V5WebsocketPublicTickerResponse) Key() V5WebsocketPublicTickerParamKey {
 	topic := r.Topic
+
 	arr := strings.Split(topic, ".")
 	if arr[0] != V5WebsocketPublicTopicTicker.String() || len(arr) != 2 {
 		return V5WebsocketPublicTickerParamKey{}
@@ -199,7 +207,9 @@ func (s *V5WebsocketPublicService) addParamTickerFunc(key V5WebsocketPublicTicke
 	if _, exist := s.paramTickerMap[key]; exist {
 		return ErrAlreadyRegistered
 	}
+
 	s.paramTickerMap[key] = f
+
 	return nil
 }
 
@@ -214,5 +224,6 @@ func (s *V5WebsocketPublicService) retrieveTickerFunc(key V5WebsocketPublicTicke
 	if !exist {
 		return nil, ErrFuncNotFound
 	}
+
 	return f, nil
 }

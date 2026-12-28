@@ -101,6 +101,7 @@ func (c *Client) requestContext() context.Context {
 	if c.ctx == nil {
 		return context.Background()
 	}
+
 	return c.ctx
 }
 
@@ -146,7 +147,9 @@ func (c *Client) WithAuthRSA(key string, privateKeyPEM string) *Client {
 		if err != nil {
 			panic(fmt.Sprintf("failed to parse private key: %v", err))
 		}
+
 		var ok bool
+
 		privateKey, ok = parsedKey.(*rsa.PrivateKey)
 		if !ok {
 			panic("not an RSA private key")
@@ -176,9 +179,11 @@ func (c *Client) Request(req *http.Request, dst any) (err error) {
 	c.debugf("request: %v", req)
 	resp, err := c.httpClient.Do(req)
 	c.debugf("response: %v", resp)
+
 	if err != nil {
 		return err
 	}
+
 	c.debugf("response status code: %v", resp.StatusCode)
 	defer func() {
 		cerr := resp.Body.Close()
@@ -203,6 +208,7 @@ func (c *Client) Request(req *http.Request, dst any) (err error) {
 		}
 
 		c.debugf("response body: %v", string(body))
+
 		return nil
 	case resp.StatusCode == http.StatusBadRequest:
 		return fmt.Errorf("%w: Need to send the request with GET / POST (must be capitalized)%s", ErrBadRequest, readErrorBody(resp.Body))
@@ -226,9 +232,11 @@ func readErrorBody(r io.Reader) string {
 	if err != nil {
 		return fmt.Sprintf(", failed to read response body: %v", err)
 	}
+
 	if len(body) == 0 {
 		return ""
 	}
+
 	return fmt.Sprintf(", response body: %s", body)
 }
 
@@ -237,6 +245,7 @@ func (c *Client) hasAuth() bool {
 	if c.useRSA {
 		return c.key != "" && c.privateKey != nil
 	}
+
 	return c.key != "" && c.secret != ""
 }
 
@@ -250,6 +259,7 @@ func getV5Signature(
 	val = val + queryString
 	h := hmac.New(sha256.New, []byte(secret))
 	h.Write([]byte(val))
+
 	return hex.EncodeToString(h.Sum(nil))
 }
 
@@ -287,6 +297,7 @@ func getV5SignatureForBody(
 	val = val + string(body)
 	h := hmac.New(sha256.New, []byte(secret))
 	h.Write([]byte(val))
+
 	return hex.EncodeToString(h.Sum(nil))
 }
 
@@ -319,6 +330,7 @@ func (c *Client) getPublicly(path string, query url.Values, dst any) error {
 	if err != nil {
 		return err
 	}
+
 	u.Path = path
 	u.RawQuery = query.Encode()
 
@@ -343,11 +355,14 @@ func (c *Client) getV5Privately(path string, query url.Values, dst any) error {
 	if err != nil {
 		return err
 	}
+
 	u.Path = path
 	u.RawQuery = query.Encode()
 
 	timestamp := c.getTimestamp()
+
 	var sign string
+
 	if c.useRSA {
 		// For RSA signatures, use recv_window (default 5000ms)
 		recvWindow := "5000"
@@ -360,9 +375,11 @@ func (c *Client) getV5Privately(path string, query url.Values, dst any) error {
 	if err != nil {
 		return err
 	}
+
 	req.Header.Set("X-BAPI-API-KEY", c.key)
 	req.Header.Set("X-BAPI-TIMESTAMP", strconv.FormatInt(timestamp, 10))
 	req.Header.Set("X-BAPI-SIGN", sign)
+
 	if c.useRSA {
 		req.Header.Set("X-BAPI-SIGN-TYPE", "2")
 		req.Header.Set("X-BAPI-RECV-WINDOW", "5000")
@@ -384,10 +401,13 @@ func (c *Client) postV5JSON(path string, body []byte, dst any) error {
 	if err != nil {
 		return err
 	}
+
 	u.Path = path
 
 	timestamp := c.getTimestamp()
+
 	var sign string
+
 	if c.useRSA {
 		// For RSA signatures, use recv_window (default 5000ms)
 		recvWindow := "5000"
@@ -400,14 +420,17 @@ func (c *Client) postV5JSON(path string, body []byte, dst any) error {
 	if err != nil {
 		return err
 	}
+
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("X-BAPI-API-KEY", c.key)
 	req.Header.Set("X-BAPI-TIMESTAMP", strconv.FormatInt(timestamp, 10))
 	req.Header.Set("X-BAPI-SIGN", sign)
+
 	if c.useRSA {
 		req.Header.Set("X-BAPI-SIGN-TYPE", "2")
 		req.Header.Set("X-BAPI-RECV-WINDOW", "5000")
 	}
+
 	if c.referer != "" {
 		req.Header.Set("X-Referer", c.referer)
 	}
@@ -433,6 +456,7 @@ func (c *Client) updateSyncTimeDelta(
 	}
 
 	c.syncTimeDeltaNanoSeconds = localTimestampNanoseconds - remoteServerTimeNS
+
 	return nil
 }
 

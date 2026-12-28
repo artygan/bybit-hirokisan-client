@@ -82,5 +82,6 @@ func (r *V5WebsocketPrivateExecutionResponse) category() CategoryV5 {
 	if len(r.Data) == 0 {
 		return ""
 	}
+
 	return r.Data[0].Category
 }

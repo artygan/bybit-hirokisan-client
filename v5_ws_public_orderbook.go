@@ -18,6 +18,7 @@ func (s *V5WebsocketPublicService) SubscribeOrderBook(
 	if err := s.addParamOrderBookFunc(key, f); err != nil {
 		return nil, err
 	}
+
 	param := struct {
 		Op   string `json:"op"`
 		Args []any  `json:"args"`
@@ -25,13 +26,16 @@ func (s *V5WebsocketPublicService) SubscribeOrderBook(
 		Op:   "subscribe",
 		Args: []any{key.Topic()},
 	}
+
 	buf, err := json.Marshal(param)
 	if err != nil {
 		return nil, err
 	}
+
 	if err := s.writeMessage(websocket.TextMessage, buf); err != nil {
 		return nil, err
 	}
+
 	return func() error {
 		param := struct {
 			Op   string `json:"op"`
@@ -40,14 +44,18 @@ func (s *V5WebsocketPublicService) SubscribeOrderBook(
 			Op:   "unsubscribe",
 			Args: []any{key.Topic()},
 		}
+
 		buf, err := json.Marshal(param)
 		if err != nil {
 			return err
 		}
+
 		if err := s.writeMessage(websocket.TextMessage, buf); err != nil {
 			return err
 		}
+
 		s.removeParamOrderBookFunc(key)
+
 		return nil
 	}, nil
 }
@@ -93,15 +101,19 @@ func (b *V5WebsocketPublicOrderBookBids) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, &parsedData); err != nil {
 		return err
 	}
+
 	items := make(V5WebsocketPublicOrderBookBids, len(parsedData))
 	for i, item := range parsedData {
 		if len(item) != 2 {
 			return errors.New("so far len(item) must be 2, please check it on documents")
 		}
+
 		items[i].Price = item[0]
 		items[i].Size = item[1]
 	}
+
 	*b = items
+
 	return nil
 }
 
@@ -117,30 +129,38 @@ func (b *V5WebsocketPublicOrderBookAsks) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, &parsedData); err != nil {
 		return err
 	}
+
 	items := make(V5WebsocketPublicOrderBookAsks, len(parsedData))
 	for i, item := range parsedData {
 		if len(item) != 2 {
 			return errors.New("so far len(item) must be 2, please check it on documents")
 		}
+
 		items[i].Price = item[0]
 		items[i].Size = item[1]
 	}
+
 	*b = items
+
 	return nil
 }
 
 // Key :
 func (r *V5WebsocketPublicOrderBookResponse) Key() V5WebsocketPublicOrderBookParamKey {
 	topic := r.Topic
+
 	arr := strings.Split(topic, ".")
 	if arr[0] != V5WebsocketPublicTopicOrderBook.String() || len(arr) != 3 {
 		return V5WebsocketPublicOrderBookParamKey{}
 	}
+
 	depth, err := strconv.Atoi(arr[1])
 	if err != nil {
 		return V5WebsocketPublicOrderBookParamKey{}
 	}
+
 	symbol := SymbolV5(arr[2])
+
 	return V5WebsocketPublicOrderBookParamKey{
 		Depth:  depth,
 		Symbol: symbol,
@@ -152,7 +172,9 @@ func (s *V5WebsocketPublicService) addParamOrderBookFunc(key V5WebsocketPublicOr
 	if _, exist := s.paramOrderBookMap[key]; exist {
 		return ErrAlreadyRegistered
 	}
+
 	s.paramOrderBookMap[key] = f
+
 	return nil
 }
 
@@ -167,5 +189,6 @@ func (s *V5WebsocketPublicService) retrieveOrderBookFunc(key V5WebsocketPublicOr
 	if !exist {
 		return nil, ErrFuncNotFound
 	}
+
 	return f, nil
 }

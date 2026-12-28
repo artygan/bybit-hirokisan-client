@@ -118,17 +118,20 @@ func (s *V5AccountService) GetWalletBalance(at AccountTypeV5, coins []Coin) (*V5
 	default:
 		return nil, errors.New("wrong account type")
 	}
+
 	var (
 		res   V5GetWalletBalanceResponse
 		query = make(url.Values)
 	)
 
 	query.Add("accountType", string(at))
+
 	if len(coins) > 0 {
 		var coinsStr []string
 		for _, c := range coins {
 			coinsStr = append(coinsStr, string(c))
 		}
+
 		query.Add("coin", strings.Join(coinsStr, ","))
 	}
 
@@ -683,10 +686,12 @@ func (p V5RepayParam) validate() error {
 		if p.Amount != nil {
 			return errors.New("amount needs coin")
 		}
+
 		if p.RepaymentType == nil || *p.RepaymentType != RepaymentTypeV5All {
 			return errors.New("repaymentType must be ALL when coin is not given")
 		}
 	}
+
 	return nil
 }
 
@@ -1169,6 +1174,7 @@ func (r *V5GetAccountInstrumentsInfoResult) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, &categoryJudge); err != nil {
 		return err
 	}
+
 	switch categoryJudge.Category {
 	case CategoryV5Linear, CategoryV5Inverse:
 		return json.Unmarshal(data, &r.LinearInverse)

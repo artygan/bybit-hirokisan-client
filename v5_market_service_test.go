@@ -126,6 +126,7 @@ func TestV5Market_GetMarkPriceKline_Category(t *testing.T) {
 				assert.Error(t, err)
 				return
 			}
+
 			assert.NoError(t, err)
 		})
 	}
@@ -1070,6 +1071,7 @@ func TestV5Market_GetServerTime(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -1108,6 +1110,7 @@ func TestV5Market_GetNewDeliveryPrice(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -1154,6 +1157,7 @@ func TestV5Market_GetLongShortRatio(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -1193,6 +1197,7 @@ func TestV5Market_GetAdlAlert(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -1248,6 +1253,7 @@ func TestV5Market_GetCorporateAction(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -1350,6 +1356,7 @@ func TestV5Market_GetFeeGroupInfo(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -1397,6 +1404,7 @@ func TestV5Market_GetIndexPriceComponents(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -1441,6 +1449,7 @@ func TestV5Market_GetInstrumentSummary(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -1487,6 +1496,7 @@ func TestV5Market_GetOptionBaseCoins(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -1518,6 +1528,7 @@ func TestV5Market_GetOrderPriceLimit(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)

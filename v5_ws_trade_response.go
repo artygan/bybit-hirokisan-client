@@ -36,18 +36,23 @@ func (r *V5WebsocketTradeResponse) Err() error {
 	if r.RetCode != 0 {
 		return &ErrorResponse{RetCode: r.RetCode, RetMsg: r.RetMsg}
 	}
+
 	var errs []error
+
 	for n, status := range r.RetExtInfo.List {
 		err := status.Err()
 		if err == nil {
 			continue
 		}
+
 		name := fmt.Sprintf("order %d", n)
 		if n < len(r.Data.List) && r.Data.List[n].OrderLinkID != "" {
 			name += fmt.Sprintf(" (orderLinkId %s)", r.Data.List[n].OrderLinkID)
 		}
+
 		errs = append(errs, fmt.Errorf("%s: %w", name, err))
 	}
+
 	return errors.Join(errs...)
 }
 
@@ -65,7 +70,9 @@ func (d *V5WebsocketTradeData) UnmarshalJSON(data []byte) error {
 	if !bytes.HasPrefix(data, []byte("{")) {
 		return nil
 	}
+
 	type plain V5WebsocketTradeData
+
 	return json.Unmarshal(data, (*plain)(d))
 }
 
@@ -83,11 +90,14 @@ func (s *V5WebsocketTradeService) handleResponse(message []byte) error {
 	if err := json.Unmarshal(message, &resp); err != nil {
 		return err
 	}
+
 	if s.responseFunc != nil {
 		return s.responseFunc(resp)
 	}
+
 	if err := resp.Err(); err != nil {
 		s.client.debugf("websocket trade request %s %s is rejected: %s", resp.Op, resp.ReqID, err)
 	}
+
 	return nil
 }

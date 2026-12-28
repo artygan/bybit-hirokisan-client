@@ -66,6 +66,7 @@ func TestV5WebsocketPrivate_Execution(t *testing.T) {
 	require.NoError(t, svc.Subscribe())
 
 	var got *V5WebsocketPrivateExecutionResponse
+
 	_, err = svc.SubscribeExecution(func(response V5WebsocketPrivateExecutionResponse) error {
 		got = &response
 		return nil

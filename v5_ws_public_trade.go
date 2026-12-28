@@ -16,6 +16,7 @@ func (s *V5WebsocketPublicService) SubscribeTrade(
 	if err := s.addParamTradeFunc(key, f); err != nil {
 		return nil, err
 	}
+
 	param := struct {
 		Op   string `json:"op"`
 		Args []any  `json:"args"`
@@ -23,13 +24,16 @@ func (s *V5WebsocketPublicService) SubscribeTrade(
 		Op:   "subscribe",
 		Args: []any{key.Topic()},
 	}
+
 	buf, err := json.Marshal(param)
 	if err != nil {
 		return nil, err
 	}
+
 	if err := s.writeMessage(websocket.TextMessage, buf); err != nil {
 		return nil, err
 	}
+
 	return func() error {
 		param := struct {
 			Op   string `json:"op"`
@@ -38,14 +42,18 @@ func (s *V5WebsocketPublicService) SubscribeTrade(
 			Op:   "unsubscribe",
 			Args: []any{key.Topic()},
 		}
+
 		buf, err := json.Marshal(param)
 		if err != nil {
 			return err
 		}
+
 		if err := s.writeMessage(websocket.TextMessage, buf); err != nil {
 			return err
 		}
+
 		s.removeParamTradeFunc(key)
+
 		return nil
 	}, nil
 }
@@ -90,6 +98,7 @@ type V5WebsocketPublicTradeData struct {
 // Key :
 func (r *V5WebsocketPublicTradeResponse) Key() V5WebsocketPublicTradeParamKey {
 	topic := r.Topic
+
 	arr := strings.Split(topic, ".")
 	if arr[0] != V5WebsocketPublicTopicTrade.String() || len(arr) != 2 {
 		return V5WebsocketPublicTradeParamKey{}
@@ -105,7 +114,9 @@ func (s *V5WebsocketPublicService) addParamTradeFunc(key V5WebsocketPublicTradeP
 	if _, exist := s.paramTradeMap[key]; exist {
 		return ErrAlreadyRegistered
 	}
+
 	s.paramTradeMap[key] = f
+
 	return nil
 }
 
@@ -120,5 +131,6 @@ func (s *V5WebsocketPublicService) retrieveTradeFunc(key V5WebsocketPublicTradeP
 	if !exist {
 		return nil, ErrFuncNotFound
 	}
+
 	return f, nil
 }

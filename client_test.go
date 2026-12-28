@@ -26,6 +26,7 @@ func requestWithBody(t *testing.T, body string) error {
 	require.NoError(t, err)
 
 	var got any
+
 	return bybit.NewTestClient().WithBaseURL(server.URL).Request(req, &got)
 }
 
@@ -59,6 +60,7 @@ func TestClient(t *testing.T) {
 		}
 		bytesBody, err := json.Marshal(respBody)
 		require.NoError(t, err)
+
 		server, teardown := testhelper.NewServer(
 			testhelper.WithHandlerOption(path, method, status, bytesBody),
 		)
@@ -119,11 +121,14 @@ func TestClient_HTTPError(t *testing.T) {
 			require.NoError(t, err)
 
 			var got any
+
 			err = bybit.NewTestClient().WithBaseURL(server.URL).Request(req, &got)
 			require.Error(t, err)
+
 			if tt.want != nil {
 				assert.ErrorIs(t, err, tt.want)
 			}
+
 			assert.Contains(t, err.Error(), "reason from the server")
 		})
 	}

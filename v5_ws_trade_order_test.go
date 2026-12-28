@@ -135,12 +135,14 @@ func TestV5WebsocketTrade_Orders(t *testing.T) {
 			require.NoError(t, err)
 
 			var responses []V5WebsocketTradeResponse
+
 			svc.HandleResponse(func(resp V5WebsocketTradeResponse) error {
 				responses = append(responses, resp)
 				return nil
 			})
 
 			before := time.Now().UnixMilli()
+
 			require.NoError(t, tt.send(svc, WithReqID("test-005")))
 
 			var request struct {
@@ -174,6 +176,7 @@ func TestV5WebsocketTrade_Orders(t *testing.T) {
 				RateLimitResetTimestamp: "1711001595208",
 			}, resp.Header)
 			assert.Equal(t, "cnt5leec0hvan15eukcg-2v", resp.ConnID)
+
 			if tt.data == orderData {
 				assert.Equal(t, V5WebsocketTradeData{OrderID: "a4c1718e-fe53-4659-a118-1f6ecce04ad9", OrderLinkID: "link-1"}, resp.Data)
 			} else {
@@ -196,8 +199,10 @@ func TestV5WebsocketTrade_ClientSettings(t *testing.T) {
 
 	send := func() (reqID string, header map[string]string) {
 		require.NoError(t, svc.CancelOrder([]*V5CancelOrderParam{{Category: CategoryV5Spot, Symbol: SymbolV5BTCUSDT}}))
+
 		var request v5WebsocketTradeRequest
 		require.NoError(t, json.Unmarshal([]byte(capture.next(t)), &request))
+
 		return request.ReqID, request.Header
 	}
 
@@ -206,6 +211,7 @@ func TestV5WebsocketTrade_ClientSettings(t *testing.T) {
 	assert.Equal(t, "1500", header["X-BAPI-RECV-WINDOW"])
 
 	second, _ := send()
+
 	assert.NotEmpty(t, first)
 	assert.NotEqual(t, first, second, "every request has its own ID by default")
 }
@@ -280,7 +286,9 @@ func TestV5WebsocketTrade_Rejected(t *testing.T) {
 
 			t.Run("the function gets the error", func(t *testing.T) {
 				svc := newV5WebsocketTradeTestService(t, tt.respBody)
+
 				var got error
+
 				svc.HandleResponse(func(resp V5WebsocketTradeResponse) error {
 					got = resp.Err()
 					return nil
@@ -288,6 +296,7 @@ func TestV5WebsocketTrade_Rejected(t *testing.T) {
 				send(svc)
 
 				assert.NoError(t, svc.Run(), "a rejected order does not close the connection")
+
 				var errResp *ErrorResponse
 				require.ErrorAs(t, got, &errResp)
 				assert.Equal(t, tt.wantCode, errResp.RetCode)

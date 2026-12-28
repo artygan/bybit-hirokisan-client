@@ -32,10 +32,12 @@ func newV5CaptureServer(t *testing.T, path string, respBody string) (string, *v5
 
 			got.Method = r.Method
 			got.Path = r.URL.Path
+
 			got.Query = map[string]string{}
 			for k := range r.URL.Query() {
 				got.Query[k] = r.URL.Query().Get(k)
 			}
+
 			got.Body = string(body)
 			got.Header = r.Header
 
@@ -79,11 +81,13 @@ func (tt v5EndpointTest) run(t *testing.T) {
 		require.NoError(t, err)
 
 		assert.Equal(t, tt.method, got.Method)
+
 		if tt.method == http.MethodGet {
 			want := tt.wantQuery
 			if want == nil {
 				want = map[string]string{}
 			}
+
 			assert.Equal(t, want, got.Query)
 		} else {
 			assert.JSONEq(t, tt.wantBody, got.Body)

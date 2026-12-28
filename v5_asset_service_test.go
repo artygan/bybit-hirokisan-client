@@ -993,6 +993,7 @@ func TestV5Asset_SubmitDepositOriginatorInfo(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -1056,6 +1057,7 @@ func TestV5Asset_GetAssetOverview(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -1107,6 +1109,7 @@ func TestV5Asset_GetTotalMembersAssets(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -1315,6 +1318,7 @@ func TestV5Asset_GetPortfolioMarginInfo(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -1349,6 +1353,7 @@ func TestV5Asset_GetCoinGreeks(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -1391,6 +1396,7 @@ func TestV5Asset_GetFundingAccountHistory(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -1431,6 +1437,7 @@ func TestV5Asset_GetDeliveryRecord(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -1469,6 +1476,7 @@ func TestV5Asset_GetSettlementRecord(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -1495,6 +1503,7 @@ func TestV5Asset_SetDepositAccount(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -1533,6 +1542,7 @@ func TestV5Asset_GetSubDepositAddress(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -1573,6 +1583,7 @@ func TestV5Asset_GetAccountCoinBalance(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -1604,6 +1615,7 @@ func TestV5Asset_GetSubMemberIDs(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -1634,6 +1646,7 @@ func TestV5Asset_GetTransferableCoins(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -1660,6 +1673,7 @@ func TestV5Asset_CancelWithdrawal(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -1707,6 +1721,7 @@ func TestV5Asset_GetWithdrawalAddresses(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -1739,6 +1754,7 @@ func TestV5Asset_GetVASPs(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -1777,6 +1793,7 @@ func TestV5Asset_GetWithdrawableAmount(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -1847,6 +1864,7 @@ func TestV5Asset_GetConvertCoins(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -1890,6 +1908,7 @@ func TestV5Asset_RequestConvertQuote(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -1917,6 +1936,7 @@ func TestV5Asset_ConfirmConvertQuote(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -1958,6 +1978,7 @@ func TestV5Asset_GetConvertStatus(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -2018,6 +2039,7 @@ func TestV5Asset_GetConvertHistory(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -2055,6 +2077,7 @@ func TestV5Asset_GetCoinExchangeRecords(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -2099,6 +2122,7 @@ func TestV5Asset_GetSmallBalanceCoins(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -2181,6 +2205,7 @@ func TestV5Asset_RequestSmallBalanceQuote(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -2211,6 +2236,7 @@ func TestV5Asset_ConfirmSmallBalanceQuote(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -2289,6 +2315,7 @@ func TestV5Asset_GetSmallBalanceHistory(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)

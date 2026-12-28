@@ -129,6 +129,7 @@ func TestV5WebsocketPrivate_NewTopics(t *testing.T) {
 			require.NoError(t, err)
 
 			var got any
+
 			f := func(resp any) error {
 				got = resp
 				return nil
@@ -141,6 +142,7 @@ func TestV5WebsocketPrivate_NewTopics(t *testing.T) {
 			assert.ErrorIs(t, err, ErrAlreadyRegistered, "the second subscription to the same topic")
 
 			require.NoError(t, svc.Run())
+
 			body, err := json.Marshal(got)
 			require.NoError(t, err)
 			assert.JSONEq(t, tt.message, string(body))
@@ -201,6 +203,7 @@ func TestV5WebsocketPrivate_CategoryTopics(t *testing.T) {
 				require.NoError(t, err)
 
 				var called V5WebsocketPrivateTopic
+
 				_, err = tt.subscribe(svc, tt.category, &called)
 				require.NoError(t, err)
 				assert.JSONEq(t, fmt.Sprintf(`{"op": "subscribe", "args": [%q]}`, categoryTopic), capture.next(t))
@@ -217,6 +220,7 @@ func TestV5WebsocketPrivate_CategoryTopics(t *testing.T) {
 		require.NoError(t, err)
 
 		var general, linear int
+
 		_, err = svc.SubscribeOrder(func(V5WebsocketPrivateOrderResponse) error { general++; return nil })
 		require.NoError(t, err)
 		_, err = svc.SubscribeOrderByCategory(CategoryV5Linear, func(V5WebsocketPrivateOrderResponse) error { linear++; return nil })

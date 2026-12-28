@@ -87,6 +87,7 @@ func (r v5WebsocketTradeAck) err() error {
 	if r.RetCode == 0 {
 		return nil
 	}
+
 	return &ErrorResponse{RetCode: r.RetCode, RetMsg: r.RetMsg}
 }
 
@@ -96,9 +97,11 @@ func (s *V5WebsocketTradeService) Login() error {
 	if err != nil {
 		return err
 	}
+
 	if err := s.writeMessage(websocket.TextMessage, param); err != nil {
 		return err
 	}
+
 	return nil
 }
 
@@ -121,7 +124,9 @@ func (s *V5WebsocketTradeService) Start(ctx context.Context, errHandler ErrHandl
 				if errHandler == nil {
 					return
 				}
+
 				errHandler(IsErrWebsocketClosed(err), err)
+
 				return
 			}
 		}
@@ -147,10 +152,12 @@ func (s *V5WebsocketTradeService) Start(ctx context.Context, errHandler ErrHandl
 			if err := s.Close(); err != nil {
 				return err
 			}
+
 			select {
 			case <-done:
 			case <-time.After(time.Second):
 			}
+
 			return nil
 		}
 	}
@@ -167,6 +174,7 @@ func (s *V5WebsocketTradeService) Run() error {
 	if err := json.Unmarshal(message, &ack); err != nil {
 		return err
 	}
+
 	switch ack.Op {
 	case V5WebsocketTradeTopicAuth:
 		if err := ack.err(); err != nil {
@@ -179,6 +187,7 @@ func (s *V5WebsocketTradeService) Run() error {
 	default:
 		return s.handleResponse(message)
 	}
+
 	return nil
 }
 
@@ -189,9 +198,11 @@ func (s *V5WebsocketTradeService) Ping() error {
 	if err := s.writeControl(websocket.PingMessage, nil); err != nil {
 		return err
 	}
+
 	if err := s.writeMessage(websocket.TextMessage, []byte(`{"op":"ping"}`)); err != nil {
 		return err
 	}
+
 	return nil
 }
 
@@ -200,6 +211,7 @@ func (s *V5WebsocketTradeService) Close() error {
 	if err := s.writeControl(websocket.CloseMessage, websocket.FormatCloseMessage(websocket.CloseNormalClosure, "")); err != nil && !errors.Is(err, websocket.ErrCloseSent) {
 		return err
 	}
+
 	return nil
 }
 
@@ -211,6 +223,7 @@ func (s *V5WebsocketTradeService) writeMessage(messageType int, body []byte) err
 	if err := s.connection.WriteMessage(messageType, body); err != nil {
 		return err
 	}
+
 	return nil
 }
 
@@ -221,5 +234,6 @@ func (s *V5WebsocketTradeService) writeControl(messageType int, body []byte) err
 	if err := s.connection.WriteControl(messageType, body, time.Now().Add(60*time.Second)); err != nil {
 		return err
 	}
+
 	return nil
 }

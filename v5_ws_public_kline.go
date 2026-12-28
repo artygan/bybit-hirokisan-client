@@ -29,6 +29,7 @@ func (s *V5WebsocketPublicService) subscribeKlines(
 	f func(V5WebsocketPublicKlineResponse) error,
 ) (func() error, error) {
 	var args []any
+
 	for _, key := range keys {
 		if err := s.addParamKlineFunc(key, f); err != nil {
 			return nil, err
@@ -44,13 +45,16 @@ func (s *V5WebsocketPublicService) subscribeKlines(
 		Op:   "subscribe",
 		Args: args,
 	}
+
 	buf, err := json.Marshal(param)
 	if err != nil {
 		return nil, err
 	}
+
 	if err := s.writeMessage(websocket.TextMessage, buf); err != nil {
 		return nil, err
 	}
+
 	return func() error {
 		param := struct {
 			Op   string `json:"op"`
@@ -59,10 +63,12 @@ func (s *V5WebsocketPublicService) subscribeKlines(
 			Op:   "unsubscribe",
 			Args: args,
 		}
+
 		buf, err := json.Marshal(param)
 		if err != nil {
 			return err
 		}
+
 		if err := s.writeMessage(websocket.TextMessage, buf); err != nil {
 			return err
 		}
@@ -70,6 +76,7 @@ func (s *V5WebsocketPublicService) subscribeKlines(
 		for _, key := range keys {
 			s.removeParamKlineFunc(key)
 		}
+
 		return nil
 	}, nil
 }
@@ -111,6 +118,7 @@ type V5WebsocketPublicKlineData struct {
 // Key :
 func (r *V5WebsocketPublicKlineResponse) Key() V5WebsocketPublicKlineParamKey {
 	topic := r.Topic
+
 	arr := strings.Split(topic, ".")
 	if arr[0] != V5WebsocketPublicTopicKline.String() || len(arr) != 3 {
 		return V5WebsocketPublicKlineParamKey{}
@@ -127,7 +135,9 @@ func (s *V5WebsocketPublicService) addParamKlineFunc(key V5WebsocketPublicKlineP
 	if _, exist := s.paramKlineMap[key]; exist {
 		return ErrAlreadyRegistered
 	}
+
 	s.paramKlineMap[key] = f
+
 	return nil
 }
 
@@ -142,5 +152,6 @@ func (s *V5WebsocketPublicService) retrieveKlineFunc(key V5WebsocketPublicKlineP
 	if !exist {
 		return nil, ErrFuncNotFound
 	}
+
 	return f, nil
 }

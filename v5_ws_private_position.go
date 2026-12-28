@@ -92,5 +92,6 @@ func (r *V5WebsocketPrivatePositionResponse) category() CategoryV5 {
 	if len(r.Data) == 0 {
 		return ""
 	}
+
 	return r.Data[0].Category
 }

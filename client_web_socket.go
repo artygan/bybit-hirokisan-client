@@ -106,7 +106,9 @@ func (c *WebSocketClient) WithAuthRSA(key string, privateKeyPEM string) *WebSock
 		if err != nil {
 			panic(fmt.Sprintf("failed to parse private key: %v", err))
 		}
+
 		var ok bool
+
 		privateKey, ok = parsedKey.(*rsa.PrivateKey)
 		if !ok {
 			panic("not an RSA private key")
@@ -159,6 +161,7 @@ func (c *WebSocketClient) hasAuth() bool {
 	if c.useRSA {
 		return c.key != "" && c.privateKey != nil
 	}
+
 	return c.key != "" && c.secret != ""
 }
 
@@ -171,13 +174,16 @@ func (c *WebSocketClient) buildAuthParam() ([]byte, error) {
 	req := fmt.Sprintf("GET/realtime%d", expires)
 
 	var signature string
+
 	if c.useRSA {
 		// For RSA signatures
 		hashed := sha256.Sum256([]byte(req))
+
 		sig, err := rsa.SignPKCS1v15(rand.Reader, c.privateKey, crypto.SHA256, hashed[:])
 		if err != nil {
 			return nil, fmt.Errorf("failed to sign with RSA: %w", err)
 		}
+
 		signature = base64.StdEncoding.EncodeToString(sig)
 	} else {
 		// For HMAC signatures
@@ -185,6 +191,7 @@ func (c *WebSocketClient) buildAuthParam() ([]byte, error) {
 		if _, err := s.Write([]byte(req)); err != nil {
 			return nil, err
 		}
+
 		signature = hex.EncodeToString(s.Sum(nil))
 	}
 
@@ -195,10 +202,12 @@ func (c *WebSocketClient) buildAuthParam() ([]byte, error) {
 		Op:   "auth",
 		Args: []any{c.key, expires, signature},
 	}
+
 	buf, err := json.Marshal(param)
 	if err != nil {
 		return nil, err
 	}
+
 	return buf, nil
 }
 
@@ -222,7 +231,9 @@ func (c *WebSocketClient) Start(ctx context.Context, executors []WebsocketExecut
 					if IsErrWebsocketClosed(err) {
 						return
 					}
+
 					c.debugf("websocket executor error: %s", err)
+
 					return
 				}
 			}
@@ -253,10 +264,12 @@ func (c *WebSocketClient) Start(ctx context.Context, executors []WebsocketExecut
 					return
 				}
 			}
+
 			select {
 			case <-done:
 			case <-time.After(time.Second):
 			}
+
 			return
 		}
 	}

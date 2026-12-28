@@ -172,14 +172,17 @@ func (s *V5WebsocketPublicService) judgeTopic(respBody []byte) (V5WebsocketPubli
 	if err := json.Unmarshal(respBody, &parsedData); err != nil {
 		return "", err
 	}
+
 	if parsedData.Topic == "" {
 		return "", parseV5WebsocketCommandResponse(respBody)
 	}
+
 	for _, topic := range v5WebsocketPublicTopics {
 		if isV5Topic(parsedData.Topic, topic.String()) {
 			return topic, nil
 		}
 	}
+
 	return "", nil
 }
 
@@ -193,6 +196,7 @@ func (r *V5WebsocketPublicTickerData) UnmarshalJSON(data []byte) error {
 	case CategoryV5Spot:
 		return json.Unmarshal(data, &r.Spot)
 	}
+
 	return errors.New("unsupported format")
 }
 
@@ -201,6 +205,7 @@ func (s *V5WebsocketPublicService) parseResponse(respBody []byte, response any) 
 	if err := json.Unmarshal(respBody, &response); err != nil {
 		return err
 	}
+
 	return nil
 }
 
@@ -223,7 +228,9 @@ func (s *V5WebsocketPublicService) Start(ctx context.Context, errHandler ErrHand
 				if errHandler == nil {
 					return
 				}
+
 				errHandler(IsErrWebsocketClosed(err), err)
+
 				return
 			}
 		}
@@ -249,10 +256,12 @@ func (s *V5WebsocketPublicService) Start(ctx context.Context, errHandler ErrHand
 			if err := s.Close(); err != nil {
 				return err
 			}
+
 			select {
 			case <-done:
 			case <-time.After(time.Second):
 			}
+
 			return nil
 		}
 	}
@@ -269,16 +278,19 @@ func (s *V5WebsocketPublicService) Run() error {
 	if err != nil {
 		return err
 	}
+
 	switch topic {
 	case V5WebsocketPublicTopicOrderBook:
 		var resp V5WebsocketPublicOrderBookResponse
 		if err := s.parseResponse(message, &resp); err != nil {
 			return err
 		}
+
 		f, err := s.retrieveOrderBookFunc(resp.Key())
 		if err != nil {
 			return err
 		}
+
 		if err := f(resp); err != nil {
 			return err
 		}
@@ -298,6 +310,7 @@ func (s *V5WebsocketPublicService) Run() error {
 		}
 	case V5WebsocketPublicTopicTicker:
 		var resp V5WebsocketPublicTickerResponse
+
 		resp.Data.category = s.category
 		if err := s.parseResponse(message, &resp); err != nil {
 			return err
@@ -344,10 +357,12 @@ func (s *V5WebsocketPublicService) Run() error {
 		if err := s.parseResponse(message, &resp); err != nil {
 			return err
 		}
+
 		f, err := s.retrieveAllLiquidationFunc(resp.Key())
 		if err != nil {
 			return err
 		}
+
 		if err := f(resp); err != nil {
 			return err
 		}
@@ -356,26 +371,31 @@ func (s *V5WebsocketPublicService) Run() error {
 		if err := s.parseResponse(message, &resp); err != nil {
 			return err
 		}
+
 		return callV5TopicFunc(s.paramFullOrderBookMap, resp.Key(), resp)
 	case V5WebsocketPublicTopicAdlAlert:
 		var resp V5WebsocketPublicAdlAlertResponse
 		if err := s.parseResponse(message, &resp); err != nil {
 			return err
 		}
+
 		return callV5TopicFunc(s.paramAdlAlertMap, resp.Key(), resp)
 	case V5WebsocketPublicTopicInsurance:
 		var resp V5WebsocketPublicInsuranceResponse
 		if err := s.parseResponse(message, &resp); err != nil {
 			return err
 		}
+
 		return callV5TopicFunc(s.paramInsuranceMap, resp.Key(), resp)
 	case V5WebsocketPublicTopicPriceLimit:
 		var resp V5WebsocketPublicPriceLimitResponse
 		if err := s.parseResponse(message, &resp); err != nil {
 			return err
 		}
+
 		return callV5TopicFunc(s.paramPriceLimitMap, resp.Key(), resp)
 	}
+
 	return nil
 }
 
@@ -386,9 +406,11 @@ func (s *V5WebsocketPublicService) Ping() error {
 	if err := s.writeControl(websocket.PingMessage, nil); err != nil {
 		return err
 	}
+
 	if err := s.writeMessage(websocket.TextMessage, []byte(`{"op":"ping"}`)); err != nil {
 		return err
 	}
+
 	return nil
 }
 
@@ -397,6 +419,7 @@ func (s *V5WebsocketPublicService) Close() error {
 	if err := s.writeControl(websocket.CloseMessage, websocket.FormatCloseMessage(websocket.CloseNormalClosure, "")); err != nil && !errors.Is(err, websocket.ErrCloseSent) {
 		return err
 	}
+
 	return nil
 }
 
@@ -406,6 +429,7 @@ func (s *V5WebsocketPublicService) sendTopicCommand(op string, topic string) err
 	if err != nil {
 		return err
 	}
+
 	return s.writeMessage(websocket.TextMessage, buf)
 }
 
@@ -417,6 +441,7 @@ func (s *V5WebsocketPublicService) writeMessage(messageType int, body []byte) er
 	if err := s.connection.WriteMessage(messageType, body); err != nil {
 		return err
 	}
+
 	return nil
 }
 
@@ -427,5 +452,6 @@ func (s *V5WebsocketPublicService) writeControl(messageType int, body []byte) er
 	if err := s.connection.WriteControl(messageType, body, time.Now().Add(60*time.Second)); err != nil {
 		return err
 	}
+
 	return nil
 }

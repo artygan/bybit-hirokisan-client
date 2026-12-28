@@ -53,6 +53,7 @@ func TestWebsocketV5Public_Trade(t *testing.T) {
 			func(response V5WebsocketPublicTradeResponse) error {
 				assert.Equal(t, respBody["topic"], response.Topic)
 				testhelper.Compare(t, respBody["data"], response.Data)
+
 				return nil
 			},
 		)

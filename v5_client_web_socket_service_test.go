@@ -35,6 +35,7 @@ func TestV5Websocket_MaxActiveTime(t *testing.T) {
 					assert.Equal(t, tt.wantQuery, <-capture.query)
 				})
 			}
+
 			for name, activeTime := range map[string]time.Duration{
 				"too short": 29 * time.Second,
 				"too long":  601 * time.Second,

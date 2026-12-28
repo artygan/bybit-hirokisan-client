@@ -19,8 +19,10 @@ import (
 
 func TestExampleClient_WithAuthRSA(t *testing.T) {
 	// Variables to capture the request
-	var capturedRequest *http.Request
-	var capturedBody []byte
+	var (
+		capturedRequest *http.Request
+		capturedBody    []byte
+	)
 
 	// Create test server that captures the request
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -60,10 +62,12 @@ func TestExampleClient_WithAuthRSA(t *testing.T) {
 	require.NoError(t, err)
 	// Grab inputs needed to recreate signature
 	tsstr := capturedRequest.Header.Get("X-BAPI-TIMESTAMP")
+
 	ts, err := strconv.ParseInt(tsstr, 10, 64)
 	if err != nil {
 		t.Fatalf("failed to parse timestamp: %v", err)
 	}
+
 	rcv := capturedRequest.Header.Get("X-BAPI-RECV-WINDOW")
 	// Load up RSA key
 	p, err := LoadRSAPrivateKeyFromBytes([]byte(TestRSAPrivateKey))
@@ -97,6 +101,7 @@ func TestExampleClient_WithAuthRSA(t *testing.T) {
 func TestLoadRSAPrivateKeyFromFile(t *testing.T) {
 	// Write to file
 	tmp := t.TempDir()
+
 	err := os.WriteFile(tmp+"/private_key.pem", []byte(TestRSAPrivateKey), 0600)
 	if err != nil {
 		panic(err)
@@ -149,6 +154,7 @@ func TestRSAModeWebSocket(t *testing.T) {
 	// The signature must be verifiable with the public part of the key
 	sig, err := base64.StdEncoding.DecodeString(signature)
 	require.NoError(t, err)
+
 	hashed := sha256.Sum256([]byte(fmt.Sprintf("GET/realtime%d", expires)))
 	require.NoError(t, rsa.VerifyPKCS1v15(&wsClient.privateKey.PublicKey, crypto.SHA256, hashed[:], sig))
 }

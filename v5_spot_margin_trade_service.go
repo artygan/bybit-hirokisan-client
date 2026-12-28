@@ -259,8 +259,10 @@ func (i *V5GetSpotMarginCoinStateItem) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, &raw); err != nil {
 		return err
 	}
+
 	i.Currency = raw.Currency
 	i.SpotLeverage = strings.Trim(string(raw.SpotLeverage), `"`)
+
 	return nil
 }
 
@@ -385,6 +387,7 @@ func (p V5GetHistoricalInterestRateParam) validate() error {
 	if (p.StartTime == nil) != (p.EndTime == nil) {
 		return errors.New("startTime and endTime must be passed together")
 	}
+
 	return nil
 }
 

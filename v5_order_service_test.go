@@ -103,9 +103,11 @@ func TestV5Order_CreateOrder(t *testing.T) {
 		}
 
 		var reqBody map[string]any
+
 		server, teardown := testhelper.NewServer(func(mux *http.ServeMux) {
 			mux.HandleFunc("/v5/order/create", func(w http.ResponseWriter, r *http.Request) {
 				assert.NoError(t, json.NewDecoder(r.Body).Decode(&reqBody))
+
 				_, _ = w.Write([]byte(`{"result":{}}`))
 			})
 		})
@@ -765,6 +767,7 @@ func TestV5Order_CancelAllOrders_OrderFilter(t *testing.T) {
 				assert.Error(t, err)
 				return
 			}
+
 			require.NoError(t, err)
 			assert.JSONEq(t, `{"category":"`+string(tt.category)+`","symbol":"BTCUSDT","orderFilter":"`+string(tt.filter)+`"}`, got.Body)
 		})
@@ -903,6 +906,7 @@ func TestV5Order_BatchCreateOrder(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, res.RetExtInfo.Err()
 		},
 	}.run(t)
@@ -950,6 +954,7 @@ func TestV5Order_BatchAmendOrder(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, res.RetExtInfo.Err()
 		},
 	}.run(t)
@@ -968,6 +973,7 @@ func TestV5Order_BatchCancelOrder(t *testing.T) {
 		"retExtInfo": {"list": [{"code": 0, "msg": "OK"}, {"code": 170213, "msg": "Order does not exist."}]},
 		"time": 1713434299047
 	}`
+
 	param := V5BatchCancelOrderParam{
 		Category: CategoryV5Spot,
 		Request: []V5BatchCancelOrderItem{
@@ -992,6 +998,7 @@ func TestV5Order_BatchCancelOrder(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -1098,6 +1105,7 @@ func TestV5Order_PreCheckOrder(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -1132,6 +1140,7 @@ func TestV5Order_GetSpotBorrowQuota(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -1151,6 +1160,7 @@ func TestV5Order_SetDisconnectCancelAll(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)

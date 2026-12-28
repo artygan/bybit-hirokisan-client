@@ -34,6 +34,7 @@ func TestServer(t *testing.T) {
 
 		resp, err := server.Client().Do(req)
 		require.NoError(t, err)
+
 		defer resp.Body.Close()
 
 		gotBody, err := io.ReadAll(resp.Body)
@@ -54,6 +55,7 @@ func TestServer(t *testing.T) {
 
 		resp, err := server.Client().Do(req)
 		require.NoError(t, err)
+
 		defer resp.Body.Close()
 
 		assert.Equal(t, http.StatusNotFound, resp.StatusCode)

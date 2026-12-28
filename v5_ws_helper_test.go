@@ -36,19 +36,24 @@ func newV5WebsocketCaptureServer(t *testing.T, path string, respBody string) (*W
 	capture := &v5WebsocketCapture{query: make(chan string, 1), messages: make(chan string, 16)}
 	server, teardown := testhelper.NewWebsocketServer(func(mux *http.ServeMux) {
 		upgrader := websocket.Upgrader{}
+
 		mux.HandleFunc(path, func(w http.ResponseWriter, r *http.Request) {
 			capture.query <- r.URL.RawQuery
+
 			c, err := upgrader.Upgrade(w, r, nil)
 			if err != nil {
 				return
 			}
 			defer c.Close()
+
 			for {
 				_, message, err := c.ReadMessage()
 				if err != nil {
 					return
 				}
+
 				capture.messages <- string(message)
+
 				if err := c.WriteMessage(websocket.TextMessage, []byte(respBody)); err != nil {
 					return
 				}

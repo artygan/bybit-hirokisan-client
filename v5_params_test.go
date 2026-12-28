@@ -69,6 +69,7 @@ func TestV5_OptionalParams(t *testing.T) {
 					Category: CategoryV5Linear, Symbol: SymbolV5BTCUSDT, Side: SideBuy, OrderType: OrderTypeLimit, Qty: "1",
 					BboSideType: &bboSide, BboLevel: new("1"), RpiTakerAccess: new(true),
 				})
+
 				return err
 			},
 		},
@@ -81,6 +82,7 @@ func TestV5_OptionalParams(t *testing.T) {
 					Category: CategoryV5Linear, Symbol: SymbolV5BTCUSDT, OrderID: new("1"),
 					TpSlMode: &tpslMode, TpLimitPrice: new("2"), SlLimitPrice: new("3"),
 				})
+
 				return err
 			},
 		},
@@ -188,14 +190,18 @@ func TestV5_OptionalParams(t *testing.T) {
 			if tt.respBody == "" {
 				tt.respBody = `{"result":{}}`
 			}
+
 			url, got := newV5CaptureServer(t, tt.path, tt.respBody)
 
 			require.NoError(t, tt.call(NewTestClient().WithBaseURL(url).WithAuth("test", "test").V5()))
+
 			if tt.wantBody != "" {
 				assert.Equal(t, http.MethodPost, got.Method)
 				assert.JSONEq(t, tt.wantBody, got.Body)
+
 				return
 			}
+
 			assert.Equal(t, http.MethodGet, got.Method)
 			assert.Equal(t, tt.wantQuery, got.Query)
 		})

@@ -241,16 +241,19 @@ type v5DocTicker struct {
 }
 
 func (r *v5DocTicker) UnmarshalJSON(data []byte) error {
-	var resp V5WebsocketPublicTickerResponse
-	var symbol struct {
-		Topic string `json:"topic"`
-		Data  struct {
-			UsdIndexPrice *string `json:"usdIndexPrice"`
-		} `json:"data"`
-	}
+	var (
+		resp   V5WebsocketPublicTickerResponse
+		symbol struct {
+			Topic string `json:"topic"`
+			Data  struct {
+				UsdIndexPrice *string `json:"usdIndexPrice"`
+			} `json:"data"`
+		}
+	)
 	if err := json.Unmarshal(data, &symbol); err != nil {
 		return err
 	}
+
 	switch {
 	case strings.Count(symbol.Topic, "-") > 1:
 		resp.Data.category = CategoryV5Option
@@ -259,9 +262,11 @@ func (r *v5DocTicker) UnmarshalJSON(data []byte) error {
 	default:
 		resp.Data.category = CategoryV5Linear
 	}
+
 	if err := json.Unmarshal(data, &resp); err != nil {
 		return err
 	}
+
 	*r = v5DocTicker{Topic: resp.Topic, Type: resp.Type, TimeStamp: resp.TimeStamp, CrossSeq: resp.CrossSeq, ID: resp.ID}
 	switch resp.Data.category {
 	case CategoryV5Option:
@@ -271,6 +276,7 @@ func (r *v5DocTicker) UnmarshalJSON(data []byte) error {
 	default:
 		r.Data = resp.Data.LinearInverse
 	}
+
 	return nil
 }
 
@@ -288,12 +294,14 @@ func TestV5DocsExamples(t *testing.T) {
 				// The original example must decode as is.
 				resp := reflect.New(reflect.TypeOf(tt.resp)).Interface()
 				require.NoError(t, json.Unmarshal(marshalJSON(t, example), resp), "example %d", i)
+
 				if tt.reshaped {
 					continue
 				}
 
 				// Then the empty values are filled in: omitempty would drop them, and they would look like lost fields.
 				filled := fillEmptyJSON(example)
+
 				resp = reflect.New(reflect.TypeOf(tt.resp)).Interface()
 				if err := json.Unmarshal(marshalJSON(t, filled), resp); err != nil {
 					filled = example
@@ -334,6 +342,7 @@ func readV5DocExamples(t *testing.T, page string) (examples []map[string]any) {
 		if !strings.HasPrefix(title, "Response Example") && !strings.HasPrefix(title, "Stream Example") {
 			continue
 		}
+
 		for _, fence := range docJSONFence.FindAllStringSubmatch(body, -1) {
 			source := docLineComment.ReplaceAllString(fence[1], "$1")
 			source = docLabel.ReplaceAllString(source, "")
@@ -341,6 +350,7 @@ func readV5DocExamples(t *testing.T, page string) (examples []map[string]any) {
 			source = docLastComma.ReplaceAllString(source, "$1")
 			source = strings.ReplaceAll(source, "，", ",") // full-width comma
 			decoder := json.NewDecoder(strings.NewReader(source))
+
 			for {
 				var example map[string]any
 				if err := decoder.Decode(&example); errors.Is(err, io.EOF) {
@@ -348,10 +358,12 @@ func readV5DocExamples(t *testing.T, page string) (examples []map[string]any) {
 				} else {
 					require.NoError(t, err, "invalid example in the documentation")
 				}
+
 				examples = append(examples, example)
 			}
 		}
 	}
+
 	return examples
 }
 
@@ -364,15 +376,19 @@ func flattenV5Result(t *testing.T, resp any) any {
 	if !field.IsValid() || field.Kind() != reflect.Struct || field.NumField() == 0 {
 		return resp
 	}
+
 	merged := map[string]any{}
+
 	for i := range field.NumField() {
 		if field.Field(i).Kind() != reflect.Pointer || field.Type().Field(i).Tag.Get("json") != "" {
 			return resp
 		}
+
 		if !field.Field(i).IsNil() {
 			require.NoError(t, json.Unmarshal(marshalJSON(t, field.Field(i).Interface()), &merged))
 		}
 	}
+
 	return map[string]any{"result": merged}
 }
 
@@ -384,12 +400,14 @@ func fillEmptyJSON(value any) any {
 		for key, item := range v {
 			filled[key] = fillEmptyJSON(item)
 		}
+
 		return filled
 	case []any:
 		filled := make([]any, len(v))
 		for i, item := range v {
 			filled[i] = fillEmptyJSON(item)
 		}
+
 		return filled
 	case string:
 		if v == "" {
@@ -402,6 +420,7 @@ func fillEmptyJSON(value any) any {
 	case bool:
 		return true
 	}
+
 	return value
 }
 
@@ -414,22 +433,28 @@ func diffJSON(path string, want, got any, lost *[]string) {
 			if len(w) != 0 {
 				*lost = append(*lost, path)
 			}
+
 			return
 		}
+
 		keys := make([]string, 0, len(w))
 		for key := range w {
 			keys = append(keys, key)
 		}
+
 		sort.Strings(keys)
+
 		for _, key := range keys {
 			if path == "" && (key == "retCode" || key == "retMsg" || key == "retExtInfo" || key == "time") {
 				continue
 			}
+
 			item, ok := g[key]
 			if !ok {
 				*lost = append(*lost, strings.TrimPrefix(path+"."+key, "."))
 				continue
 			}
+
 			diffJSON(strings.TrimPrefix(path+"."+key, "."), w[key], item, lost)
 		}
 	case []any:
@@ -438,8 +463,10 @@ func diffJSON(path string, want, got any, lost *[]string) {
 			if len(w) != 0 {
 				*lost = append(*lost, path)
 			}
+
 			return
 		}
+
 		for i := range w {
 			diffJSON(path, w[i], g[i], lost)
 		}
@@ -456,18 +483,22 @@ func removeIgnored(paths, ignore []string) (rest []string) {
 	for _, path := range ignore {
 		seen[path] = true
 	}
+
 	for _, path := range paths {
 		if !seen[path] {
 			seen[path] = true
 			rest = append(rest, path)
 		}
 	}
+
 	return rest
 }
 
 func marshalJSON(t *testing.T, value any) []byte {
 	t.Helper()
+
 	body, err := json.Marshal(value)
 	require.NoError(t, err)
+
 	return body
 }

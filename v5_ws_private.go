@@ -147,17 +147,21 @@ func (s *V5WebsocketPrivateService) judgeTopic(respBody []byte) (V5WebsocketPriv
 	if err := json.Unmarshal(respBody, &parsedData); err != nil {
 		return "", err
 	}
+
 	if parsedData.Op == "pong" {
 		return V5WebsocketPrivateTopicPong, nil
 	}
+
 	if parsedData.Topic == "" {
 		return "", parseV5WebsocketCommandResponse(respBody)
 	}
+
 	for _, topic := range v5WebsocketPrivateTopics {
 		if isV5Topic(parsedData.Topic, string(topic)) {
 			return topic, nil
 		}
 	}
+
 	return "", nil
 }
 
@@ -179,6 +183,7 @@ func callV5PrivateTopicFunc[R any](
 	if _, exist := funcs[key]; !exist && category != "" {
 		key.Topic = key.Topic.withCategory(category)
 	}
+
 	return callV5TopicFunc(funcs, key, resp)
 }
 
@@ -187,6 +192,7 @@ func (s *V5WebsocketPrivateService) parseResponse(respBody []byte, response any)
 	if err := json.Unmarshal(respBody, &response); err != nil {
 		return err
 	}
+
 	return nil
 }
 
@@ -196,9 +202,11 @@ func (s *V5WebsocketPrivateService) Subscribe() error {
 	if err != nil {
 		return err
 	}
+
 	if err := s.writeMessage(websocket.TextMessage, param); err != nil {
 		return err
 	}
+
 	return nil
 }
 
@@ -224,7 +232,9 @@ func (s *V5WebsocketPrivateService) Start(ctx context.Context, errHandler ErrHan
 				if errHandler == nil {
 					return
 				}
+
 				errHandler(IsErrWebsocketClosed(err), err)
+
 				return
 			}
 		}
@@ -250,10 +260,12 @@ func (s *V5WebsocketPrivateService) Start(ctx context.Context, errHandler ErrHan
 			if err := s.Close(); err != nil {
 				return err
 			}
+
 			select {
 			case <-done:
 			case <-time.After(time.Second):
 			}
+
 			return nil
 		}
 	}
@@ -270,6 +282,7 @@ func (s *V5WebsocketPrivateService) Run() error {
 	if err != nil {
 		return err
 	}
+
 	switch topic {
 	case V5WebsocketPrivateTopicPong:
 		if err := s.connection.PongHandler()("pong"); err != nil {
@@ -280,28 +293,33 @@ func (s *V5WebsocketPrivateService) Run() error {
 		if err := s.parseResponse(message, &resp); err != nil {
 			return err
 		}
+
 		return callV5PrivateTopicFunc(s.paramOrderMap, resp.Key(), resp.category(), resp)
 	case V5WebsocketPrivateTopicPosition:
 		var resp V5WebsocketPrivatePositionResponse
 		if err := s.parseResponse(message, &resp); err != nil {
 			return err
 		}
+
 		return callV5PrivateTopicFunc(s.paramPositionMap, resp.Key(), resp.category(), resp)
 	case V5WebsocketPrivateTopicExecution:
 		var resp V5WebsocketPrivateExecutionResponse
 		if err := s.parseResponse(message, &resp); err != nil {
 			return err
 		}
+
 		return callV5PrivateTopicFunc(s.paramExecutionMap, resp.Key(), resp.category(), resp)
 	case V5WebsocketPrivateTopicWallet:
 		var resp V5WebsocketPrivateWalletResponse
 		if err := s.parseResponse(message, &resp); err != nil {
 			return err
 		}
+
 		f, err := s.retrieveWalletFunc(resp.Key())
 		if err != nil {
 			return err
 		}
+
 		if err := f(resp); err != nil {
 			return err
 		}
@@ -310,18 +328,21 @@ func (s *V5WebsocketPrivateService) Run() error {
 		if err := s.parseResponse(message, &resp); err != nil {
 			return err
 		}
+
 		return callV5PrivateTopicFunc(s.paramFastExecutionMap, resp.Key(), resp.category(), resp)
 	case V5WebsocketPrivateTopicGreeks:
 		var resp V5WebsocketPrivateGreeksResponse
 		if err := s.parseResponse(message, &resp); err != nil {
 			return err
 		}
+
 		return callV5TopicFunc(s.paramGreeksMap, resp.Key(), resp)
 	case V5WebsocketPrivateTopicStrategy:
 		var resp V5WebsocketPrivateStrategyResponse
 		if err := s.parseResponse(message, &resp); err != nil {
 			return err
 		}
+
 		return callV5TopicFunc(s.paramStrategyMap, resp.Key(), resp)
 	}
 
@@ -335,9 +356,11 @@ func (s *V5WebsocketPrivateService) Ping() error {
 	if err := s.writeControl(websocket.PingMessage, nil); err != nil {
 		return err
 	}
+
 	if err := s.writeMessage(websocket.TextMessage, []byte(`{"op":"ping"}`)); err != nil {
 		return err
 	}
+
 	return nil
 }
 
@@ -346,6 +369,7 @@ func (s *V5WebsocketPrivateService) Close() error {
 	if err := s.writeControl(websocket.CloseMessage, websocket.FormatCloseMessage(websocket.CloseNormalClosure, "")); err != nil && !errors.Is(err, websocket.ErrCloseSent) {
 		return err
 	}
+
 	return nil
 }
 
@@ -355,6 +379,7 @@ func (s *V5WebsocketPrivateService) sendTopicCommand(op string, topic string) er
 	if err != nil {
 		return err
 	}
+
 	return s.writeMessage(websocket.TextMessage, buf)
 }
 
@@ -366,6 +391,7 @@ func (s *V5WebsocketPrivateService) writeMessage(messageType int, body []byte) e
 	if err := s.connection.WriteMessage(messageType, body); err != nil {
 		return err
 	}
+
 	return nil
 }
 
@@ -376,5 +402,6 @@ func (s *V5WebsocketPrivateService) writeControl(messageType int, body []byte) e
 	if err := s.connection.WriteControl(messageType, body, time.Now().Add(60*time.Second)); err != nil {
 		return err
 	}
+
 	return nil
 }

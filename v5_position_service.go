@@ -183,15 +183,19 @@ func (p V5SetTradingStopParam) validate() error {
 	if p.Category != CategoryV5Linear && p.Category != CategoryV5Inverse && p.Category != CategoryV5Option {
 		return errors.New("only linear, inverse and option are supported for category")
 	}
+
 	if p.TpslMode == "" {
 		return errors.New("tpslMode is required")
 	}
+
 	if p.Category == CategoryV5Option && p.TpslMode != TpSlModeFull {
 		return errors.New("option supports only Full for tpslMode")
 	}
+
 	if p.TakeProfit == nil && p.StopLoss == nil && p.TrailingStop == nil && p.ActivePrice == nil && p.TpLimitPrice == nil && p.SlLimitPrice == nil {
 		return errors.New("takeProfit or stopLoss or trailingStop or activePrice or tpLimitPrice or slLimitPrice needed")
 	}
+
 	return nil
 }
 
@@ -232,6 +236,7 @@ func (p V5SetTpSlModeParam) validate() error {
 	if p.Category != CategoryV5Linear && p.Category != CategoryV5Inverse {
 		return errors.New("only linear and inverse are supported for category")
 	}
+
 	return nil
 }
 
@@ -281,6 +286,7 @@ func (p V5SwitchPositionModeParam) validate() error {
 	if p.Symbol == nil && p.Coin == nil {
 		return errors.New("symbol or coin is required")
 	}
+
 	return nil
 }
 
@@ -389,9 +395,11 @@ func (p V5SwitchPositionMarginModeParam) validate() error {
 	if p.Category != CategoryV5Linear && p.Category != CategoryV5Inverse {
 		return errors.New("only linear and inverse are supported for category")
 	}
+
 	if p.Symbol == "" || p.BuyLeverage == "" || p.SellLeverage == "" {
 		return errors.New("symbol, BuyLeverage and SellLeverage needed")
 	}
+
 	return nil
 }
 

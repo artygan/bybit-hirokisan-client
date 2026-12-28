@@ -26,10 +26,13 @@ func (f *V5ExtraFees) UnmarshalJSON(data []byte) error {
 		*f = nil
 		return nil
 	}
+
 	var fees []V5ExtraFee
 	if err := json.Unmarshal(data, &fees); err != nil {
 		return err
 	}
+
 	*f = fees
+
 	return nil
 }

@@ -126,6 +126,7 @@ func TestV5WebsocketPublic_NewTopics(t *testing.T) {
 			require.NoError(t, err)
 
 			var got any
+
 			f := func(resp any) error {
 				got = resp
 				return errStop
@@ -138,10 +139,12 @@ func TestV5WebsocketPublic_NewTopics(t *testing.T) {
 			assert.ErrorIs(t, err, ErrAlreadyRegistered, "the second subscription to the same topic")
 
 			assert.ErrorIs(t, svc.Run(), errStop, "the error of the function is returned")
+
 			want := tt.want
 			if want == "" {
 				want = tt.message
 			}
+
 			body, err := json.Marshal(got)
 			require.NoError(t, err)
 			assert.JSONEq(t, want, string(body))

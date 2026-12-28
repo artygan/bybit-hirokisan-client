@@ -33,7 +33,9 @@ func LoadRSAPrivateKeyFromBytes(keyData []byte) (*rsa.PrivateKey, error) {
 		if err != nil {
 			return nil, fmt.Errorf("failed to parse private key: %w", err)
 		}
+
 		var ok bool
+
 		privateKey, ok = parsedKey.(*rsa.PrivateKey)
 		if !ok {
 			return nil, errors.New("not an RSA private key")

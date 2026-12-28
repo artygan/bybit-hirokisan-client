@@ -40,6 +40,7 @@ func TestV5RateLimit_SetRateLimit(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -77,6 +78,7 @@ func TestV5RateLimit_GetRateLimit(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -112,6 +114,7 @@ func TestV5RateLimit_GetAllRateLimits(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -148,6 +151,7 @@ func TestV5RateLimit_GetRateLimitCap(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)

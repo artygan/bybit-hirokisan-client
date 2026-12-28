@@ -27,6 +27,7 @@ func (s *V5WebsocketService) Public(category CategoryV5) (V5WebsocketPublicServi
 	if err != nil {
 		return nil, err
 	}
+
 	return &V5WebsocketPublicService{
 		client:                 s.client,
 		connection:             c,
@@ -50,10 +51,12 @@ func (s *V5WebsocketService) Private() (V5WebsocketPrivateServiceI, error) {
 	if err != nil {
 		return nil, err
 	}
+
 	c, err := s.dial(V5WebsocketPrivatePath + query)
 	if err != nil {
 		return nil, err
 	}
+
 	return &V5WebsocketPrivateService{
 		client:                s.client,
 		connection:            c,
@@ -73,10 +76,12 @@ func (s *V5WebsocketService) Trade() (V5WebsocketTradeServiceI, error) {
 	if err != nil {
 		return nil, err
 	}
+
 	c, err := s.dial(V5WebsocketTradePath + query)
 	if err != nil {
 		return nil, err
 	}
+
 	return &V5WebsocketTradeService{
 		client:     s.client,
 		connection: c,
@@ -88,10 +93,12 @@ func (s *V5WebsocketService) dial(path string) (*websocket.Conn, error) {
 	if dialer == nil {
 		dialer = websocket.DefaultDialer
 	}
+
 	c, _, err := dialer.Dial(s.client.baseURL+path, nil)
 	if err != nil {
 		return nil, err
 	}
+
 	return c, nil
 }
 
@@ -107,9 +114,11 @@ func (s *V5WebsocketService) connectionQuery() (string, error) {
 	if activeTime == 0 {
 		return "", nil
 	}
+
 	if activeTime < V5WebsocketMinActiveTime || activeTime > V5WebsocketMaxActiveTime {
 		return "", fmt.Errorf("max active time must be from %s to %s, got %s", V5WebsocketMinActiveTime, V5WebsocketMaxActiveTime, activeTime)
 	}
+
 	return fmt.Sprintf("?max_active_time=%ds", int(activeTime.Seconds())), nil
 }
 

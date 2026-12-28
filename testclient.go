@@ -30,10 +30,12 @@ func (c *TestClient) WithAuthFromEnv() *TestClient {
 	if !ok {
 		panic("need BYBIT_TEST_KEY as environment variable")
 	}
+
 	secret, ok := os.LookupEnv("BYBIT_TEST_SECRET")
 	if !ok {
 		panic("need BYBIT_TEST_SECRET as environment variable")
 	}
+
 	c.key = key
 	c.secret = secret
 

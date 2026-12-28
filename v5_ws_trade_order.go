@@ -44,6 +44,7 @@ func (s *V5WebsocketTradeService) CreateOrder(orders []*V5CreateOrderParam, opts
 	if len(orders) != 1 {
 		return fmt.Errorf("request must have exactly one order, got %d: use BatchCreateOrder", len(orders))
 	}
+
 	return s.sendOrderRequest(V5WebsocketTradeTopicCreateOrder, orders[0], opts)
 }
 
@@ -54,6 +55,7 @@ func (s *V5WebsocketTradeService) AmendOrder(param V5AmendOrderParam, opts ...V5
 	if err := param.validate(); err != nil {
 		return fmt.Errorf("validate param: %w", err)
 	}
+
 	return s.sendOrderRequest(V5WebsocketTradeTopicAmendOrder, param, opts)
 }
 
@@ -65,6 +67,7 @@ func (s *V5WebsocketTradeService) CancelOrder(orders []*V5CancelOrderParam, opts
 	if len(orders) != 1 {
 		return fmt.Errorf("request must have exactly one order, got %d: use BatchCancelOrder", len(orders))
 	}
+
 	return s.sendOrderRequest(V5WebsocketTradeTopicCancelOrder, orders[0], opts)
 }
 
@@ -76,6 +79,7 @@ func (s *V5WebsocketTradeService) BatchCreateOrder(param V5BatchCreateOrderParam
 	if err := param.validate(); err != nil {
 		return fmt.Errorf("validate param: %w", err)
 	}
+
 	return s.sendOrderRequest(V5WebsocketTradeTopicBatchCreateOrder, param, opts)
 }
 
@@ -86,6 +90,7 @@ func (s *V5WebsocketTradeService) BatchAmendOrder(param V5BatchAmendOrderParam, 
 	if err := param.validate(); err != nil {
 		return fmt.Errorf("validate param: %w", err)
 	}
+
 	return s.sendOrderRequest(V5WebsocketTradeTopicBatchAmendOrder, param, opts)
 }
 
@@ -96,6 +101,7 @@ func (s *V5WebsocketTradeService) BatchCancelOrder(param V5BatchCancelOrderParam
 	if err := param.validate(); err != nil {
 		return fmt.Errorf("validate param: %w", err)
 	}
+
 	return s.sendOrderRequest(V5WebsocketTradeTopicBatchCancelOrder, param, opts)
 }
 
@@ -104,6 +110,7 @@ func (s *V5WebsocketTradeService) sendOrderRequest(op V5WebsocketTradeTopic, arg
 	if recvWindow == 0 {
 		recvWindow = v5WebsocketTradeRecvWindow
 	}
+
 	request := v5WebsocketTradeRequest{
 		ReqID: uuid.New().String(),
 		Header: map[string]string{
@@ -116,9 +123,11 @@ func (s *V5WebsocketTradeService) sendOrderRequest(op V5WebsocketTradeTopic, arg
 	if s.client.referer != "" {
 		request.Header["Referer"] = s.client.referer
 	}
+
 	for _, opt := range opts {
 		opt(&request)
 	}
+
 	if request.ReqID == "" || len(request.ReqID) > v5WebsocketTradeMaxReqIDLength {
 		return fmt.Errorf("reqId must have from 1 to %d characters, got %d", v5WebsocketTradeMaxReqIDLength, len(request.ReqID))
 	}
@@ -127,5 +136,6 @@ func (s *V5WebsocketTradeService) sendOrderRequest(op V5WebsocketTradeTopic, arg
 	if err != nil {
 		return fmt.Errorf("json marshal: %w", err)
 	}
+
 	return s.writeMessage(websocket.TextMessage, buf)
 }

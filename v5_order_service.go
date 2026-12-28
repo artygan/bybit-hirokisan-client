@@ -121,9 +121,11 @@ func (p V5AmendOrderParam) validate() error {
 	if p.OrderID == nil && p.OrderLinkID == nil {
 		return errors.New("orderId or orderLinkId must be passed")
 	}
+
 	if p.Category != CategoryV5Option && p.OrderIv != nil {
 		return errors.New("orderIv is for option only")
 	}
+
 	return nil
 }
 
@@ -245,9 +247,11 @@ func (p V5GetHistoryOrdersParam) validate() error {
 	if p.Category == "" {
 		return errors.New("category needed")
 	}
+
 	if p.OrderStatus != nil && len(p.OrderStatuses) > 0 {
 		return errors.New("orderStatus and orderStatuses can not be used together")
 	}
+
 	return nil
 }
 
@@ -384,6 +388,7 @@ func (p V5CancelAllOrdersParam) validate() error {
 			return errors.New("symbol or baseCoin or settleCoin is needed for linear and inverse")
 		}
 	}
+
 	if p.OrderFilter != nil {
 		switch p.Category {
 		case CategoryV5Linear, CategoryV5Inverse:
@@ -400,6 +405,7 @@ func (p V5CancelAllOrdersParam) validate() error {
 			}
 		}
 	}
+
 	return nil
 }
 
@@ -420,9 +426,11 @@ func (r *V5CancelAllOrdersResult) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, &r.LinearInverseOption); err != nil {
 		return err
 	}
+
 	if err := json.Unmarshal(data, &r.Spot); err != nil {
 		return err
 	}
+
 	return nil
 }
 
@@ -468,6 +476,7 @@ const (
 
 func validateV5BatchSize(category CategoryV5, size int) error {
 	limit := V5BatchOrderLimitDerivative
+
 	switch category {
 	case CategoryV5Linear, CategoryV5Inverse:
 	case CategoryV5Option:
@@ -477,12 +486,15 @@ func validateV5BatchSize(category CategoryV5, size int) error {
 	default:
 		return fmt.Errorf("unsupported category: %q", category)
 	}
+
 	if size == 0 {
 		return errors.New("request needs at least one order")
 	}
+
 	if size > limit {
 		return fmt.Errorf("request has %d orders, the limit for %s is %d", size, category, limit)
 	}
+
 	return nil
 }
 
@@ -496,11 +508,13 @@ type V5BatchRetExtInfo struct {
 // Err returns the errors of all rejected orders joined together, or nil when every order is accepted.
 func (i V5BatchRetExtInfo) Err() error {
 	var errs []error
+
 	for n, status := range i.List {
 		if err := status.Err(); err != nil {
 			errs = append(errs, fmt.Errorf("order %d: %w", n, err))
 		}
 	}
+
 	return errors.Join(errs...)
 }
 
@@ -515,6 +529,7 @@ func (s V5BatchOrderStatus) Err() error {
 	if s.Code == 0 {
 		return nil
 	}
+
 	return &ErrorResponse{RetCode: s.Code, RetMsg: s.Msg}
 }
 
@@ -635,14 +650,17 @@ func (p V5BatchAmendOrderParam) validate() error {
 	if err := validateV5BatchSize(p.Category, len(p.Request)); err != nil {
 		return err
 	}
+
 	for n, item := range p.Request {
 		if item.OrderID == nil && item.OrderLinkID == nil {
 			return fmt.Errorf("order %d: orderId or orderLinkId must be passed", n)
 		}
+
 		if p.Category != CategoryV5Option && item.OrderIv != nil {
 			return fmt.Errorf("order %d: orderIv is for option only", n)
 		}
 	}
+
 	return nil
 }
 
@@ -707,11 +725,13 @@ func (p V5BatchCancelOrderParam) validate() error {
 	if err := validateV5BatchSize(p.Category, len(p.Request)); err != nil {
 		return err
 	}
+
 	for n, item := range p.Request {
 		if item.OrderID == nil && item.OrderLinkID == nil {
 			return fmt.Errorf("order %d: orderId or orderLinkId must be passed", n)
 		}
 	}
+
 	return nil
 }
 
@@ -836,6 +856,7 @@ func (p V5SetDisconnectCancelAllParam) validate() error {
 	if p.TimeWindow < 3 || p.TimeWindow > 300 {
 		return fmt.Errorf("timeWindow must be from 3 to 300 seconds, got %d", p.TimeWindow)
 	}
+
 	return nil
 }
 

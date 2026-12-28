@@ -698,6 +698,7 @@ func TestV5Position_SetTradingStop_Request(t *testing.T) {
 				assert.ErrorContains(t, err, tt.wantErr)
 				return
 			}
+
 			require.NoError(t, err)
 			assert.JSONEq(t, tt.want, got.Body)
 		})
@@ -750,6 +751,7 @@ func TestV5Position_AddMargin(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -776,6 +778,7 @@ func TestV5Position_SetAutoAddMargin(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -801,6 +804,7 @@ func TestV5Position_ConfirmPendingMmr(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -859,6 +863,7 @@ func TestV5Position_GetClosedPositions(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -895,6 +900,7 @@ func TestV5Position_MovePositions(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -943,6 +949,7 @@ func TestV5Position_GetMoveHistory(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -984,6 +991,7 @@ func TestV5Position_GetSymbolInfo(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)

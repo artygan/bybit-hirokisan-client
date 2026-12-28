@@ -21,6 +21,7 @@ func (s *V5WebsocketPrivateService) SubscribeDcp(product V5WebsocketPrivateDcpPr
 	if err := s.sendTopicCommand("subscribe", topic); err != nil {
 		return nil, err
 	}
+
 	return func() error {
 		return s.sendTopicCommand("unsubscribe", topic)
 	}, nil

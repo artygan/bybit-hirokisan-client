@@ -37,6 +37,7 @@ func SaveToFile(name string, b []byte) error {
 	if err := os.MkdirAll(filepath.Dir(name), 0755); err != nil {
 		return err
 	}
+
 	return os.WriteFile(name, b, 0644)
 }
 
@@ -49,10 +50,12 @@ func ConvertToJSON(src any) []byte {
 // UpdateFile :
 func UpdateFile(t *testing.T, filename string, b []byte) {
 	var updated bool
+
 	updatedString, ok := os.LookupEnv("BYBIT_TEST_UPDATED")
 	if ok && updatedString == "true" {
 		updated = true
 	}
+
 	if updated {
 		require.NoError(t, SaveToFile(filename, b))
 		t.Log("golden file updated")

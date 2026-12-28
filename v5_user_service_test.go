@@ -311,6 +311,7 @@ func TestV5User_UpdateAPIKey(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -367,6 +368,7 @@ func TestV5User_UpdateSubUIDAPIKey(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -389,6 +391,7 @@ func TestV5User_DeleteAPIKey(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -413,6 +416,7 @@ func TestV5User_DeleteSubUIDAPIKey(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -480,6 +484,7 @@ func TestV5User_GetSubUIDAPIKeys(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -524,6 +529,7 @@ func TestV5User_GetSubMembers(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -568,6 +574,7 @@ func TestV5User_GetEscrowSubMembers(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -592,6 +599,7 @@ func TestV5User_DeleteSubUID(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -617,6 +625,7 @@ func TestV5User_FreezeSubUID(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -651,6 +660,7 @@ func TestV5User_GetMemberType(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -676,6 +686,7 @@ func TestV5User_SignAgreement(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -710,6 +721,7 @@ func TestV5User_GetReferralCodes(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -754,6 +766,7 @@ func TestV5User_GetFriendReferrals(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -812,6 +825,7 @@ func TestV5User_GetAffiliateUserInfo(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -834,6 +848,7 @@ func TestV5User_CreateDemoMember(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -857,6 +872,7 @@ func TestV5APIKeyPermissionsParam_MarshalJSON(t *testing.T) {
 		params.Field(i).Set(reflect.ValueOf([]string{tag}))
 		full[tag] = []string{tag}
 	}
+
 	testhelper.Compare(t, full, params.Interface())
 }
 

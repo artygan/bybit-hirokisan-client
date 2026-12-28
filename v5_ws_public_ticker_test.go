@@ -63,6 +63,7 @@ func TestWebsocketV5Public_Ticker(t *testing.T) {
 				func(response V5WebsocketPublicTickerResponse) error {
 					assert.Equal(t, respBody["topic"], response.Topic)
 					testhelper.Compare(t, respBody["data"], response.Data.LinearInverse)
+
 					return nil
 				},
 			)
@@ -130,6 +131,7 @@ func TestWebsocketV5Public_Ticker(t *testing.T) {
 				func(response V5WebsocketPublicTickerResponse) error {
 					assert.Equal(t, respBody["topic"], response.Topic)
 					testhelper.Compare(t, respBody["data"], response.Data.Option)
+
 					return nil
 				},
 			)
@@ -183,6 +185,7 @@ func TestWebsocketV5Public_Ticker(t *testing.T) {
 				func(response V5WebsocketPublicTickerResponse) error {
 					assert.Equal(t, respBody["topic"], response.Topic)
 					testhelper.Compare(t, respBody["data"], response.Data.Spot)
+
 					return nil
 				},
 			)

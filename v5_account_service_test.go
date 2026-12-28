@@ -372,6 +372,7 @@ func TestV5Account_GetTransactionLog(t *testing.T) {
 
 func TestV5Account_GetFeeRate(t *testing.T) {
 	symbol := SymbolV5BTCUSDT
+
 	v5EndpointTest{
 		method:    http.MethodGet,
 		path:      "/v5/account/fee-rate",
@@ -398,6 +399,7 @@ func TestV5Account_GetFeeRate(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -422,6 +424,7 @@ func TestV5Account_SetMarginMode(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -444,6 +447,7 @@ func TestV5Account_SetSpotHedging(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -468,6 +472,7 @@ func TestV5Account_SetDeltaNeutralMode(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -493,6 +498,7 @@ func TestV5Account_SetPriceLimitBehaviour(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -521,6 +527,7 @@ func TestV5Account_GetTradeBehaviour(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -552,6 +559,7 @@ func TestV5Account_UpgradeToUnifiedAccountPro(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -580,6 +588,7 @@ func TestV5Account_Borrow(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -620,6 +629,7 @@ func TestV5Account_GetBorrowHistory(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -647,6 +657,7 @@ func TestV5Account_Repay(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -682,6 +693,7 @@ func TestV5Account_QuickRepayment(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -709,6 +721,7 @@ func TestV5Account_RepayWithoutConversion(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -735,6 +748,7 @@ func TestV5Account_SetMMP(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -757,6 +771,7 @@ func TestV5Account_ResetMMP(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -795,6 +810,7 @@ func TestV5Account_GetMMPState(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -829,6 +845,7 @@ func TestV5Account_GetDCPInfo(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -852,6 +869,7 @@ func TestV5Account_GetSMPGroup(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -885,6 +903,7 @@ func TestV5Account_GetOptionAssetInfo(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -939,6 +958,7 @@ func TestV5Account_GetPayInfo(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -989,6 +1009,7 @@ func TestV5Account_GetTradeInfoForAnalysis(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -1021,6 +1042,7 @@ func TestV5Account_GetTransferableAmount(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -1040,6 +1062,7 @@ func TestV5Account_SetMarginMode_Rejected(t *testing.T) {
 	_, err := NewTestClient().WithBaseURL(url).WithAuth("test", "test").V5().Account().SetMarginMode(V5SetMarginModeParam{
 		MarginMode: MarginModePortfolio,
 	})
+
 	var apiErr *ErrorResponse
 	require.ErrorAs(t, err, &apiErr)
 	assert.Equal(t, 3400045, apiErr.RetCode)
@@ -1237,6 +1260,7 @@ func TestV5Account_RequestDemoFunds(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)

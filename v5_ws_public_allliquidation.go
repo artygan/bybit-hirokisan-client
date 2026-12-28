@@ -16,6 +16,7 @@ func (s *V5WebsocketPublicService) SubscribeAllLiquidation(
 	if err := s.addParamAllLiquidationFunc(key, f); err != nil {
 		return nil, err
 	}
+
 	param := struct {
 		Op   string `json:"op"`
 		Args []any  `json:"args"`
@@ -23,13 +24,16 @@ func (s *V5WebsocketPublicService) SubscribeAllLiquidation(
 		Op:   "subscribe",
 		Args: []any{key.Topic()},
 	}
+
 	buf, err := json.Marshal(param)
 	if err != nil {
 		return nil, err
 	}
+
 	if err := s.writeMessage(websocket.TextMessage, buf); err != nil {
 		return nil, err
 	}
+
 	return func() error {
 		param := struct {
 			Op   string `json:"op"`
@@ -38,14 +42,18 @@ func (s *V5WebsocketPublicService) SubscribeAllLiquidation(
 			Op:   "unsubscribe",
 			Args: []any{key.Topic()},
 		}
+
 		buf, err := json.Marshal(param)
 		if err != nil {
 			return err
 		}
+
 		if err := s.writeMessage(websocket.TextMessage, buf); err != nil {
 			return err
 		}
+
 		s.removeParamAllLiquidationFunc(key)
+
 		return nil
 	}, nil
 }
@@ -80,6 +88,7 @@ type V5WebsocketPublicAllLiquidationData struct {
 // Key :
 func (r *V5WebsocketPublicAllLiquidationResponse) Key() V5WebsocketPublicAllLiquidationParamKey {
 	topic := r.Topic
+
 	arr := strings.Split(topic, ".")
 	if arr[0] != V5WebsocketPublicTopicAllLiquidation.String() || len(arr) != 2 {
 		return V5WebsocketPublicAllLiquidationParamKey{}
@@ -95,7 +104,9 @@ func (s *V5WebsocketPublicService) addParamAllLiquidationFunc(key V5WebsocketPub
 	if _, exist := s.paramAllLiquidationMap[key]; exist {
 		return ErrAlreadyRegistered
 	}
+
 	s.paramAllLiquidationMap[key] = f
+
 	return nil
 }
 
@@ -110,5 +121,6 @@ func (s *V5WebsocketPublicService) retrieveAllLiquidationFunc(key V5WebsocketPub
 	if !exist {
 		return nil, ErrFuncNotFound
 	}
+
 	return f, nil
 }

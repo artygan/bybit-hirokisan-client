@@ -85,10 +85,12 @@ func (l *V5GetKlineList) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, &parsedData); err != nil {
 		return err
 	}
+
 	for _, d := range parsedData {
 		if len(d) != 7 {
 			return errors.New("so far len(items) must be 7, please check it on documents")
 		}
+
 		*l = append(*l, V5GetKlineItem{
 			StartTime: d[0],
 			Open:      d[1],
@@ -99,6 +101,7 @@ func (l *V5GetKlineList) UnmarshalJSON(data []byte) error {
 			Turnover:  d[6],
 		})
 	}
+
 	return nil
 }
 
@@ -159,10 +162,12 @@ func (l *V5GetMarkPriceKlineList) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, &parsedData); err != nil {
 		return err
 	}
+
 	for _, d := range parsedData {
 		if len(d) != 5 {
 			return errors.New("so far len(items) must be 5, please check it on documents")
 		}
+
 		*l = append(*l, V5GetMarkPriceKlineItem{
 			StartTime: d[0],
 			Open:      d[1],
@@ -171,6 +176,7 @@ func (l *V5GetMarkPriceKlineList) UnmarshalJSON(data []byte) error {
 			Close:     d[4],
 		})
 	}
+
 	return nil
 }
 
@@ -235,10 +241,12 @@ func (l *V5GetIndexPriceKlineList) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, &parsedData); err != nil {
 		return err
 	}
+
 	for _, d := range parsedData {
 		if len(d) != 5 {
 			return errors.New("so far len(items) must be 5, please check it on documents")
 		}
+
 		*l = append(*l, V5GetIndexPriceKlineItem{
 			StartTime: d[0],
 			Open:      d[1],
@@ -247,6 +255,7 @@ func (l *V5GetIndexPriceKlineList) UnmarshalJSON(data []byte) error {
 			Close:     d[4],
 		})
 	}
+
 	return nil
 }
 
@@ -311,10 +320,12 @@ func (l *V5GetPremiumIndexPriceKlineList) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, &parsedData); err != nil {
 		return err
 	}
+
 	for _, d := range parsedData {
 		if len(d) != 5 {
 			return errors.New("so far len(items) must be 5, please check it on documents")
 		}
+
 		logger.Printf("parse v5 get premium index price kline list item: %v", d)
 		*l = append(*l, V5GetPremiumIndexPriceKlineItem{
 			StartTime: d[0],
@@ -324,6 +335,7 @@ func (l *V5GetPremiumIndexPriceKlineList) UnmarshalJSON(data []byte) error {
 			Close:     d[4],
 		})
 	}
+
 	return nil
 }
 
@@ -383,6 +395,7 @@ func (r *V5GetInstrumentsInfoResult) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, &categoryJudge); err != nil {
 		return err
 	}
+
 	switch categoryJudge.Category {
 	case CategoryV5Linear, CategoryV5Inverse:
 		if err := json.Unmarshal(data, &r.LinearInverse); err != nil {
@@ -399,6 +412,7 @@ func (r *V5GetInstrumentsInfoResult) UnmarshalJSON(data []byte) error {
 	default:
 		return fmt.Errorf("unexpected category %s given", categoryJudge.Category)
 	}
+
 	return nil
 }
 
@@ -626,17 +640,22 @@ func (b *V5GetOrderbookBidAsks) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, &parsedData); err != nil {
 		return err
 	}
+
 	items := V5GetOrderbookBidAsks{}
+
 	for _, item := range parsedData {
 		if len(item) != 2 {
 			return errors.New("so far len(item) must be 2, please check it on documents")
 		}
+
 		items = append(items, V5GetOrderbookBidAsk{
 			Price:    item[0],
 			Quantity: item[1],
 		})
 	}
+
 	*b = items
+
 	return nil
 }
 
@@ -675,12 +694,15 @@ func (p V5GetTickersParam) validate() error {
 	if p.Category == CategoryV5Option && (p.Symbol == nil && p.BaseCoin == nil) {
 		return errors.New("symbol or baseCoin must be passed for option")
 	}
+
 	if p.BaseCoin != nil && p.Category != CategoryV5Option {
 		return errors.New("baseCoin is for option only")
 	}
+
 	if p.ExpDate != nil && p.Category != CategoryV5Option {
 		return errors.New("expDate is for option only")
 	}
+
 	return nil
 }
 
@@ -706,6 +728,7 @@ func (r *V5GetTickersResult) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, &categoryJudge); err != nil {
 		return err
 	}
+
 	switch categoryJudge.Category {
 	case CategoryV5Linear, CategoryV5Inverse:
 		if err := json.Unmarshal(data, &r.LinearInverse); err != nil {
@@ -722,6 +745,7 @@ func (r *V5GetTickersResult) UnmarshalJSON(data []byte) error {
 	default:
 		return fmt.Errorf("unexpected category %s given", categoryJudge.Category)
 	}
+
 	return nil
 }
 
@@ -856,6 +880,7 @@ func (p V5GetFundingRateHistoryParam) validate() error {
 	if p.Category != CategoryV5Linear && p.Category != CategoryV5Inverse {
 		return errors.New("only linear and inverse are supported for category")
 	}
+
 	return nil
 }
 
@@ -915,9 +940,11 @@ func (p V5GetPublicTradingHistoryParam) validate() error {
 	if p.BaseCoin != nil && p.Category != CategoryV5Option {
 		return errors.New("baseCoin is for option only")
 	}
+
 	if p.Symbol == "" && p.Category != CategoryV5Option {
 		return errors.New("symbol is required except for option")
 	}
+
 	return nil
 }
 
@@ -985,6 +1012,7 @@ func (p V5GetOpenInterestParam) validate() error {
 	if p.Category != CategoryV5Linear && p.Category != CategoryV5Inverse {
 		return errors.New("only linear and inverse are supported for category")
 	}
+
 	return nil
 }
 
@@ -1043,6 +1071,7 @@ func (p V5GetHistoricalVolatilityParam) validate() error {
 	if p.Category != CategoryV5Option {
 		return errors.New("only option is supported")
 	}
+
 	return nil
 }
 
@@ -1062,6 +1091,7 @@ func (r *V5GetHistoricalVolatilityResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, &tmp); err != nil {
 		return err
 	}
+
 	*r = V5GetHistoricalVolatilityResponse{
 		CommonV5Response: tmp.CommonV5Response,
 		Result: V5GetHistoricalVolatilityResult{
@@ -1158,6 +1188,7 @@ func (p V5GetRiskLimitParam) validate() error {
 	if p.Category != CategoryV5Linear && p.Category != CategoryV5Inverse {
 		return errors.New("only linear and inverse are supported for category")
 	}
+
 	return nil
 }
 

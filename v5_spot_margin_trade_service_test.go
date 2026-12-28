@@ -25,6 +25,7 @@ func TestV5SpotMarginTrade_GetState(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -51,6 +52,7 @@ func TestV5SpotMarginTrade_SwitchMode(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -75,6 +77,7 @@ func TestV5SpotMarginTrade_SetLeverage(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -115,6 +118,7 @@ func TestV5SpotMarginTrade_GetVIPMarginData(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -154,6 +158,7 @@ func TestV5SpotMarginTrade_GetCurrencyData(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -186,6 +191,7 @@ func TestV5SpotMarginTrade_GetCoinState(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -229,6 +235,7 @@ func TestV5SpotMarginTrade_GetTieredCollateralRatio(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -275,6 +282,7 @@ func TestV5SpotMarginTrade_GetPositionTiers(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -317,6 +325,7 @@ func TestV5SpotMarginTrade_GetHistoricalInterestRate(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -348,6 +357,7 @@ func TestV5SpotMarginTrade_GetLiability(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -375,6 +385,7 @@ func TestV5SpotMarginTrade_GetMaxBorrowable(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -402,6 +413,7 @@ func TestV5SpotMarginTrade_GetRepaymentAvailableAmount(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -433,6 +445,7 @@ func TestV5SpotMarginTrade_GetAutoRepayMode(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -465,6 +478,7 @@ func TestV5SpotMarginTrade_SetAutoRepayMode(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -488,6 +502,7 @@ func TestV5SpotMarginTrade_GetTradeAutoRepay(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -514,6 +529,7 @@ func TestV5SpotMarginTrade_SetTradeAutoRepay(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -543,6 +559,7 @@ func TestV5SpotMarginTrade_CreateFixedBorrow(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -602,6 +619,7 @@ func TestV5SpotMarginTrade_GetFixedBorrowContracts(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -640,6 +658,7 @@ func TestV5SpotMarginTrade_GetFixedBorrowPenaltyInterest(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -664,6 +683,7 @@ func TestV5SpotMarginTrade_CancelFixedBorrow(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -717,6 +737,7 @@ func TestV5SpotMarginTrade_GetFixedBorrowOrders(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -758,6 +779,7 @@ func TestV5SpotMarginTrade_GetFixedBorrowQuotes(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -782,6 +804,7 @@ func TestV5SpotMarginTrade_RenewFixedBorrow(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -814,6 +837,7 @@ func TestV5SpotMarginTrade_GetFixedAvailableInventory(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)
@@ -842,6 +866,7 @@ func TestV5SpotMarginTrade_GetFlexibleAvailableInventory(t *testing.T) {
 			if err != nil {
 				return nil, err
 			}
+
 			return res.Result, nil
 		},
 	}.run(t)

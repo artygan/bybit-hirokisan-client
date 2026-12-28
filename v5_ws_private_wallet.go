@@ -16,6 +16,7 @@ func (s *V5WebsocketPrivateService) SubscribeWallet(
 	if err := s.addParamWalletFunc(key, f); err != nil {
 		return nil, err
 	}
+
 	param := struct {
 		Op   string `json:"op"`
 		Args []any  `json:"args"`
@@ -23,13 +24,16 @@ func (s *V5WebsocketPrivateService) SubscribeWallet(
 		Op:   "subscribe",
 		Args: []any{V5WebsocketPrivateTopicWallet},
 	}
+
 	buf, err := json.Marshal(param)
 	if err != nil {
 		return nil, err
 	}
+
 	if err := s.writeMessage(websocket.TextMessage, buf); err != nil {
 		return nil, err
 	}
+
 	return func() error {
 		param := struct {
 			Op   string `json:"op"`
@@ -38,14 +42,18 @@ func (s *V5WebsocketPrivateService) SubscribeWallet(
 			Op:   "unsubscribe",
 			Args: []any{V5WebsocketPrivateTopicWallet},
 		}
+
 		buf, err := json.Marshal(param)
 		if err != nil {
 			return err
 		}
+
 		if err := s.writeMessage(websocket.TextMessage, buf); err != nil {
 			return err
 		}
+
 		s.removeParamWalletFunc(key)
+
 		return nil
 	}, nil
 }
@@ -115,7 +123,9 @@ func (s *V5WebsocketPrivateService) addParamWalletFunc(param V5WebsocketPrivateP
 	if _, exist := s.paramWalletMap[param]; exist {
 		return ErrAlreadyRegistered
 	}
+
 	s.paramWalletMap[param] = f
+
 	return nil
 }
 
@@ -130,5 +140,6 @@ func (s *V5WebsocketPrivateService) retrieveWalletFunc(key V5WebsocketPrivatePar
 	if !exist {
 		return nil, ErrFuncNotFound
 	}
+
 	return f, nil
 }
