@@ -33,3 +33,8 @@ func (s *TimeService) GetServerTime() (*GetServerTimeResponse, error) {
 
 	return &res, nil
 }
+
+// NewTimeService :
+func (c *Client) NewTimeService() TimeServiceI {
+	return &TimeService{c}
+}

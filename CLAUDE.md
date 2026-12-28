@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Go client library for the Bybit REST and WebSocket APIs. This checkout is a fork (`artygan/bybit-hirokisan-client`), but the module path is still `github.com/hirokisan/bybit/v2` — keep it in imports.
+Go client library for the Bybit V5 REST and WebSocket APIs. This checkout is a fork (`artygan/bybit-hirokisan-client`), but the module path is still `github.com/hirokisan/bybit/v2` — keep it in imports.
 
 ## Commands
 
@@ -45,27 +45,20 @@ After changing exported names, compile-check them without network access: `go ve
 
 Everything public lives in the single root package `bybit`; file name prefixes do the job of subpackages.
 
-- `v5_*` — the current API, where new work goes. `v5_<group>_service.go` for REST, `v5_ws_{public,private,trade}*.go` for WebSocket, `v5_enum.go` for enums.
-- `future_*`, `derivative_*`, `spot_v1.go`, `ws_spot_v1*` — deprecated API generations. Endpoints shared by several products sit in `FutureCommonService` / `DerivativeCommonService`, which the product services embed.
-- `CopyTrading`, `AccountAsset`, `USDCContract`, `Spot().V3()`, `V5().SpotLeverageToken()` are empty placeholders.
+- `v5_<group>_service.go` for REST, `v5_ws_{public,private,trade}*.go` for WebSocket, `v5_enum.go` for enums.
+- `client.go`, `client_web_socket.go`, `response.go`, `enum.go` — transport, envelope and enums without the `V5` suffix that V5 uses too.
+- The previous API generations (`Future()`, `Derivative()`, `Spot()`) are removed.
+- `V5().SpotLeverageToken()` is an empty deprecated placeholder.
 
 ### REST
 
-`Client` (`client.go`) → accessor (`client.V5()`, `client.Future()`, …) → service (`.Order()`) → method. Each service is an exported `XxxServiceI` interface plus a struct holding `*Client`.
+`Client` (`client.go`) → `client.V5()` → service (`.Order()`) → method. Each service is an exported `V5XxxServiceI` interface plus a struct holding `*Client`.
 
-Bybit generations differ in both signing and response envelope, so the transport helper and the body checker must match the generation:
-
-| | V5 | Legacy |
-|---|---|---|
-| Private helpers | `getV5Privately`, `postV5JSON` | `getPrivately`, `postJSON`, `postForm`, `deletePrivately` |
-| Signature | `X-BAPI-*` headers | `api_key`/`timestamp`/`sign` in query or body |
-| Envelope | `CommonV5Response` (`retCode`) | `CommonResponse` (`ret_code`); Derivative uses `CommonV3Response` |
-| Rate-limit error | `RateLimitV5Error` | `RateLimitError` (none for Derivative) |
-
-Public endpoints of every generation use `getPublicly`. Other API errors come back as `*ErrorResponse`; for V5 it also keeps the raw `Result` and `RetExtInfo`. Batch endpoints answer `retCode: 0` even when orders are rejected: the statuses are in `RetExtInfo` (`V5BatchRetExtInfo.Err()`).
-
-- `V5()` and `Derivative()` return a service over a **copy** of the client with a different `checkResponseBody`. Later changes to the original client (`SyncServerTime`, `With*`) do not reach services obtained earlier.
-- RSA auth (`WithAuthRSA`) works for V5 REST and for WebSocket auth. Legacy REST helpers ignore it and would sign with an empty HMAC secret.
+- Transport helpers: `getPublicly`, `getV5Privately`, `postV5JSON`. Private ones sign with the `X-BAPI-*` headers.
+- `Client.Request` checks the envelope with `checkV5ResponseBody`: rate-limit errors come back as `*RateLimitV5Error`, other API errors as `*ErrorResponse`, which also keeps the raw `Result` and `RetExtInfo`.
+- Batch endpoints answer `retCode: 0` even when orders are rejected: the statuses are in `RetExtInfo` (`V5BatchRetExtInfo.Err()`).
+- `V5()` returns a service over a **copy** of the client. Later changes to the original client (`SyncServerTime`, `With*`) do not reach services obtained earlier.
+- RSA auth (`WithAuthRSA`) works for REST and for WebSocket auth.
 
 ### WebSocket
 
@@ -77,7 +70,7 @@ Public endpoints of every generation use `getPublicly`. Other API errors come ba
 - Any error from `Run()` ends the `Start` loop and closes the connection — including an error returned by a user callback, or `func not found` for a message arriving after unsubscribe. There is no reconnect; callers handle it through `ErrHandler`.
 - `mu` guards connection writes only, not the callback maps, so subscribe before `Start`.
 - Private needs `Subscribe()` (auth) before any `SubscribeXxx`; Trade needs `Login()`. Trade methods only send a request; results come to the func set with `HandleResponse` before `Start`, and a rejected order does not end `Run()`.
-- V5 services have their own `Start(ctx, errHandler)`. Legacy spot services can also be run together with `wsClient.Start(ctx, []WebsocketExecutor)`.
+- Services have their own `Start(ctx, errHandler)`. Several can also be run together with `wsClient.Start(ctx, []WebsocketExecutor)`, which reads them in turn in one goroutine and only logs errors.
 
 ## Conventions
 

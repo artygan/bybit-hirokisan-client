@@ -84,7 +84,9 @@ func (s *V5Service) PreUpgrade() V5PreUpgradeServiceI {
 	return &V5PreUpgradeService{s.client}
 }
 
-// V5 :
+// V5 returns the services over a copy of the client: later changes to the client do not reach them.
 func (c *Client) V5() V5ServiceI {
-	return &V5Service{c.withCheckResponseBody(checkV5ResponseBody)}
+	client := *c
+
+	return &V5Service{&client}
 }

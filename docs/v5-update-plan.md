@@ -161,7 +161,7 @@
 | `AccountTypeV5`: `CONTRACT`, `SPOT`, `INVESTMENT`, `OPTION` | Classic і UTA 1.0 вимкнено 03.11.2025 | `UNIFIED`, `FUND` |
 | `InstrumentStatus`: `Pending`, `Settling`, `WAITING_ONLINE`, `ONLINE`, `DELIVERING`, `OFFLINE` | Значень немає в документації V5 | `PreLaunch`, `PendingOpen`, `Trading`, `Delivering`, `Closed` |
 | `SymbolV5BTCUSDH23` … `Z23` | Контракти 2023 року завершено | Рядок із символом |
-| `future_*`, `derivative_*`, `spot_v1*`, `ws_spot_v1*` | Попередні покоління API | Сервіси `V5()` |
+| `future_*`, `derivative_*`, `spot_v1*`, `ws_spot_v1*` | Попередні покоління API. Пізніше видалено повністю | Сервіси `V5()` |
 
 ## Етап 4. Нові endpoint-и в основних групах
 

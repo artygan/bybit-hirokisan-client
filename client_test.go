@@ -11,141 +11,41 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
+// requestWithBody calls Client.Request against a server that answers 200 with the body.
+func requestWithBody(t *testing.T, body string) error {
+	t.Helper()
+
+	const path = "/test"
+
+	server, teardown := testhelper.NewServer(
+		testhelper.WithHandlerOption(path, http.MethodGet, http.StatusOK, []byte(body)),
+	)
+	defer teardown()
+
+	req, err := http.NewRequest(http.MethodGet, server.URL+path, nil)
+	require.NoError(t, err)
+
+	var got interface{}
+	return bybit.NewTestClient().WithBaseURL(server.URL).Request(req, &got)
+}
+
 func TestClient(t *testing.T) {
 	t.Run("rate limit error", func(t *testing.T) {
-		path := "/test"
-		method := http.MethodGet
-		status := http.StatusOK
-		respBody := struct {
-			RetCode          int    `json:"ret_code"`
-			RetMsg           string `json:"ret_msg"`
-			ExtCode          string `json:"ext_code"`
-			ExtInfo          string `json:"ext_info"`
-			TimeNow          string `json:"time_now"`
-			RateLimitStatus  int    `json:"rate_limit_status"`
-			RateLimitResetMs int    `json:"rate_limit_reset_ms"`
-			RateLimit        int    `json:"rate_limit"`
-		}{
-			RetCode:          10006,
-			RetMsg:           "Too many visits!",
-			ExtCode:          "",
-			ExtInfo:          "",
-			TimeNow:          "1664610970.291886",
-			RateLimitStatus:  0,
-			RateLimitResetMs: 1664611023016,
-			RateLimit:        75,
-		}
-		bytesBody, err := json.Marshal(respBody)
-		require.NoError(t, err)
-
-		server, teardown := testhelper.NewServer(
-			testhelper.WithHandlerOption(path, method, status, bytesBody),
-		)
-		defer teardown()
-
-		req, err := http.NewRequest(method, server.URL+path, nil)
-		require.NoError(t, err)
-
-		client := bybit.NewTestClient().
-			WithBaseURL(server.URL)
-
-		var got interface{}
-		var wantErr *bybit.RateLimitError
-
-		gotErr := client.Request(req, &got)
-		assert.ErrorAs(t, gotErr, &wantErr)
+		var wantErr *bybit.RateLimitV5Error
+		require.ErrorAs(t, requestWithBody(t, `{"retCode":10006,"retMsg":"Too many visits!","result":{},"retExtInfo":{},"time":1664610970291}`), &wantErr)
+		assert.Equal(t, bybit.RetCodeV5TooManyVisits, wantErr.RetCode)
 	})
 
-	t.Run("34036, leverage not modified", func(t *testing.T) {
-		path := "/test"
-		method := http.MethodGet
-		status := http.StatusOK
-		respBody := struct {
-			RetCode          int    `json:"ret_code"`
-			RetMsg           string `json:"ret_msg"`
-			ExtCode          string `json:"ext_code"`
-			ExtInfo          string `json:"ext_info"`
-			TimeNow          string `json:"time_now"`
-			RateLimitStatus  int    `json:"rate_limit_status"`
-			RateLimitResetMs int    `json:"rate_limit_reset_ms"`
-			RateLimit        int    `json:"rate_limit"`
-		}{
-			RetCode:          34036,
-			RetMsg:           "leverage not modified",
-			ExtCode:          "",
-			ExtInfo:          "",
-			TimeNow:          "1664610970.291886",
-			RateLimitStatus:  0,
-			RateLimitResetMs: 1664611023016,
-			RateLimit:        75,
-		}
-		bytesBody, err := json.Marshal(respBody)
-		require.NoError(t, err)
-
-		server, teardown := testhelper.NewServer(
-			testhelper.WithHandlerOption(path, method, status, bytesBody),
-		)
-		defer teardown()
-
-		req, err := http.NewRequest(method, server.URL+path, nil)
-		require.NoError(t, err)
-
-		client := bybit.NewTestClient().
-			WithBaseURL(server.URL)
-
-		var got interface{}
+	t.Run("110043, leverage not modified", func(t *testing.T) {
 		var wantErr *bybit.ErrorResponse
-
-		gotErr := client.Request(req, &got)
-		assert.ErrorAs(t, gotErr, &wantErr)
-		t.Log(gotErr)
+		require.ErrorAs(t, requestWithBody(t, `{"retCode":110043,"retMsg":"leverage not modified","result":{},"retExtInfo":{},"time":1664610970291}`), &wantErr)
+		assert.Equal(t, 110043, wantErr.RetCode)
 	})
 
-	t.Run("10005, API key is invalid", func(t *testing.T) {
-		path := "/test"
-		method := http.MethodGet
-		status := http.StatusOK
-		respBody := struct {
-			RetCode          int         `json:"ret_code"`
-			RetMsg           string      `json:"ret_msg"`
-			ExtCode          string      `json:"ext_code"`
-			ExtInfo          string      `json:"ext_info"`
-			TimeNow          string      `json:"time_now"`
-			RateLimitStatus  int         `json:"rate_limit_status"`
-			RateLimitResetMs int         `json:"rate_limit_reset_ms"`
-			RateLimit        int         `json:"rate_limit"`
-			Result           interface{} `json:"result"`
-		}{
-			RetCode:          10005,
-			RetMsg:           "Permission denied, please check your API key permissions",
-			ExtCode:          "",
-			ExtInfo:          "",
-			TimeNow:          "1674306441.372007",
-			RateLimitStatus:  0,
-			RateLimitResetMs: 0,
-			RateLimit:        0,
-			Result:           struct{}{},
-		}
-		bytesBody, err := json.Marshal(respBody)
-		require.NoError(t, err)
-
-		server, teardown := testhelper.NewServer(
-			testhelper.WithHandlerOption(path, method, status, bytesBody),
-		)
-		defer teardown()
-
-		req, err := http.NewRequest(method, server.URL+path, nil)
-		require.NoError(t, err)
-
-		client := bybit.NewTestClient().
-			WithBaseURL(server.URL)
-
-		var got interface{}
+	t.Run("10005, permission denied", func(t *testing.T) {
 		var wantErr *bybit.ErrorResponse
-
-		gotErr := client.Request(req, &got)
-		assert.ErrorAs(t, gotErr, &wantErr)
-		t.Log(gotErr)
+		require.ErrorAs(t, requestWithBody(t, `{"retCode":10005,"retMsg":"Permission denied, please check your API key permissions.","result":{},"retExtInfo":{},"time":1674306441372}`), &wantErr)
+		assert.Equal(t, 10005, wantErr.RetCode)
 	})
 
 	t.Run("403, access denied", func(t *testing.T) {

@@ -22,5 +22,5 @@ $ make test
 
 Test specific method
 ```
-$ make test-spec BYBIT_TEST_METHOD=TestBalance
+$ make test-spec BYBIT_TEST_METHOD=TestGetKline
 ```

@@ -83,16 +83,6 @@ const (
 	OrderStatusActive = OrderStatus("Active")
 )
 
-// Order :
-type Order string
-
-const (
-	// OrderDesc :
-	OrderDesc = "desc"
-	// OrderAsc :
-	OrderAsc = "asc"
-)
-
 // TimeInForce :
 type TimeInForce string
 
@@ -106,8 +96,7 @@ const (
 	// TimeInForcePostOnly :
 	TimeInForcePostOnly = TimeInForce("PostOnly")
 
-	// Values of the V5 API. GoodTillCancel, ImmediateOrCancel and FillOrKill above are
-	// what the previous API generations use.
+	// Values from the V5 documentation. Prefer them to GoodTillCancel, ImmediateOrCancel and FillOrKill above.
 
 	// TimeInForceGTC : GoodTillCancel for V5
 	TimeInForceGTC = TimeInForce("GTC")
@@ -207,28 +196,4 @@ const (
 	TpSlModeFull = TpSlMode("Full")
 	// TpSlModePartial :
 	TpSlModePartial = TpSlMode("Partial")
-)
-
-// ExecType :
-type ExecType string
-
-const (
-	// ExecTypeTrade :
-	ExecTypeTrade = ExecType("Trade")
-	// ExecTypeAdlTrade :
-	ExecTypeAdlTrade = ExecType("AdlTrade")
-	// ExecTypeFunding :
-	ExecTypeFunding = ExecType("Funding")
-	// ExecTypeBustTrade :
-	ExecTypeBustTrade = ExecType("BustTrade")
-)
-
-// Direction :
-type Direction string
-
-const (
-	// DirectionPrev :
-	DirectionPrev = Direction("prev")
-	// DirectionNext :
-	DirectionNext = Direction("next")
 )

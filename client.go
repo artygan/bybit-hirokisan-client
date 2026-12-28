@@ -18,9 +18,7 @@ import (
 	"log"
 	"net/http"
 	"net/url"
-	"sort"
 	"strconv"
-	"strings"
 	"time"
 )
 
@@ -48,7 +46,6 @@ type Client struct {
 
 	referer string
 
-	checkResponseBody        checkResponseBodyFunc
 	syncTimeDeltaNanoSeconds int64
 }
 
@@ -65,8 +62,7 @@ func NewClient() *Client {
 
 		logger: newDefaultLogger(),
 
-		baseURL:           MainNetBaseURL,
-		checkResponseBody: checkResponseBody,
+		baseURL: MainNetBaseURL,
 	}
 }
 
@@ -131,12 +127,6 @@ func (c *Client) WithAuthRSA(key string, privateKeyPEM string) *Client {
 	return c
 }
 
-func (c Client) withCheckResponseBody(f checkResponseBodyFunc) *Client {
-	c.checkResponseBody = f
-
-	return &c
-}
-
 // WithBaseURL :
 func (c *Client) WithBaseURL(url string) *Client {
 	c.baseURL = url
@@ -173,10 +163,7 @@ func (c *Client) Request(req *http.Request, dst interface{}) (err error) {
 			return err
 		}
 
-		if c.checkResponseBody == nil {
-			return errors.New("checkResponseBody func should be set")
-		}
-		if err := c.checkResponseBody(body); err != nil {
+		if err := checkV5ResponseBody(body); err != nil {
 			return err
 		}
 
@@ -220,42 +207,6 @@ func (c *Client) hasAuth() bool {
 		return c.key != "" && c.privateKey != nil
 	}
 	return c.key != "" && c.secret != ""
-}
-
-func (c *Client) populateSignature(src url.Values) url.Values {
-	if src == nil {
-		src = url.Values{}
-	}
-
-	src.Add("api_key", c.key)
-	src.Add("timestamp", strconv.FormatInt(c.getTimestamp(), 10))
-	if c.referer != "" {
-		src.Add("referer", c.referer)
-	}
-	src.Add("sign", getSignature(src, c.secret))
-
-	return src
-}
-
-func (c *Client) populateSignatureForBody(src []byte) []byte {
-	body := map[string]interface{}{}
-	if err := json.Unmarshal(src, &body); err != nil {
-		panic(err)
-	}
-
-	body["api_key"] = c.key
-	body["timestamp"] = strconv.FormatInt(c.getTimestamp(), 10)
-	if c.referer != "" {
-		body["referer"] = c.referer
-	}
-	body["sign"] = getSignatureForBody(body, c.secret)
-
-	result, err := json.Marshal(body)
-	if err != nil {
-		panic(err)
-	}
-
-	return result
 }
 
 func getV5Signature(
@@ -332,81 +283,12 @@ func getV5SignatureForBodyRSA(
 	return base64.StdEncoding.EncodeToString(signature)
 }
 
-func getSignature(src url.Values, key string) string {
-	keys := make([]string, len(src))
-	i := 0
-	_val := ""
-	for k := range src {
-		keys[i] = k
-		i++
-	}
-	sort.Strings(keys)
-	for _, k := range keys {
-		_val += k + "=" + src.Get(k) + "&"
-	}
-	_val = _val[0 : len(_val)-1]
-	h := hmac.New(sha256.New, []byte(key))
-	_, err := io.WriteString(h, _val)
-	if err != nil {
-		panic(err)
-	}
-
-	return fmt.Sprintf("%x", h.Sum(nil))
-}
-
-func getSignatureForBody(src map[string]interface{}, key string) string {
-	keys := make([]string, len(src))
-	i := 0
-	_val := ""
-	for k := range src {
-		keys[i] = k
-		i++
-	}
-	sort.Strings(keys)
-	for _, k := range keys {
-		_val += k + "=" + fmt.Sprintf("%v", src[k]) + "&"
-	}
-	_val = _val[0 : len(_val)-1]
-	h := hmac.New(sha256.New, []byte(key))
-	_, err := io.WriteString(h, _val)
-	if err != nil {
-		panic(err)
-	}
-
-	return fmt.Sprintf("%x", h.Sum(nil))
-}
-
 func (c *Client) getPublicly(path string, query url.Values, dst interface{}) error {
 	u, err := url.Parse(c.baseURL)
 	if err != nil {
 		return err
 	}
 	u.Path = path
-	u.RawQuery = query.Encode()
-
-	req, err := http.NewRequest(http.MethodGet, u.String(), nil)
-	if err != nil {
-		return err
-	}
-
-	if err := c.Request(req, &dst); err != nil {
-		return err
-	}
-
-	return nil
-}
-
-func (c *Client) getPrivately(path string, query url.Values, dst interface{}) error {
-	if !c.hasAuth() {
-		return fmt.Errorf("this is private endpoint, please set api key and secret")
-	}
-
-	u, err := url.Parse(c.baseURL)
-	if err != nil {
-		return err
-	}
-	u.Path = path
-	query = c.populateSignature(query)
 	u.RawQuery = query.Encode()
 
 	req, err := http.NewRequest(http.MethodGet, u.String(), nil)
@@ -462,32 +344,6 @@ func (c *Client) getV5Privately(path string, query url.Values, dst interface{}) 
 	return nil
 }
 
-func (c *Client) postJSON(path string, body []byte, dst interface{}) error {
-	if !c.hasAuth() {
-		return fmt.Errorf("this is private endpoint, please set api key and secret")
-	}
-
-	u, err := url.Parse(c.baseURL)
-	if err != nil {
-		return err
-	}
-	u.Path = path
-
-	body = c.populateSignatureForBody(body)
-
-	req, err := http.NewRequest(http.MethodPost, u.String(), bytes.NewBuffer(body))
-	if err != nil {
-		return err
-	}
-	req.Header.Set("Content-Type", "application/json")
-
-	if err := c.Request(req, &dst); err != nil {
-		return err
-	}
-
-	return nil
-}
-
 func (c *Client) postV5JSON(path string, body []byte, dst interface{}) error {
 	if !c.hasAuth() {
 		return fmt.Errorf("this is private endpoint, please set api key and secret")
@@ -523,60 +379,6 @@ func (c *Client) postV5JSON(path string, body []byte, dst interface{}) error {
 	}
 	if c.referer != "" {
 		req.Header.Set("X-Referer", c.referer)
-	}
-
-	if err := c.Request(req, &dst); err != nil {
-		return err
-	}
-
-	return nil
-}
-
-func (c *Client) postForm(path string, body url.Values, dst interface{}) error {
-	if !c.hasAuth() {
-		return fmt.Errorf("this is private endpoint, please set api key and secret")
-	}
-
-	u, err := url.Parse(c.baseURL)
-	if err != nil {
-		return nil
-	}
-	u.Path = path
-
-	body = c.populateSignature(body)
-
-	req, err := http.NewRequest(http.MethodPost, u.String(), strings.NewReader(body.Encode()))
-	if err != nil {
-		return err
-	}
-	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
-	if err != nil {
-		return err
-	}
-
-	if err := c.Request(req, &dst); err != nil {
-		return err
-	}
-
-	return nil
-}
-
-func (c *Client) deletePrivately(path string, query url.Values, dst interface{}) error {
-	if !c.hasAuth() {
-		return fmt.Errorf("this is private endpoint, please set api key and secret")
-	}
-
-	u, err := url.Parse(c.baseURL)
-	if err != nil {
-		return err
-	}
-	u.Path = path
-	query = c.populateSignature(query)
-	u.RawQuery = query.Encode()
-
-	req, err := http.NewRequest(http.MethodDelete, u.String(), nil)
-	if err != nil {
-		return err
 	}
 
 	if err := c.Request(req, &dst); err != nil {

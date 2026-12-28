@@ -19,9 +19,8 @@ type TestClient struct {
 func NewTestClient() *TestClient {
 	return &TestClient{
 		Client: &Client{
-			httpClient:        &http.Client{},
-			baseURL:           TestNetBaseURL,
-			checkResponseBody: checkResponseBody,
+			httpClient: &http.Client{},
+			baseURL:    TestNetBaseURL,
 		},
 	}
 }

@@ -6,6 +6,14 @@ This release brings the V5 API in line with the Bybit documentation of December 
 
 ### Breaking changes
 
+Removed, use `V5()` instead:
+
+- All previous generations of the REST API with their types and enums: `Future()`, `Derivative()` and `Spot()` of `Client`.
+- The empty services `AccountAsset()`, `CopyTrading()` and `USDCContract()`.
+- The spot v1 WebSocket: `Spot()` of `WebSocketClient`. Bybit does not serve it any more.
+- `CommonResponse`, `CommonV3Response` and `RateLimitError`. V5 returns `CommonV5Response` and `RateLimitV5Error`.
+- The enums `ExecType`, `Direction` and `Order`, which V5 does not use. For executions there is `ExecTypeV5`.
+
 Types:
 
 - `V5WithdrawParam`: `AccountType` is required and has the type `WithdrawAccountTypeV5`; `ForceChain` is `*int`.
@@ -25,6 +33,7 @@ Interfaces:
 
 Behaviour:
 
+- `Client.Request` checks the V5 envelope (`retCode`) and not the one of the previous generations (`ret_code`).
 - WebSocket trade: `CreateOrder` and `CancelOrder` return an error unless they get exactly one order, because Bybit accepts only one. Use `BatchCreateOrder` and `BatchCancelOrder`.
 - WebSocket trade: a rejected login is returned by `Run` as an error, so `Start` ends and calls the error handler. Before, it was ignored.
 - WebSocket public: a rejected subscription is returned by `Run` as an error, so `Start` ends and calls the error handler. Before, it was ignored.
@@ -77,7 +86,6 @@ Hosts:
 - `SetRiskLimit`: Bybit adjusts the risk limit automatically.
 - `V5().SpotLeverageToken()`: Bybit has removed leveraged tokens.
 - Account types other than `UNIFIED` and `FUND`, instrument statuses that V5 does not return, and symbols of expired contracts.
-- All previous generations of the API: `Future()`, `Derivative()`, `Spot()` and others. Use `V5()`.
 
 ## v2.39.1
 
