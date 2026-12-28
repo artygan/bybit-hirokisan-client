@@ -8,7 +8,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hirokisan/bybit/v2/testhelper"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -47,7 +46,7 @@ func TestV5WebsocketTrade_Orders(t *testing.T) {
 					Side:      SideBuy,
 					OrderType: OrderTypeLimit,
 					Qty:       "10",
-					Price:     testhelper.Ptr("500"),
+					Price:     new("500"),
 				}}, opts...)
 			},
 		},
@@ -60,8 +59,8 @@ func TestV5WebsocketTrade_Orders(t *testing.T) {
 				return svc.AmendOrder(V5AmendOrderParam{
 					Category:    CategoryV5Linear,
 					Symbol:      "SOLUSDT",
-					OrderLinkID: testhelper.Ptr("link-1"),
-					Qty:         testhelper.Ptr("20"),
+					OrderLinkID: new("link-1"),
+					Qty:         new("20"),
 				}, opts...)
 			},
 		},
@@ -74,7 +73,7 @@ func TestV5WebsocketTrade_Orders(t *testing.T) {
 				return svc.CancelOrder([]*V5CancelOrderParam{{
 					Category:    CategoryV5Linear,
 					Symbol:      "SOLUSDT",
-					OrderLinkID: testhelper.Ptr("link-1"),
+					OrderLinkID: new("link-1"),
 				}}, opts...)
 			},
 		},
@@ -91,7 +90,7 @@ func TestV5WebsocketTrade_Orders(t *testing.T) {
 						Side:        SideBuy,
 						OrderType:   OrderTypeMarket,
 						Qty:         "10",
-						OrderLinkID: testhelper.Ptr("link-1"),
+						OrderLinkID: new("link-1"),
 					}},
 				}, opts...)
 			},
@@ -106,8 +105,8 @@ func TestV5WebsocketTrade_Orders(t *testing.T) {
 					Category: CategoryV5Linear,
 					Request: []V5BatchAmendOrderItem{{
 						Symbol:      "SOLUSDT",
-						OrderLinkID: testhelper.Ptr("link-1"),
-						Price:       testhelper.Ptr("501"),
+						OrderLinkID: new("link-1"),
+						Price:       new("501"),
 					}},
 				}, opts...)
 			},
@@ -122,7 +121,7 @@ func TestV5WebsocketTrade_Orders(t *testing.T) {
 					Category: CategoryV5Linear,
 					Request: []V5BatchCancelOrderItem{{
 						Symbol:      "SOLUSDT",
-						OrderLinkID: testhelper.Ptr("link-1"),
+						OrderLinkID: new("link-1"),
 					}},
 				}, opts...)
 			},

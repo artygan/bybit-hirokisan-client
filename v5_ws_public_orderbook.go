@@ -19,11 +19,11 @@ func (s *V5WebsocketPublicService) SubscribeOrderBook(
 		return nil, err
 	}
 	param := struct {
-		Op   string        `json:"op"`
-		Args []interface{} `json:"args"`
+		Op   string `json:"op"`
+		Args []any  `json:"args"`
 	}{
 		Op:   "subscribe",
-		Args: []interface{}{key.Topic()},
+		Args: []any{key.Topic()},
 	}
 	buf, err := json.Marshal(param)
 	if err != nil {
@@ -34,11 +34,11 @@ func (s *V5WebsocketPublicService) SubscribeOrderBook(
 	}
 	return func() error {
 		param := struct {
-			Op   string        `json:"op"`
-			Args []interface{} `json:"args"`
+			Op   string `json:"op"`
+			Args []any  `json:"args"`
 		}{
 			Op:   "unsubscribe",
-			Args: []interface{}{key.Topic()},
+			Args: []any{key.Topic()},
 		}
 		buf, err := json.Marshal(param)
 		if err != nil {
@@ -95,7 +95,6 @@ func (b *V5WebsocketPublicOrderBookBids) UnmarshalJSON(data []byte) error {
 	}
 	items := make(V5WebsocketPublicOrderBookBids, len(parsedData))
 	for i, item := range parsedData {
-		item := item
 		if len(item) != 2 {
 			return errors.New("so far len(item) must be 2, please check it on documents")
 		}
@@ -120,7 +119,6 @@ func (b *V5WebsocketPublicOrderBookAsks) UnmarshalJSON(data []byte) error {
 	}
 	items := make(V5WebsocketPublicOrderBookAsks, len(parsedData))
 	for i, item := range parsedData {
-		item := item
 		if len(item) != 2 {
 			return errors.New("so far len(item) must be 2, please check it on documents")
 		}

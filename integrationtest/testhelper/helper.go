@@ -41,7 +41,7 @@ func SaveToFile(name string, b []byte) error {
 }
 
 // ConvertToJSON :
-func ConvertToJSON(src interface{}) []byte {
+func ConvertToJSON(src any) []byte {
 	res, _ := json.MarshalIndent(src, "", "  ")
 	return res
 }
@@ -60,6 +60,8 @@ func UpdateFile(t *testing.T, filename string, b []byte) {
 }
 
 // Ptr returns a pointer to v, for the optional request params.
+//
+//go:fix inline
 func Ptr[T any](v T) *T {
-	return &v
+	return new(v)
 }

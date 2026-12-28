@@ -197,7 +197,7 @@ func (r *V5WebsocketPublicTickerData) UnmarshalJSON(data []byte) error {
 }
 
 // parseResponse :
-func (s *V5WebsocketPublicService) parseResponse(respBody []byte, response interface{}) error {
+func (s *V5WebsocketPublicService) parseResponse(respBody []byte, response any) error {
 	if err := json.Unmarshal(respBody, &response); err != nil {
 		return err
 	}

@@ -34,14 +34,14 @@ func TestExampleClient_WithAuthRSA(t *testing.T) {
 		// Response is bogus, just for testing
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusOK)
-		_ = json.NewEncoder(w).Encode(map[string]interface{}{
+		_ = json.NewEncoder(w).Encode(map[string]any{
 			"retCode": 0,
 			"retMsg":  "OK",
-			"result": map[string]interface{}{
-				"list": []interface{}{
-					map[string]interface{}{
+			"result": map[string]any{
+				"list": []any{
+					map[string]any{
 						"accountType": "UNIFIED",
-						"coin":        []interface{}{},
+						"coin":        []any{},
 					},
 				},
 			},

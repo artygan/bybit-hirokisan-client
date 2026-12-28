@@ -49,7 +49,7 @@ type WebSocketClient struct {
 	maxActiveTime time.Duration
 }
 
-func (c *WebSocketClient) debugf(format string, v ...interface{}) {
+func (c *WebSocketClient) debugf(format string, v ...any) {
 	if c.debug {
 		c.logger.Printf(format, v...)
 	}
@@ -189,11 +189,11 @@ func (c *WebSocketClient) buildAuthParam() ([]byte, error) {
 	}
 
 	param := struct {
-		Op   string        `json:"op"`
-		Args []interface{} `json:"args"`
+		Op   string `json:"op"`
+		Args []any  `json:"args"`
 	}{
 		Op:   "auth",
-		Args: []interface{}{c.key, expires, signature},
+		Args: []any{c.key, expires, signature},
 	}
 	buf, err := json.Marshal(param)
 	if err != nil {

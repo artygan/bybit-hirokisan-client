@@ -10,17 +10,18 @@ import (
 // Compare :
 func Compare(
 	t *testing.T,
-	want interface{},
-	got interface{},
+	want any,
+	got any,
 ) {
 	assert.JSONEq(t, string(convertToJSON(want)), string(convertToJSON(got)))
 }
 
-func convertToJSON(src interface{}) []byte {
+func convertToJSON(src any) []byte {
 	res, _ := json.MarshalIndent(src, "", "  ")
 	return res
 }
 
+//go:fix inline
 func Ptr[T any](v T) *T {
-	return &v
+	return new(v)
 }

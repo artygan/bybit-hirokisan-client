@@ -56,7 +56,7 @@ func TestV5WebsocketPublic_NewTopics(t *testing.T) {
 		message string
 		// want is the message as it is passed to the function, if it differs from the original one
 		want      string
-		subscribe func(svc V5WebsocketPublicServiceI, f func(resp interface{}) error) (func() error, error)
+		subscribe func(svc V5WebsocketPublicServiceI, f func(resp any) error) (func() error, error)
 	}{
 		{
 			topic:   "orderbook.full.MNTUSDT",
@@ -74,7 +74,7 @@ func TestV5WebsocketPublic_NewTopics(t *testing.T) {
 				},
 				"cts": 1784103477730
 			}`,
-			subscribe: func(svc V5WebsocketPublicServiceI, f func(resp interface{}) error) (func() error, error) {
+			subscribe: func(svc V5WebsocketPublicServiceI, f func(resp any) error) (func() error, error) {
 				return svc.SubscribeFullOrderBook(
 					V5WebsocketPublicFullOrderBookParamKey{Symbol: "MNTUSDT"},
 					func(resp V5WebsocketPublicFullOrderBookResponse) error { return f(resp) },
@@ -92,7 +92,7 @@ func TestV5WebsocketPublic_NewTopics(t *testing.T) {
 					{"c": "BTC", "s": "BTCUSD", "b": "-5421.29889888", "mb": "", "i_pr": "-0.3", "pr": "0", "adl_tt": "10000", "adl_sr": ""}
 				]
 			}`,
-			subscribe: func(svc V5WebsocketPublicServiceI, f func(resp interface{}) error) (func() error, error) {
+			subscribe: func(svc V5WebsocketPublicServiceI, f func(resp any) error) (func() error, error) {
 				return svc.SubscribeAdlAlert(
 					V5WebsocketPublicAdlAlertParamKey{ContractGroup: ContractGroupV5Inverse},
 					func(resp V5WebsocketPublicAdlAlertResponse) error { return f(resp) },
@@ -102,7 +102,7 @@ func TestV5WebsocketPublic_NewTopics(t *testing.T) {
 		{
 			topic:   "insurance.USDT",
 			message: v5InsuranceMessage,
-			subscribe: func(svc V5WebsocketPublicServiceI, f func(resp interface{}) error) (func() error, error) {
+			subscribe: func(svc V5WebsocketPublicServiceI, f func(resp any) error) (func() error, error) {
 				return svc.SubscribeInsurance(
 					V5WebsocketPublicInsuranceParamKey{ContractGroup: ContractGroupV5USDT},
 					func(resp V5WebsocketPublicInsuranceResponse) error { return f(resp) },
@@ -112,7 +112,7 @@ func TestV5WebsocketPublic_NewTopics(t *testing.T) {
 		{
 			topic:   "priceLimit.BTCUSDT",
 			message: v5PriceLimitMessage,
-			subscribe: func(svc V5WebsocketPublicServiceI, f func(resp interface{}) error) (func() error, error) {
+			subscribe: func(svc V5WebsocketPublicServiceI, f func(resp any) error) (func() error, error) {
 				return svc.SubscribePriceLimit(
 					V5WebsocketPublicPriceLimitParamKey{Symbol: SymbolV5BTCUSDT},
 					func(resp V5WebsocketPublicPriceLimitResponse) error { return f(resp) },
@@ -125,8 +125,8 @@ func TestV5WebsocketPublic_NewTopics(t *testing.T) {
 			svc, err := client.V5().Public(CategoryV5Linear)
 			require.NoError(t, err)
 
-			var got interface{}
-			f := func(resp interface{}) error {
+			var got any
+			f := func(resp any) error {
 				got = resp
 				return errStop
 			}

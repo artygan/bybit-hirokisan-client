@@ -24,8 +24,8 @@ func TestV5Asset_CreateInternalTransfer(t *testing.T) {
 		path := "/v5/asset/transfer/inter-transfer"
 		method := http.MethodPost
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"transferId": "42c0cfb0-6bca-c242-bc76-4e6df6cbcb16",
 				"status":     "SUCCESS",
 			},
@@ -61,8 +61,8 @@ func TestV5Asset_CreateInternalTransfer(t *testing.T) {
 		path := "/v5/asset/transfer/inter-transfer"
 		method := http.MethodPost
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"transferId": "42c0cfb0-6bca-c242-bc76-4e6df6cbcb16",
 			},
 		}
@@ -89,9 +89,9 @@ func TestV5Asset_GetInternalTransferRecords(t *testing.T) {
 		path := "/v5/asset/transfer/query-inter-transfer-list"
 		method := http.MethodGet
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
-				"list": []map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
+				"list": []map[string]any{
 					{
 						"transferId":      "selfTransfer_5ce5b8d9-8477-4bc6-91a4-9a98dad6dc65",
 						"coin":            "BTC",
@@ -129,9 +129,9 @@ func TestV5Asset_GetInternalTransferRecords(t *testing.T) {
 		path := "/v5/asset/transfer/query-inter-transfer-list"
 		method := http.MethodGet
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
-				"list": []map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
+				"list": []map[string]any{
 					{
 						"transferId":      "selfTransfer_5ce5b8d9-8477-4bc6-91a4-9a98dad6dc65",
 						"coin":            "BTC",
@@ -176,8 +176,8 @@ func TestV5Asset_CreateUniversalTransfer(t *testing.T) {
 		path := "/v5/asset/transfer/universal-transfer"
 		method := http.MethodPost
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"transferId": "be7a2462-1138-4e27-80b1-62653f24925e",
 				"status":     "SUCCESS",
 			},
@@ -215,8 +215,8 @@ func TestV5Asset_CreateUniversalTransfer(t *testing.T) {
 		path := "/v5/asset/transfer/universal-transfer"
 		method := http.MethodPost
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"transferId": "42c0cfb0-6bca-c242-bc76-4e6df6cbcb16",
 			},
 		}
@@ -239,16 +239,16 @@ func TestV5Asset_CreateUniversalTransfer(t *testing.T) {
 func TestV5Asset_GetUniversalTransferRecords(t *testing.T) {
 	t.Run("success", func(t *testing.T) {
 		param := V5GetUniversalTransferRecordsParam{
-			Limit:  testhelper.Ptr(1),
-			Cursor: testhelper.Ptr("eyJtaW5JRCI6MTc5NjU3OCwibWF4SUQiOjE3OTY1Nzh9"),
+			Limit:  new(1),
+			Cursor: new("eyJtaW5JRCI6MTc5NjU3OCwibWF4SUQiOjE3OTY1Nzh9"),
 		}
 
 		path := "/v5/asset/transfer/query-universal-transfer-list"
 		method := http.MethodGet
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
-				"list": []map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
+				"list": []map[string]any{
 					{
 						"transferId":      "universalTransfer_4c3cfe2f-85cb-11ed-ac09-9e37823c81cd_533285",
 						"withdrawReqId":   "30effa41-501f-4020-acd8-e57d9f81e23d",
@@ -286,16 +286,16 @@ func TestV5Asset_GetUniversalTransferRecords(t *testing.T) {
 	})
 	t.Run("authentication required", func(t *testing.T) {
 		param := V5GetUniversalTransferRecordsParam{
-			Limit:  testhelper.Ptr(1),
-			Cursor: testhelper.Ptr("eyJtaW5JRCI6MTc5NjU3OCwibWF4SUQiOjE3OTY1Nzh9"),
+			Limit:  new(1),
+			Cursor: new("eyJtaW5JRCI6MTc5NjU3OCwibWF4SUQiOjE3OTY1Nzh9"),
 		}
 
 		path := "/v5/asset/transfer/query-universal-transfer-list"
 		method := http.MethodGet
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
-				"list": []map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
+				"list": []map[string]any{
 					{
 						"transferId":      "universalTransfer_4c3cfe2f-85cb-11ed-ac09-9e37823c81cd_533285",
 						"coin":            "USDC",
@@ -334,9 +334,9 @@ func TestV5Asset_GetDepositRecords(t *testing.T) {
 		path := "/v5/asset/deposit/query-record"
 		method := http.MethodGet
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
-				"rows": []map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
+				"rows": []map[string]any{
 					{
 						"coin":                "USDT",
 						"chain":               "ETH",
@@ -387,9 +387,9 @@ func TestV5Asset_GetDepositRecords(t *testing.T) {
 		path := "/v5/asset/deposit/query-record"
 		method := http.MethodGet
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
-				"rows": []map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
+				"rows": []map[string]any{
 					{
 						"coin":          "USDT",
 						"chain":         "ETH",
@@ -431,9 +431,9 @@ func TestV5Asset_GetSubDepositRecords(t *testing.T) {
 		path := "/v5/asset/deposit/query-sub-member-record"
 		method := http.MethodGet
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
-				"rows":           []map[string]interface{}{},
+		respBody := map[string]any{
+			"result": map[string]any{
+				"rows":           []map[string]any{},
 				"nextPageCursor": "",
 			},
 		}
@@ -461,9 +461,9 @@ func TestV5Asset_GetSubDepositRecords(t *testing.T) {
 		path := "/v5/asset/deposit/query-sub-member-record"
 		method := http.MethodGet
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
-				"rows":           []map[string]interface{}{},
+		respBody := map[string]any{
+			"result": map[string]any{
+				"rows":           []map[string]any{},
 				"nextPageCursor": "",
 			},
 		}
@@ -490,9 +490,9 @@ func TestV5Asset_GetInternalDepositRecords(t *testing.T) {
 		path := "/v5/asset/deposit/query-internal-record"
 		method := http.MethodGet
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
-				"rows": []map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
+				"rows": []map[string]any{
 					{
 						"id":                  "1103",
 						"amount":              "0.1",
@@ -535,9 +535,9 @@ func TestV5Asset_GetInternalDepositRecords(t *testing.T) {
 		path := "/v5/asset/deposit/query-internal-record"
 		method := http.MethodGet
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
-				"rows":           []map[string]interface{}{},
+		respBody := map[string]any{
+			"result": map[string]any{
+				"rows":           []map[string]any{},
 				"nextPageCursor": "",
 			},
 		}
@@ -564,11 +564,11 @@ func TestV5Asset_GetMasterDepositAddress(t *testing.T) {
 		path := "/v5/asset/deposit/query-address"
 		method := http.MethodGet
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"coin": "eth",
-				"chains": []interface{}{
-					map[string]interface{}{
+				"chains": []any{
+					map[string]any{
 						"chainType":         "ERC20",
 						"contractAddress":   "831ec7",
 						"addressDeposit":    "0xd9e1cd77afa0e50b452a62fbb68a3340602286c3",
@@ -603,8 +603,8 @@ func TestV5Asset_GetMasterDepositAddress(t *testing.T) {
 		path := "/v5/asset/deposit/query-address"
 		method := http.MethodGet
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"coin": "eth",
 			},
 		}
@@ -631,9 +631,9 @@ func TestV5Asset_GetWithdrawalRecords(t *testing.T) {
 		path := "/v5/asset/withdraw/query-record"
 		method := http.MethodGet
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
-				"rows":           []map[string]interface{}{},
+		respBody := map[string]any{
+			"result": map[string]any{
+				"rows":           []map[string]any{},
 				"nextPageCursor": "",
 			},
 		}
@@ -661,9 +661,9 @@ func TestV5Asset_GetWithdrawalRecords(t *testing.T) {
 		path := "/v5/asset/withdraw/query-record"
 		method := http.MethodGet
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
-				"rows":           []map[string]interface{}{},
+		respBody := map[string]any{
+			"result": map[string]any{
+				"rows":           []map[string]any{},
 				"nextPageCursor": "",
 			},
 		}
@@ -690,14 +690,14 @@ func TestV5Asset_GetCoinInfo(t *testing.T) {
 		path := "/v5/asset/coin/query-info"
 		method := http.MethodGet
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
-				"rows": []map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
+				"rows": []map[string]any{
 					{
 						"name":         "BTC",
 						"coin":         "BTC",
 						"remainAmount": "1500",
-						"chains": []map[string]interface{}{
+						"chains": []map[string]any{
 							{
 								"chain":                 "BTC",
 								"chainType":             "BTC",
@@ -742,14 +742,14 @@ func TestV5Asset_GetCoinInfo(t *testing.T) {
 		path := "/v5/asset/coin/query-info"
 		method := http.MethodGet
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
-				"rows": []map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
+				"rows": []map[string]any{
 					{
 						"name":         "BTC",
 						"coin":         "BTC",
 						"remainAmount": "1500",
-						"chains": []map[string]interface{}{
+						"chains": []map[string]any{
 							{
 								"chain":                 "BTC",
 								"chainType":             "BTC",
@@ -791,11 +791,11 @@ func TestV5Asset_GetAllCoinsBalance(t *testing.T) {
 		path := "/v5/asset/transfer/query-account-coins-balance"
 		method := http.MethodGet
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"memberId":    "XXXX",
 				"accountType": "FUND",
-				"balance": []map[string]interface{}{
+				"balance": []map[string]any{
 					{
 						"coin":            "USDC",
 						"transferBalance": "0",
@@ -829,11 +829,11 @@ func TestV5Asset_GetAllCoinsBalance(t *testing.T) {
 		path := "/v5/asset/transfer/query-account-coins-balance"
 		method := http.MethodGet
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"memberId":    "XXXX",
 				"accountType": "FUND",
-				"balance": []map[string]interface{}{
+				"balance": []map[string]any{
 					{
 						"coin":            "USDC",
 						"transferBalance": "0",
@@ -863,21 +863,21 @@ func TestV5Asset_Withdraw(t *testing.T) {
 	t.Run("success", func(t *testing.T) {
 		param := V5WithdrawParam{
 			Coin:        CoinETH,
-			Chain:       testhelper.Ptr("ETH"),
+			Chain:       new("ETH"),
 			Address:     "0x99ced129603abc771c0dabe935c326ff6c86645d",
 			Tag:         nil,
 			Amount:      "24",
 			Timestamp:   1672196561407,
-			ForceChain:  testhelper.Ptr(1),
+			ForceChain:  new(1),
 			AccountType: WithdrawAccountTypeV5FUND,
-			FeeType:     testhelper.Ptr(0),
+			FeeType:     new(0),
 		}
 
 		path := "/v5/asset/withdraw/create"
 		method := http.MethodPost
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"id": "42c0cfb0-6bca-c242-bc76-4e6df6cbcb16",
 			},
 		}
@@ -903,21 +903,21 @@ func TestV5Asset_Withdraw(t *testing.T) {
 	t.Run("authentication required", func(t *testing.T) {
 		param := V5WithdrawParam{
 			Coin:        CoinETH,
-			Chain:       testhelper.Ptr("ETH"),
+			Chain:       new("ETH"),
 			Address:     "0x99ced129603abc771c0dabe935c326ff6c86645d",
 			Tag:         nil,
 			Amount:      "24",
 			Timestamp:   1672196561407,
-			ForceChain:  testhelper.Ptr(1),
+			ForceChain:  new(1),
 			AccountType: WithdrawAccountTypeV5FUND,
-			FeeType:     testhelper.Ptr(0),
+			FeeType:     new(0),
 		}
 
 		path := "/v5/asset/withdraw/create"
 		method := http.MethodPost
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"transferId": "42c0cfb0-6bca-c242-bc76-4e6df6cbcb16",
 			},
 		}
@@ -940,13 +940,13 @@ func TestV5Asset_Withdraw(t *testing.T) {
 func TestV5Asset_Withdraw_Request(t *testing.T) {
 	param := V5WithdrawParam{
 		Coin:          CoinETH,
-		Chain:         testhelper.Ptr("ETH"),
+		Chain:         new("ETH"),
 		Address:       "0x99ced129603abc771c0dabe935c326ff6c86645d",
 		Amount:        "24",
 		Timestamp:     1672196561407,
-		ForceChain:    testhelper.Ptr(0),
+		ForceChain:    new(0),
 		AccountType:   WithdrawAccountTypeV5UTA,
-		Questionnaire: testhelper.Ptr(`{"key":"value"}`),
+		Questionnaire: new(`{"key":"value"}`),
 	}
 
 	url, got := newV5CaptureServer(t, "/v5/asset/withdraw/create", `{"result":{"id":"10195"}}`)
@@ -984,11 +984,11 @@ func TestV5Asset_SubmitDepositOriginatorInfo(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1672197228408
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Asset().SubmitDepositOriginatorInfo(V5SubmitDepositOriginatorInfoParam{
 				Questionnaire: "{\"walletType\":0,\"vaspCode\":\"BINANCEUS_VASP\",\"legalType\":\"individual\",\"firstName\":\"John\",\"lastName\":\"Smith\",\"transactionPurpose\":\"Personal investment in long-term holdings\"}",
 				DepositID:     1234567890,
-				SubAccountID:  testhelper.Ptr(int64(0)),
+				SubAccountID:  new(int64(0)),
 			})
 			if err != nil {
 				return nil, err
@@ -1051,7 +1051,7 @@ func TestV5Asset_GetAssetOverview(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1772449025426
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Asset().GetAssetOverview(V5GetAssetOverviewParam{})
 			if err != nil {
 				return nil, err
@@ -1100,9 +1100,9 @@ func TestV5Asset_GetTotalMembersAssets(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1773230927614
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Asset().GetTotalMembersAssets(V5GetTotalMembersAssetsParam{
-				Coin: testhelper.Ptr(CoinBTC),
+				Coin: new(CoinBTC),
 			})
 			if err != nil {
 				return nil, err
@@ -1308,9 +1308,9 @@ func TestV5Asset_GetPortfolioMarginInfo(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1774319290506
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Asset().GetPortfolioMarginInfo(V5GetPortfolioMarginInfoParam{
-				BaseCoin: testhelper.Ptr(CoinBTC),
+				BaseCoin: new(CoinBTC),
 			})
 			if err != nil {
 				return nil, err
@@ -1342,9 +1342,9 @@ func TestV5Asset_GetCoinGreeks(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1672287887942
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Asset().GetCoinGreeks(V5GetCoinGreeksParam{
-				BaseCoin: testhelper.Ptr(CoinBTC),
+				BaseCoin: new(CoinBTC),
 			})
 			if err != nil {
 				return nil, err
@@ -1383,10 +1383,10 @@ func TestV5Asset_GetFundingAccountHistory(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1772699449372
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Asset().GetFundingAccountHistory(V5GetFundingAccountHistoryParam{
-				Limit:  testhelper.Ptr(1),
-				Cursor: testhelper.Ptr("MTM3MTU3OTk="),
+				Limit:  new(1),
+				Cursor: new("MTM3MTU3OTk="),
 			})
 			if err != nil {
 				return nil, err
@@ -1423,10 +1423,10 @@ func TestV5Asset_GetDeliveryRecord(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1672362116184
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Asset().GetDeliveryRecord(V5GetDeliveryRecordParam{
 				Category: CategoryV5Option,
-				ExpDate:  testhelper.Ptr("29DEC22"),
+				ExpDate:  new("29DEC22"),
 			})
 			if err != nil {
 				return nil, err
@@ -1462,7 +1462,7 @@ func TestV5Asset_GetSettlementRecord(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1672284884285
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Asset().GetSettlementRecord(V5GetSettlementRecordParam{
 				Category: CategoryV5Linear,
 			})
@@ -1488,7 +1488,7 @@ func TestV5Asset_SetDepositAccount(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1676887914363
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Asset().SetDepositAccount(V5SetDepositAccountParam{
 				AccountType: AccountTypeV5UNIFIED,
 			})
@@ -1524,7 +1524,7 @@ func TestV5Asset_GetSubDepositAddress(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1736394845821
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Asset().GetSubDepositAddress(V5GetSubDepositAddressParam{
 				Coin:        CoinUSDT,
 				ChainType:   "TRX",
@@ -1563,12 +1563,12 @@ func TestV5Asset_GetAccountCoinBalance(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1690254521256
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Asset().GetAccountCoinBalance(V5GetAccountCoinBalanceParam{
 				AccountType:               AccountTypeV5UNIFIED,
 				Coin:                      CoinUSDT,
-				ToAccountType:             testhelper.Ptr(AccountTypeV5FUND),
-				WithLTVTransferSafeAmount: testhelper.Ptr(1),
+				ToAccountType:             new(AccountTypeV5FUND),
+				WithLTVTransferSafeAmount: new(1),
 			})
 			if err != nil {
 				return nil, err
@@ -1599,7 +1599,7 @@ func TestV5Asset_GetSubMemberIDs(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1672147241320
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Asset().GetSubMemberIDs()
 			if err != nil {
 				return nil, err
@@ -1626,7 +1626,7 @@ func TestV5Asset_GetTransferableCoins(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1672144322954
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Asset().GetTransferableCoins(V5GetTransferableCoinsParam{
 				FromAccountType: AccountTypeV5UNIFIED,
 				ToAccountType:   AccountTypeV5FUND,
@@ -1653,7 +1653,7 @@ func TestV5Asset_CancelWithdrawal(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1672197228408
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Asset().CancelWithdrawal(V5CancelWithdrawalParam{
 				ID: "10197",
 			})
@@ -1702,7 +1702,7 @@ func TestV5Asset_GetWithdrawalAddresses(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1760960379395
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Asset().GetWithdrawalAddresses(V5GetWithdrawalAddressesParam{})
 			if err != nil {
 				return nil, err
@@ -1734,7 +1734,7 @@ func TestV5Asset_GetVASPs(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1715067106537
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Asset().GetVASPs()
 			if err != nil {
 				return nil, err
@@ -1770,7 +1770,7 @@ func TestV5Asset_GetWithdrawableAmount(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1754009688289
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Asset().GetWithdrawableAmount(V5GetWithdrawableAmountParam{
 				Coin: CoinUSDT,
 			})
@@ -1839,10 +1839,10 @@ func TestV5Asset_GetConvertCoins(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1720064061736
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Asset().GetConvertCoins(V5GetConvertCoinsParam{
 				AccountType: ConvertAccountTypeV5Funding,
-				Side:        testhelper.Ptr(0),
+				Side:        new(0),
 			})
 			if err != nil {
 				return nil, err
@@ -1876,16 +1876,16 @@ func TestV5Asset_RequestConvertQuote(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1720071077265
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Asset().RequestConvertQuote(V5RequestConvertQuoteParam{
 				AccountType:   ConvertAccountTypeV5Funding,
 				FromCoin:      CoinETH,
 				ToCoin:        CoinBTC,
 				RequestCoin:   CoinETH,
 				RequestAmount: "0.1",
-				ParamType:     testhelper.Ptr("opFrom"),
-				ParamValue:    testhelper.Ptr("broker-id-001"),
-				RequestID:     testhelper.Ptr("test-00002"),
+				ParamType:     new("opFrom"),
+				ParamValue:    new("broker-id-001"),
+				RequestID:     new("test-00002"),
 			})
 			if err != nil {
 				return nil, err
@@ -1910,7 +1910,7 @@ func TestV5Asset_ConfirmConvertQuote(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1720071900529
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Asset().ConfirmConvertQuote(V5ConfirmConvertQuoteParam{
 				QuoteTxID: "10100108106409343501030232064",
 			})
@@ -1950,7 +1950,7 @@ func TestV5Asset_GetConvertStatus(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1720073660696
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Asset().GetConvertStatus(V5GetConvertStatusParam{
 				QuoteTxID:   "10100108106409343501030232064",
 				AccountType: ConvertAccountTypeV5Funding,
@@ -2011,7 +2011,7 @@ func TestV5Asset_GetConvertHistory(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1720074457715
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Asset().GetConvertHistory(V5GetConvertHistoryParam{
 				AccountType: []ConvertAccountTypeV5{ConvertAccountTypeV5Unified, ConvertAccountTypeV5Funding},
 			})
@@ -2048,9 +2048,9 @@ func TestV5Asset_GetCoinExchangeRecords(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1672990464021
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Asset().GetCoinExchangeRecords(V5GetCoinExchangeRecordsParam{
-				Limit: testhelper.Ptr(10),
+				Limit: new(10),
 			})
 			if err != nil {
 				return nil, err
@@ -2091,10 +2091,10 @@ func TestV5Asset_GetSmallBalanceCoins(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1766125546274
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Asset().GetSmallBalanceCoins(V5GetSmallBalanceCoinsParam{
 				AccountType: ConvertAccountTypeV5Unified,
-				FromCoin:    testhelper.Ptr(CoinXRP),
+				FromCoin:    new(CoinXRP),
 			})
 			if err != nil {
 				return nil, err
@@ -2172,7 +2172,7 @@ func TestV5Asset_RequestSmallBalanceQuote(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1766126593232
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Asset().RequestSmallBalanceQuote(V5RequestSmallBalanceQuoteParam{
 				AccountType:  ConvertAccountTypeV5Unified,
 				FromCoinList: []Coin{CoinXRP, CoinSOL},
@@ -2204,7 +2204,7 @@ func TestV5Asset_ConfirmSmallBalanceQuote(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1766128195512
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Asset().ConfirmSmallBalanceQuote(V5ConfirmSmallBalanceQuoteParam{
 				QuoteID: "1010075157602517596339322880",
 			})
@@ -2281,10 +2281,10 @@ func TestV5Asset_GetSmallBalanceHistory(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1766129394948
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Asset().GetSmallBalanceHistory(V5GetSmallBalanceHistoryParam{
-				AccountType: testhelper.Ptr(ConvertAccountTypeV5Unified),
-				QuoteID:     testhelper.Ptr("1010075157602517596339322880"),
+				AccountType: new(ConvertAccountTypeV5Unified),
+				QuoteID:     new("1010075157602517596339322880"),
 			})
 			if err != nil {
 				return nil, err
@@ -2297,8 +2297,8 @@ func TestV5Asset_GetSmallBalanceHistory(t *testing.T) {
 func TestV5Asset_SubmitDepositOriginatorInfo_status(t *testing.T) {
 	// The table and the example of the documentation spell the field differently.
 	for body, want := range map[string]*int{
-		`{"travel_rule_status": 1}`: testhelper.Ptr(1),
-		`{"travelRuleStatus": 3}`:   testhelper.Ptr(3),
+		`{"travel_rule_status": 1}`: new(1),
+		`{"travelRuleStatus": 3}`:   new(3),
 		`{}`:                        nil,
 	} {
 		var got V5SubmitDepositOriginatorInfoResult
@@ -2324,18 +2324,18 @@ func TestV5SubDepositAddressChains_UnmarshalJSON(t *testing.T) {
 func TestV5GetFundingAccountHistoryParam_validate(t *testing.T) {
 	assert.NoError(t, V5GetFundingAccountHistoryParam{}.validate())
 	assert.NoError(t, V5GetFundingAccountHistoryParam{
-		CreateTimeFrom: testhelper.Ptr(int64(1)),
-		CreateTimeTo:   testhelper.Ptr(int64(2)),
+		CreateTimeFrom: new(int64(1)),
+		CreateTimeTo:   new(int64(2)),
 	}.validate())
-	assert.Error(t, V5GetFundingAccountHistoryParam{CreateTimeFrom: testhelper.Ptr(int64(1))}.validate())
-	assert.Error(t, V5GetFundingAccountHistoryParam{CreateTimeTo: testhelper.Ptr(int64(2))}.validate())
+	assert.Error(t, V5GetFundingAccountHistoryParam{CreateTimeFrom: new(int64(1))}.validate())
+	assert.Error(t, V5GetFundingAccountHistoryParam{CreateTimeTo: new(int64(2))}.validate())
 }
 
 func TestV5GetAccountCoinBalanceParam_validate(t *testing.T) {
-	assert.NoError(t, V5GetAccountCoinBalanceParam{WithLTVTransferSafeAmount: testhelper.Ptr(0)}.validate())
+	assert.NoError(t, V5GetAccountCoinBalanceParam{WithLTVTransferSafeAmount: new(0)}.validate())
 	assert.NoError(t, V5GetAccountCoinBalanceParam{
-		WithLTVTransferSafeAmount: testhelper.Ptr(1),
-		ToAccountType:             testhelper.Ptr(AccountTypeV5FUND),
+		WithLTVTransferSafeAmount: new(1),
+		ToAccountType:             new(AccountTypeV5FUND),
 	}.validate())
-	assert.Error(t, V5GetAccountCoinBalanceParam{WithLTVTransferSafeAmount: testhelper.Ptr(1)}.validate())
+	assert.Error(t, V5GetAccountCoinBalanceParam{WithLTVTransferSafeAmount: new(1)}.validate())
 }

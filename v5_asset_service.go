@@ -1726,17 +1726,17 @@ type V5RequestConvertQuoteResponse struct {
 
 // V5RequestConvertQuoteResult :
 type V5RequestConvertQuoteResult struct {
-	QuoteTxID    string        `json:"quoteTxId"`
-	ExchangeRate string        `json:"exchangeRate"`
-	FromCoin     Coin          `json:"fromCoin"`     // Coin to sell
-	FromCoinType string        `json:"fromCoinType"` // crypto
-	ToCoin       Coin          `json:"toCoin"`       // Coin to buy
-	ToCoinType   string        `json:"toCoinType"`   // crypto
-	FromAmount   string        `json:"fromAmount"`   // Amount to sell
-	ToAmount     string        `json:"toAmount"`     // Amount to buy
-	ExpiredTime  string        `json:"expiredTime"`  // Timestamp (ms). A quote lives for 15 seconds
-	RequestID    string        `json:"requestId"`    // Customised ID, up to 36 characters
-	ExtTaxAndFee []interface{} `json:"extTaxAndFee"` // Reserved field
+	QuoteTxID    string `json:"quoteTxId"`
+	ExchangeRate string `json:"exchangeRate"`
+	FromCoin     Coin   `json:"fromCoin"`     // Coin to sell
+	FromCoinType string `json:"fromCoinType"` // crypto
+	ToCoin       Coin   `json:"toCoin"`       // Coin to buy
+	ToCoinType   string `json:"toCoinType"`   // crypto
+	FromAmount   string `json:"fromAmount"`   // Amount to sell
+	ToAmount     string `json:"toAmount"`     // Amount to buy
+	ExpiredTime  string `json:"expiredTime"`  // Timestamp (ms). A quote lives for 15 seconds
+	RequestID    string `json:"requestId"`    // Customised ID, up to 36 characters
+	ExtTaxAndFee []any  `json:"extTaxAndFee"` // Reserved field
 }
 
 // RequestConvertQuote : Request a Quote
@@ -1818,7 +1818,7 @@ type V5ConvertRecord struct {
 	FromAmount     string               `json:"fromAmount"` // Sold amount
 	ToAmount       string               `json:"toAmount"`   // Bought amount
 	ExchangeStatus ConvertStatusV5      `json:"exchangeStatus"`
-	ExtInfo        interface{}          `json:"extInfo"`
+	ExtInfo        any                  `json:"extInfo"`
 	ConvertRate    string               `json:"convertRate"` // Exchange rate
 	CreatedAt      string               `json:"createdAt"`   // Timestamp (ms)
 }
@@ -2006,9 +2006,9 @@ type V5SmallBalanceFee struct {
 
 // V5SmallBalanceTaxFee :
 type V5SmallBalanceTaxFee struct {
-	TotalAmount string        `json:"totalAmount"`
-	FeeCoin     Coin          `json:"feeCoin"`
-	TaxFeeItems []interface{} `json:"taxFeeItems"`
+	TotalAmount string `json:"totalAmount"`
+	FeeCoin     Coin   `json:"feeCoin"`
+	TaxFeeItems []any  `json:"taxFeeItems"`
 }
 
 // RequestSmallBalanceQuote : Request a Quote

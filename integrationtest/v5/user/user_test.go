@@ -24,7 +24,7 @@ func TestGetAPIKey(t *testing.T) {
 func TestGetSubMembers(t *testing.T) {
 	client := bybit.NewTestClient().WithAuthFromEnv()
 	res, err := client.V5().User().GetSubMembers(bybit.V5GetSubMembersParam{
-		PageSize: testhelper.Ptr(1),
+		PageSize: new(1),
 	})
 	require.NoError(t, err)
 	{
@@ -59,7 +59,7 @@ func TestGetReferralCodes(t *testing.T) {
 func TestGetFriendReferrals(t *testing.T) {
 	client := bybit.NewTestClient().WithAuthFromEnv()
 	res, err := client.V5().User().GetFriendReferrals(bybit.V5GetFriendReferralsParam{
-		Size: testhelper.Ptr(1),
+		Size: new(1),
 	})
 	require.NoError(t, err)
 	{

@@ -153,7 +153,7 @@ type V5SetCollateralCoinParam struct {
 // V5SetCollateralCoinResponse :
 type V5SetCollateralCoinResponse struct {
 	CommonV5Response `json:",inline"`
-	Result           interface{} `json:"result"`
+	Result           any `json:"result"`
 }
 
 // SetCollateralCoin :
@@ -453,7 +453,7 @@ type V5SetSpotHedgingParam struct {
 // V5SetSpotHedgingResponse :
 type V5SetSpotHedgingResponse struct {
 	CommonV5Response `json:",inline"`
-	Result           interface{} `json:"result"` // no content
+	Result           any `json:"result"` // no content
 }
 
 // SetSpotHedging : Set Spot Hedging
@@ -481,7 +481,7 @@ type V5SetDeltaNeutralModeParam struct {
 // V5SetDeltaNeutralModeResponse :
 type V5SetDeltaNeutralModeResponse struct {
 	CommonV5Response `json:",inline"`
-	Result           interface{} `json:"result"` // no content
+	Result           any `json:"result"` // no content
 }
 
 // SetDeltaNeutralMode : Set Delta Neutral Mode
@@ -510,7 +510,7 @@ type V5SetPriceLimitBehaviourParam struct {
 // V5SetPriceLimitBehaviourResponse :
 type V5SetPriceLimitBehaviourResponse struct {
 	CommonV5Response `json:",inline"`
-	Result           interface{} `json:"result"` // no content
+	Result           any `json:"result"` // no content
 }
 
 // SetPriceLimitBehaviour : Set Price Limit Behaviour
@@ -810,7 +810,7 @@ type V5SetMMPParam struct {
 // V5SetMMPResponse :
 type V5SetMMPResponse struct {
 	CommonV5Response `json:",inline"`
-	Result           interface{} `json:"result"` // no content
+	Result           any `json:"result"` // no content
 }
 
 // SetMMP : Set MMP
@@ -837,7 +837,7 @@ type V5ResetMMPParam struct {
 // V5ResetMMPResponse :
 type V5ResetMMPResponse struct {
 	CommonV5Response `json:",inline"`
-	Result           interface{} `json:"result"` // no content
+	Result           any `json:"result"` // no content
 }
 
 // ResetMMP : Reset MMP
@@ -1240,7 +1240,7 @@ type V5RequestDemoFundsItem struct {
 // V5RequestDemoFundsResponse :
 type V5RequestDemoFundsResponse struct {
 	CommonV5Response `json:",inline"`
-	Result           interface{} `json:"result"` // no content
+	Result           any `json:"result"` // no content
 }
 
 // RequestDemoFunds : Request Demo Trading Funds

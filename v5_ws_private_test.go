@@ -92,33 +92,33 @@ func TestV5WebsocketPrivate_NewTopics(t *testing.T) {
 	for _, tt := range []struct {
 		topic     string
 		message   string
-		subscribe func(svc V5WebsocketPrivateServiceI, f func(resp interface{}) error) (func() error, error)
+		subscribe func(svc V5WebsocketPrivateServiceI, f func(resp any) error) (func() error, error)
 	}{
 		{
 			topic:   "execution.fast",
 			message: v5FastExecutionMessage,
-			subscribe: func(svc V5WebsocketPrivateServiceI, f func(resp interface{}) error) (func() error, error) {
+			subscribe: func(svc V5WebsocketPrivateServiceI, f func(resp any) error) (func() error, error) {
 				return svc.SubscribeFastExecution(func(resp V5WebsocketPrivateFastExecutionResponse) error { return f(resp) })
 			},
 		},
 		{
 			topic:   "execution.fast.linear",
 			message: strings.Replace(v5FastExecutionMessage, `"execution.fast"`, `"execution.fast.linear"`, 1),
-			subscribe: func(svc V5WebsocketPrivateServiceI, f func(resp interface{}) error) (func() error, error) {
+			subscribe: func(svc V5WebsocketPrivateServiceI, f func(resp any) error) (func() error, error) {
 				return svc.SubscribeFastExecutionByCategory(CategoryV5Linear, func(resp V5WebsocketPrivateFastExecutionResponse) error { return f(resp) })
 			},
 		},
 		{
 			topic:   "greeks",
 			message: v5GreeksMessage,
-			subscribe: func(svc V5WebsocketPrivateServiceI, f func(resp interface{}) error) (func() error, error) {
+			subscribe: func(svc V5WebsocketPrivateServiceI, f func(resp any) error) (func() error, error) {
 				return svc.SubscribeGreeks(func(resp V5WebsocketPrivateGreeksResponse) error { return f(resp) })
 			},
 		},
 		{
 			topic:   "strategy",
 			message: v5StrategyMessage,
-			subscribe: func(svc V5WebsocketPrivateServiceI, f func(resp interface{}) error) (func() error, error) {
+			subscribe: func(svc V5WebsocketPrivateServiceI, f func(resp any) error) (func() error, error) {
 				return svc.SubscribeStrategy(func(resp V5WebsocketPrivateStrategyResponse) error { return f(resp) })
 			},
 		},
@@ -128,8 +128,8 @@ func TestV5WebsocketPrivate_NewTopics(t *testing.T) {
 			svc, err := client.V5().Private()
 			require.NoError(t, err)
 
-			var got interface{}
-			f := func(resp interface{}) error {
+			var got any
+			f := func(resp any) error {
 				got = resp
 				return nil
 			}

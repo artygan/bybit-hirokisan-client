@@ -29,7 +29,7 @@ func (s *V5WebsocketPublicService) subscribeKlines(
 	keys []V5WebsocketPublicKlineParamKey,
 	f func(V5WebsocketPublicKlineResponse) error,
 ) (func() error, error) {
-	var args []interface{}
+	var args []any
 	for _, key := range keys {
 		if err := s.addParamKlineFunc(key, f); err != nil {
 			return nil, err
@@ -39,8 +39,8 @@ func (s *V5WebsocketPublicService) subscribeKlines(
 	}
 
 	param := struct {
-		Op   string        `json:"op"`
-		Args []interface{} `json:"args"`
+		Op   string `json:"op"`
+		Args []any  `json:"args"`
 	}{
 		Op:   "subscribe",
 		Args: args,
@@ -54,8 +54,8 @@ func (s *V5WebsocketPublicService) subscribeKlines(
 	}
 	return func() error {
 		param := struct {
-			Op   string        `json:"op"`
-			Args []interface{} `json:"args"`
+			Op   string `json:"op"`
+			Args []any  `json:"args"`
 		}{
 			Op:   "unsubscribe",
 			Args: args,

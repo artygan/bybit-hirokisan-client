@@ -36,7 +36,7 @@ func SaveToFile(name string, b []byte) error {
 }
 
 // ConvertToJSON :
-func ConvertToJSON(src interface{}) []byte {
+func ConvertToJSON(src any) []byte {
 	res, _ := json.MarshalIndent(src, "", "  ")
 	return res
 }

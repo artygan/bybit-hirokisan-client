@@ -25,8 +25,8 @@ func TestV5Order_CreateOrder(t *testing.T) {
 		path := "/v5/order/create"
 		method := http.MethodPost
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"orderId":     "1358868270414852352",
 				"orderLinkId": "1676725721103693",
 			},
@@ -66,8 +66,8 @@ func TestV5Order_CreateOrder(t *testing.T) {
 		path := "/v5/order/create"
 		method := http.MethodPost
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"orderId":     "1358868270414852353",
 				"orderLinkId": "1676725721103694",
 			},
@@ -102,7 +102,7 @@ func TestV5Order_CreateOrder(t *testing.T) {
 			ReduceOnly: &reduceOnly,
 		}
 
-		var reqBody map[string]interface{}
+		var reqBody map[string]any
 		server, teardown := testhelper.NewServer(func(mux *http.ServeMux) {
 			mux.HandleFunc("/v5/order/create", func(w http.ResponseWriter, r *http.Request) {
 				assert.NoError(t, json.NewDecoder(r.Body).Decode(&reqBody))
@@ -136,8 +136,8 @@ func TestV5Order_CreateOrder(t *testing.T) {
 		path := "/v5/order/create"
 		method := http.MethodPost
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"orderId":     "1358868270414852352",
 				"orderLinkId": "1676725721103693",
 			},
@@ -172,8 +172,8 @@ func TestV5Order_AmendOrder(t *testing.T) {
 		path := "/v5/order/amend"
 		method := http.MethodPost
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"orderId":     "28902376-ea8a-46d8-b440-5db48dfdf467",
 				"orderLinkId": "",
 			},
@@ -209,8 +209,8 @@ func TestV5Order_AmendOrder(t *testing.T) {
 		path := "/v5/order/amend"
 		method := http.MethodPost
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"orderId":     "28902376-ea8a-46d8-b440-5db48dfdf467",
 				"orderLinkId": "",
 			},
@@ -243,8 +243,8 @@ func TestV5Order_CancelOrder(t *testing.T) {
 		path := "/v5/order/cancel"
 		method := http.MethodPost
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"orderId":     orderID,
 				"orderLinkId": "1676725721103693",
 			},
@@ -278,8 +278,8 @@ func TestV5Order_CancelOrder(t *testing.T) {
 		path := "/v5/order/cancel"
 		method := http.MethodPost
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"orderId":     orderID,
 				"orderLinkId": "1676725721103693",
 			},
@@ -311,11 +311,11 @@ func TestV5Order_GetOpenOrders(t *testing.T) {
 		path := "/v5/order/realtime"
 		method := http.MethodGet
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"category":       "linear",
 				"nextPageCursor": "",
-				"list": []map[string]interface{}{
+				"list": []map[string]any{
 					{
 						"symbol":            "ETHUSDT",
 						"orderType":         "Limit",
@@ -402,11 +402,11 @@ func TestV5Order_GetOpenOrders(t *testing.T) {
 		path := "/v5/order/realtime"
 		method := http.MethodGet
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"category":       "linear",
 				"nextPageCursor": "",
-				"list": []map[string]interface{}{
+				"list": []map[string]any{
 					{
 						"symbol":                "ETHUSDT",
 						"orderType":             "Limit",
@@ -475,11 +475,11 @@ func TestV5Order_GetHistoryOrders(t *testing.T) {
 		path := "/v5/order/history"
 		method := http.MethodGet
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"category":       "linear",
 				"nextPageCursor": "",
-				"list": []map[string]interface{}{
+				"list": []map[string]any{
 					{
 						"symbol":            "ETHUSDT",
 						"orderType":         "Limit",
@@ -568,11 +568,11 @@ func TestV5Order_GetHistoryOrders(t *testing.T) {
 		path := "/v5/order/history"
 		method := http.MethodGet
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"category":       "linear",
 				"nextPageCursor": "",
-				"list": []map[string]interface{}{
+				"list": []map[string]any{
 					{
 						"symbol":                "ETHUSDT",
 						"orderType":             "Limit",
@@ -642,9 +642,9 @@ func TestV5Order_CancelAllOrders(t *testing.T) {
 			path := "/v5/order/cancel-all"
 			method := http.MethodPost
 			status := http.StatusOK
-			respBody := map[string]interface{}{
-				"result": map[string]interface{}{
-					"list": []map[string]interface{}{
+			respBody := map[string]any{
+				"result": map[string]any{
+					"list": []map[string]any{
 						{
 							"orderId":     "f6a73e1f-39b5-4dee-af21-1460b2e3b27c",
 							"orderLinkId": "a001",
@@ -678,8 +678,8 @@ func TestV5Order_CancelAllOrders(t *testing.T) {
 			path := "/v5/order/cancel-all"
 			method := http.MethodPost
 			status := http.StatusOK
-			respBody := map[string]interface{}{
-				"result": map[string]interface{}{
+			respBody := map[string]any{
+				"result": map[string]any{
 					"success": "1",
 				},
 			}
@@ -712,8 +712,8 @@ func TestV5Order_CancelAllOrders(t *testing.T) {
 		path := "/v5/order/cancel-all"
 		method := http.MethodPost
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"success": "1",
 			},
 		}
@@ -776,9 +776,9 @@ func TestV5Order_CancelAllOrders_StopOrderType(t *testing.T) {
 
 	_, err := NewTestClient().WithBaseURL(url).WithAuth("test", "test").V5().Order().CancelAllOrders(V5CancelAllOrdersParam{
 		Category:      CategoryV5Linear,
-		SettleCoin:    testhelper.Ptr(CoinUSDT),
-		OrderFilter:   testhelper.Ptr(OrderFilterStopOrder),
-		StopOrderType: testhelper.Ptr(StopOrderTypeV5Stop),
+		SettleCoin:    new(CoinUSDT),
+		OrderFilter:   new(OrderFilterStopOrder),
+		StopOrderType: new(StopOrderTypeV5Stop),
 	})
 	require.NoError(t, err)
 	assert.JSONEq(t, `{"category":"linear","settleCoin":"USDT","orderFilter":"StopOrder","stopOrderType":"Stop"}`, got.Body)
@@ -801,12 +801,12 @@ func TestV5Order_CreateOrder_TimeInForce(t *testing.T) {
 				Side:        SideBuy,
 				OrderType:   OrderTypeLimit,
 				Qty:         "0.01",
-				Price:       testhelper.Ptr("10000"),
-				TimeInForce: testhelper.Ptr(timeInForce),
+				Price:       new("10000"),
+				TimeInForce: new(timeInForce),
 			})
 			require.NoError(t, err)
 
-			var body map[string]interface{}
+			var body map[string]any
 			require.NoError(t, json.Unmarshal([]byte(got.Body), &body))
 			assert.Equal(t, want, body["timeInForce"])
 		})
@@ -823,7 +823,7 @@ func TestV5Order_GetHistoryOrders_Status(t *testing.T) {
 	}{
 		{
 			name:  "one status",
-			param: V5GetHistoryOrdersParam{Category: CategoryV5Linear, OrderStatus: testhelper.Ptr(OrderStatusCancelled)},
+			param: V5GetHistoryOrdersParam{Category: CategoryV5Linear, OrderStatus: new(OrderStatusCancelled)},
 			want:  map[string]string{"category": "linear", "orderStatus": "Cancelled"},
 		},
 		{
@@ -844,7 +844,7 @@ func TestV5Order_GetHistoryOrders_Status(t *testing.T) {
 	t.Run("both params", func(t *testing.T) {
 		_, err := NewTestClient().WithAuth("test", "test").V5().Order().GetHistoryOrders(V5GetHistoryOrdersParam{
 			Category:      CategoryV5Linear,
-			OrderStatus:   testhelper.Ptr(OrderStatusFilled),
+			OrderStatus:   new(OrderStatusFilled),
 			OrderStatuses: []OrderStatus{OrderStatusCancelled},
 		})
 		assert.ErrorContains(t, err, "can not be used together")
@@ -874,7 +874,7 @@ func TestV5Order_BatchCreateOrder(t *testing.T) {
 			"retExtInfo": {"list": [{"code": 0, "msg": "OK"}, {"code": 0, "msg": "OK"}]},
 			"time": 1713434102753
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Order().BatchCreateOrder(V5BatchCreateOrderParam{
 				Category: CategoryV5Spot,
 				Request: []V5BatchCreateOrderItem{
@@ -882,21 +882,21 @@ func TestV5Order_BatchCreateOrder(t *testing.T) {
 						Symbol:      SymbolV5BTCUSDT,
 						Side:        SideBuy,
 						OrderType:   OrderTypeLimit,
-						IsLeverage:  testhelper.Ptr(IsLeverageFalse),
+						IsLeverage:  new(IsLeverageFalse),
 						Qty:         "0.05",
-						Price:       testhelper.Ptr("30000"),
-						TimeInForce: testhelper.Ptr(TimeInForceGTC),
-						OrderLinkID: testhelper.Ptr("spot-btc-03"),
+						Price:       new("30000"),
+						TimeInForce: new(TimeInForceGTC),
+						OrderLinkID: new("spot-btc-03"),
 					},
 					{
 						Symbol:      SymbolV5("ATOMUSDT"),
 						Side:        SideSell,
 						OrderType:   OrderTypeLimit,
-						IsLeverage:  testhelper.Ptr(IsLeverageFalse),
+						IsLeverage:  new(IsLeverageFalse),
 						Qty:         "2",
-						Price:       testhelper.Ptr("12"),
-						TimeInForce: testhelper.Ptr(TimeInForceGTC),
-						OrderLinkID: testhelper.Ptr("spot-atom-03"),
+						Price:       new("12"),
+						TimeInForce: new(TimeInForceGTC),
+						OrderLinkID: new("spot-atom-03"),
 					},
 				},
 			})
@@ -931,19 +931,19 @@ func TestV5Order_BatchAmendOrder(t *testing.T) {
 			"retExtInfo": {"list": [{"code": 0, "msg": "OK"}, {"code": 0, "msg": "OK"}]},
 			"time": 1672222808060
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Order().BatchAmendOrder(V5BatchAmendOrderParam{
 				Category: CategoryV5Option,
 				Request: []V5BatchAmendOrderItem{
 					{
 						Symbol:  SymbolV5("ETH-30DEC22-500-C"),
-						OrderIv: testhelper.Ptr("6.8"),
-						OrderID: testhelper.Ptr("b551f227-7059-4fb5-a6a6-699c04dbd2f2"),
+						OrderIv: new("6.8"),
+						OrderID: new("b551f227-7059-4fb5-a6a6-699c04dbd2f2"),
 					},
 					{
 						Symbol:  SymbolV5("ETH-30DEC22-700-C"),
-						Price:   testhelper.Ptr("650"),
-						OrderID: testhelper.Ptr("fa6a595f-1a57-483f-b9d3-30e9c8235a52"),
+						Price:   new("650"),
+						OrderID: new("fa6a595f-1a57-483f-b9d3-30e9c8235a52"),
 					},
 				},
 			})
@@ -971,8 +971,8 @@ func TestV5Order_BatchCancelOrder(t *testing.T) {
 	param := V5BatchCancelOrderParam{
 		Category: CategoryV5Spot,
 		Request: []V5BatchCancelOrderItem{
-			{Symbol: SymbolV5BTCUSDT, OrderID: testhelper.Ptr("1666800494330512128")},
-			{Symbol: SymbolV5("ATOMUSDT"), OrderLinkID: testhelper.Ptr("1666800494330512129")},
+			{Symbol: SymbolV5BTCUSDT, OrderID: new("1666800494330512128")},
+			{Symbol: SymbolV5("ATOMUSDT"), OrderLinkID: new("1666800494330512129")},
 		},
 	}
 
@@ -987,7 +987,7 @@ func TestV5Order_BatchCancelOrder(t *testing.T) {
 			]
 		}`,
 		respBody: respBody,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Order().BatchCancelOrder(param)
 			if err != nil {
 				return nil, err
@@ -1017,7 +1017,7 @@ func TestV5Order_BatchCancelOrder(t *testing.T) {
 
 func TestV5Order_BatchValidation(t *testing.T) {
 	order := NewTestClient().WithAuth("test", "test").V5().Order()
-	id := testhelper.Ptr("1")
+	id := new("1")
 
 	for _, tt := range []struct {
 		category CategoryV5
@@ -1082,18 +1082,18 @@ func TestV5Order_PreCheckOrder(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1749541599589
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Order().PreCheckOrder(V5CreateOrderParam{
 				Category:    CategoryV5Linear,
 				Symbol:      SymbolV5BTCUSDT,
 				Side:        SideSell,
 				OrderType:   OrderTypeLimit,
 				Qty:         "1",
-				Price:       testhelper.Ptr("30000"),
-				TimeInForce: testhelper.Ptr(TimeInForceGTC),
-				PositionIdx: testhelper.Ptr(PositionIdxOneWay),
-				OrderLinkID: testhelper.Ptr("usdt-test-02"),
-				ReduceOnly:  testhelper.Ptr(true),
+				Price:       new("30000"),
+				TimeInForce: new(TimeInForceGTC),
+				PositionIdx: new(PositionIdxOneWay),
+				OrderLinkID: new("usdt-test-02"),
+				ReduceOnly:  new(true),
 			})
 			if err != nil {
 				return nil, err
@@ -1123,7 +1123,7 @@ func TestV5Order_GetSpotBorrowQuota(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1698895841534
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Order().GetSpotBorrowQuota(V5GetSpotBorrowQuotaParam{
 				Category: CategoryV5Spot,
 				Symbol:   SymbolV5BTCUSDT,
@@ -1143,10 +1143,10 @@ func TestV5Order_SetDisconnectCancelAll(t *testing.T) {
 		path:     "/v5/order/disconnected-cancel-all",
 		wantBody: `{"product": "SPOT", "timeWindow": 40}`,
 		respBody: `{"retCode": 0, "retMsg": "success"}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Order().SetDisconnectCancelAll(V5SetDisconnectCancelAllParam{
 				TimeWindow: 40,
-				Product:    testhelper.Ptr(DcpProductV5Spot),
+				Product:    new(DcpProductV5Spot),
 			})
 			if err != nil {
 				return nil, err

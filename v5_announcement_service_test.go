@@ -3,8 +3,6 @@ package bybit
 import (
 	"net/http"
 	"testing"
-
-	"github.com/hirokisan/bybit/v2/testhelper"
 )
 
 func TestV5Announcement_GetAnnouncements(t *testing.T) {
@@ -43,10 +41,10 @@ func TestV5Announcement_GetAnnouncements(t *testing.T) {
 			"time": 1679415136117
 		}`,
 		public: true,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Announcement().GetAnnouncements(V5GetAnnouncementsParam{
 				Locale: "en-US",
-				Limit:  testhelper.Ptr(1),
+				Limit:  new(1),
 			})
 			if err != nil {
 				return nil, err

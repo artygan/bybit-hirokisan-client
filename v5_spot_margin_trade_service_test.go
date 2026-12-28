@@ -3,8 +3,6 @@ package bybit
 import (
 	"net/http"
 	"testing"
-
-	"github.com/hirokisan/bybit/v2/testhelper"
 )
 
 func TestV5SpotMarginTrade_GetState(t *testing.T) {
@@ -22,7 +20,7 @@ func TestV5SpotMarginTrade_GetState(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1692696841231
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.SpotMarginTrade().GetState()
 			if err != nil {
 				return nil, err
@@ -46,7 +44,7 @@ func TestV5SpotMarginTrade_SwitchMode(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1672297795542
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.SpotMarginTrade().SwitchMode(V5SwitchSpotMarginModeParam{
 				SpotMarginMode: "0",
 			})
@@ -70,7 +68,7 @@ func TestV5SpotMarginTrade_SetLeverage(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1672710944282
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.SpotMarginTrade().SetLeverage(V5SetSpotMarginLeverageParam{
 				Leverage: "4",
 			})
@@ -110,9 +108,9 @@ func TestV5SpotMarginTrade_GetVIPMarginData(t *testing.T) {
 			}
 		}`,
 		public: true,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.SpotMarginTrade().GetVIPMarginData(V5GetVIPMarginDataParam{
-				VipLevel: testhelper.Ptr("No VIP"),
+				VipLevel: new("No VIP"),
 			})
 			if err != nil {
 				return nil, err
@@ -149,9 +147,9 @@ func TestV5SpotMarginTrade_GetCurrencyData(t *testing.T) {
 			"retExtInfo": "{}",
 			"time": 1773220082091
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.SpotMarginTrade().GetCurrencyData(V5GetSpotMarginCurrencyDataParam{
-				Currency: testhelper.Ptr(CoinBTC),
+				Currency: new(CoinBTC),
 			})
 			if err != nil {
 				return nil, err
@@ -183,7 +181,7 @@ func TestV5SpotMarginTrade_GetCoinState(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1672222064519
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.SpotMarginTrade().GetCoinState(V5GetSpotMarginCoinStateParam{})
 			if err != nil {
 				return nil, err
@@ -224,9 +222,9 @@ func TestV5SpotMarginTrade_GetTieredCollateralRatio(t *testing.T) {
 			"time": 1739848984945
 		}`,
 		public: true,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.SpotMarginTrade().GetTieredCollateralRatio(V5GetTieredCollateralRatioParam{
-				Currency: testhelper.Ptr(CoinBTC),
+				Currency: new(CoinBTC),
 			})
 			if err != nil {
 				return nil, err
@@ -270,9 +268,9 @@ func TestV5SpotMarginTrade_GetPositionTiers(t *testing.T) {
 			"retExtInfo": "{}",
 			"time": 1756272543440
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.SpotMarginTrade().GetPositionTiers(V5GetSpotMarginPositionTiersParam{
-				Currency: testhelper.Ptr(CoinBTC),
+				Currency: new(CoinBTC),
 			})
 			if err != nil {
 				return nil, err
@@ -309,12 +307,12 @@ func TestV5SpotMarginTrade_GetHistoricalInterestRate(t *testing.T) {
 			"retExtInfo": "{}",
 			"time": 1721899048991
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.SpotMarginTrade().GetHistoricalInterestRate(V5GetHistoricalInterestRateParam{
 				Currency:  Coin("USDC"),
-				VipLevel:  testhelper.Ptr("No VIP"),
-				StartTime: testhelper.Ptr(int64(1721458800000)),
-				EndTime:   testhelper.Ptr(int64(1721469600000)),
+				VipLevel:  new("No VIP"),
+				StartTime: new(int64(1721458800000)),
+				EndTime:   new(int64(1721469600000)),
 			})
 			if err != nil {
 				return nil, err
@@ -343,7 +341,7 @@ func TestV5SpotMarginTrade_GetLiability(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1756273388821
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.SpotMarginTrade().GetLiability(V5GetSpotMarginLiabilityParam{
 				Currency: CoinBTC,
 			})
@@ -370,7 +368,7 @@ func TestV5SpotMarginTrade_GetMaxBorrowable(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1756261353733
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.SpotMarginTrade().GetMaxBorrowable(V5GetMaxBorrowableParam{
 				Currency: CoinBTC,
 			})
@@ -397,7 +395,7 @@ func TestV5SpotMarginTrade_GetRepaymentAvailableAmount(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1756273388821
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.SpotMarginTrade().GetRepaymentAvailableAmount(V5GetRepaymentAvailableAmountParam{
 				Currency: CoinBTC,
 			})
@@ -428,9 +426,9 @@ func TestV5SpotMarginTrade_GetAutoRepayMode(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1766977353904
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.SpotMarginTrade().GetAutoRepayMode(V5GetAutoRepayModeParam{
-				Currency: testhelper.Ptr(CoinETH),
+				Currency: new(CoinETH),
 			})
 			if err != nil {
 				return nil, err
@@ -459,10 +457,10 @@ func TestV5SpotMarginTrade_SetAutoRepayMode(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1766976677678
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.SpotMarginTrade().SetAutoRepayMode(V5SetAutoRepayModeParam{
 				AutoRepayMode: "1",
-				Currency:      testhelper.Ptr(CoinETH),
+				Currency:      new(CoinETH),
 			})
 			if err != nil {
 				return nil, err
@@ -485,7 +483,7 @@ func TestV5SpotMarginTrade_GetTradeAutoRepay(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1792117143000
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.SpotMarginTrade().GetTradeAutoRepay()
 			if err != nil {
 				return nil, err
@@ -509,7 +507,7 @@ func TestV5SpotMarginTrade_SetTradeAutoRepay(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1792117143000
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.SpotMarginTrade().SetTradeAutoRepay(V5SetTradeAutoRepayParam{
 				AutoRepay: "1",
 			})
@@ -535,7 +533,7 @@ func TestV5SpotMarginTrade_CreateFixedBorrow(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1775616124837
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.SpotMarginTrade().CreateFixedBorrow(V5CreateFixedBorrowParam{
 				OrderCurrency: CoinBTC,
 				OrderAmount:   "0.01",
@@ -596,10 +594,10 @@ func TestV5SpotMarginTrade_GetFixedBorrowContracts(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1775617311081
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.SpotMarginTrade().GetFixedBorrowContracts(V5GetFixedBorrowContractsParam{
-				OrderCurrency: testhelper.Ptr(CoinUSDT),
-				Limit:         testhelper.Ptr(10),
+				OrderCurrency: new(CoinUSDT),
+				Limit:         new(10),
 			})
 			if err != nil {
 				return nil, err
@@ -634,10 +632,10 @@ func TestV5SpotMarginTrade_GetFixedBorrowPenaltyInterest(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1792117143000
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.SpotMarginTrade().GetFixedBorrowPenaltyInterest(V5GetFixedBorrowPenaltyInterestParam{
-				OrderCurrency: testhelper.Ptr(CoinUSDT),
-				Limit:         testhelper.Ptr(10),
+				OrderCurrency: new(CoinUSDT),
+				Limit:         new(10),
 			})
 			if err != nil {
 				return nil, err
@@ -659,7 +657,7 @@ func TestV5SpotMarginTrade_CancelFixedBorrow(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1792117143000
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.SpotMarginTrade().CancelFixedBorrow(V5CancelFixedBorrowParam{
 				OrderID: "FIXED_BORROW_example",
 			})
@@ -711,10 +709,10 @@ func TestV5SpotMarginTrade_GetFixedBorrowOrders(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1775616669348
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.SpotMarginTrade().GetFixedBorrowOrders(V5GetFixedBorrowOrdersParam{
-				OrderCurrency: testhelper.Ptr(CoinETH),
-				Limit:         testhelper.Ptr(10),
+				OrderCurrency: new(CoinETH),
+				Limit:         new(10),
 			})
 			if err != nil {
 				return nil, err
@@ -751,11 +749,11 @@ func TestV5SpotMarginTrade_GetFixedBorrowQuotes(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1775617874744
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.SpotMarginTrade().GetFixedBorrowQuotes(V5GetFixedBorrowQuotesParam{
 				OrderCurrency: CoinETH,
-				OrderBy:       testhelper.Ptr("apy"),
-				Limit:         testhelper.Ptr(10),
+				OrderBy:       new("apy"),
+				Limit:         new(10),
 			})
 			if err != nil {
 				return nil, err
@@ -777,7 +775,7 @@ func TestV5SpotMarginTrade_RenewFixedBorrow(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1775617874744
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.SpotMarginTrade().RenewFixedBorrow(V5RenewFixedBorrowParam{
 				LoanID: "2092341042506646784",
 			})
@@ -807,7 +805,7 @@ func TestV5SpotMarginTrade_GetFixedAvailableInventory(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1672221263862
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.SpotMarginTrade().GetFixedAvailableInventory(V5GetFixedAvailableInventoryParam{
 				Currency:   CoinUSDT,
 				Term:       "7",
@@ -837,7 +835,7 @@ func TestV5SpotMarginTrade_GetFlexibleAvailableInventory(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1756261353733
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.SpotMarginTrade().GetFlexibleAvailableInventory(V5GetFlexibleAvailableInventoryParam{
 				Currency: CoinBTC,
 			})

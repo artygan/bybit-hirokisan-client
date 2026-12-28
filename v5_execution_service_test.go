@@ -19,11 +19,11 @@ func TestV5ExecutionService_GetExecutionList(t *testing.T) {
 		path := "/v5/execution/list"
 		method := http.MethodGet
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"category":       "linear",
 				"nextPageCursor": "",
-				"list": []map[string]interface{}{
+				"list": []map[string]any{
 					{
 						"symbol":          "BTCUSDT",
 						"orderId":         "orderId",
@@ -85,11 +85,11 @@ func TestV5ExecutionService_GetExecutionList(t *testing.T) {
 		path := "/v5/execution/list"
 		method := http.MethodGet
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"category":       "linear",
 				"nextPageCursor": "",
-				"list": []map[string]interface{}{
+				"list": []map[string]any{
 					{
 						"symbol":          "BTCUSDT",
 						"orderId":         "orderId",

@@ -106,8 +106,8 @@ func TestGetTradeBehaviour(t *testing.T) {
 func TestGetBorrowHistory(t *testing.T) {
 	client := bybit.NewTestClient().WithAuthFromEnv()
 	res, err := client.V5().Account().GetBorrowHistory(bybit.V5GetBorrowHistoryParam{
-		Currency: testhelper.Ptr(bybit.CoinBTC),
-		Limit:    testhelper.Ptr(1),
+		Currency: new(bybit.CoinBTC),
+		Limit:    new(1),
 	})
 	require.NoError(t, err)
 	{
@@ -204,7 +204,7 @@ func TestGetInstrumentsInfo(t *testing.T) {
 	client := bybit.NewTestClient().WithAuthFromEnv()
 	res, err := client.V5().Account().GetInstrumentsInfo(bybit.V5GetAccountInstrumentsInfoParam{
 		Category: bybit.CategoryV5Linear,
-		Symbol:   testhelper.Ptr(bybit.SymbolV5BTCUSDT),
+		Symbol:   new(bybit.SymbolV5BTCUSDT),
 	})
 	require.NoError(t, err)
 	{

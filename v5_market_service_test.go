@@ -20,8 +20,8 @@ func TestV5MarketGetKline(t *testing.T) {
 	path := "/v5/market/kline"
 	method := http.MethodGet
 	status := http.StatusOK
-	respBody := map[string]interface{}{
-		"result": map[string]interface{}{
+	respBody := map[string]any{
+		"result": map[string]any{
 			"category": "linear",
 			"symbol":   "BTCUSDT",
 			"list": [][]string{
@@ -52,8 +52,8 @@ func TestV5MarketGetKline(t *testing.T) {
 	require.NoError(t, err)
 
 	require.NotNil(t, resp)
-	assert.Equal(t, respBody["result"].(map[string]interface{})["symbol"], string(resp.Result.Symbol))
-	assert.Equal(t, respBody["result"].(map[string]interface{})["list"].([][]string)[0][0], resp.Result.List[0].StartTime)
+	assert.Equal(t, respBody["result"].(map[string]any)["symbol"], string(resp.Result.Symbol))
+	assert.Equal(t, respBody["result"].(map[string]any)["list"].([][]string)[0][0], resp.Result.List[0].StartTime)
 }
 
 func TestV5Market_GetMarkPriceKline(t *testing.T) {
@@ -66,8 +66,8 @@ func TestV5Market_GetMarkPriceKline(t *testing.T) {
 	path := "/v5/market/mark-price-kline"
 	method := http.MethodGet
 	status := http.StatusOK
-	respBody := map[string]interface{}{
-		"result": map[string]interface{}{
+	respBody := map[string]any{
+		"result": map[string]any{
 			"category": "linear",
 			"symbol":   "BTCUSDT",
 			"list": [][]string{
@@ -96,12 +96,12 @@ func TestV5Market_GetMarkPriceKline(t *testing.T) {
 	require.NoError(t, err)
 
 	require.NotNil(t, resp)
-	assert.Equal(t, respBody["result"].(map[string]interface{})["symbol"], string(resp.Result.Symbol))
-	assert.Equal(t, respBody["result"].(map[string]interface{})["list"].([][]string)[0][0], resp.Result.List[0].StartTime)
-	assert.Equal(t, respBody["result"].(map[string]interface{})["list"].([][]string)[0][1], resp.Result.List[0].Open)
-	assert.Equal(t, respBody["result"].(map[string]interface{})["list"].([][]string)[0][2], resp.Result.List[0].High)
-	assert.Equal(t, respBody["result"].(map[string]interface{})["list"].([][]string)[0][3], resp.Result.List[0].Low)
-	assert.Equal(t, respBody["result"].(map[string]interface{})["list"].([][]string)[0][4], resp.Result.List[0].Close)
+	assert.Equal(t, respBody["result"].(map[string]any)["symbol"], string(resp.Result.Symbol))
+	assert.Equal(t, respBody["result"].(map[string]any)["list"].([][]string)[0][0], resp.Result.List[0].StartTime)
+	assert.Equal(t, respBody["result"].(map[string]any)["list"].([][]string)[0][1], resp.Result.List[0].Open)
+	assert.Equal(t, respBody["result"].(map[string]any)["list"].([][]string)[0][2], resp.Result.List[0].High)
+	assert.Equal(t, respBody["result"].(map[string]any)["list"].([][]string)[0][3], resp.Result.List[0].Low)
+	assert.Equal(t, respBody["result"].(map[string]any)["list"].([][]string)[0][4], resp.Result.List[0].Close)
 }
 
 func TestV5Market_GetMarkPriceKline_Category(t *testing.T) {
@@ -141,8 +141,8 @@ func TestV5Market_GetIndexPriceKline(t *testing.T) {
 	path := "/v5/market/index-price-kline"
 	method := http.MethodGet
 	status := http.StatusOK
-	respBody := map[string]interface{}{
-		"result": map[string]interface{}{
+	respBody := map[string]any{
+		"result": map[string]any{
 			"category": "linear",
 			"symbol":   "BTCUSDT",
 			"list": [][]string{
@@ -171,12 +171,12 @@ func TestV5Market_GetIndexPriceKline(t *testing.T) {
 	require.NoError(t, err)
 
 	require.NotNil(t, resp)
-	assert.Equal(t, respBody["result"].(map[string]interface{})["symbol"], string(resp.Result.Symbol))
-	assert.Equal(t, respBody["result"].(map[string]interface{})["list"].([][]string)[0][0], resp.Result.List[0].StartTime)
-	assert.Equal(t, respBody["result"].(map[string]interface{})["list"].([][]string)[0][1], resp.Result.List[0].Open)
-	assert.Equal(t, respBody["result"].(map[string]interface{})["list"].([][]string)[0][2], resp.Result.List[0].High)
-	assert.Equal(t, respBody["result"].(map[string]interface{})["list"].([][]string)[0][3], resp.Result.List[0].Low)
-	assert.Equal(t, respBody["result"].(map[string]interface{})["list"].([][]string)[0][4], resp.Result.List[0].Close)
+	assert.Equal(t, respBody["result"].(map[string]any)["symbol"], string(resp.Result.Symbol))
+	assert.Equal(t, respBody["result"].(map[string]any)["list"].([][]string)[0][0], resp.Result.List[0].StartTime)
+	assert.Equal(t, respBody["result"].(map[string]any)["list"].([][]string)[0][1], resp.Result.List[0].Open)
+	assert.Equal(t, respBody["result"].(map[string]any)["list"].([][]string)[0][2], resp.Result.List[0].High)
+	assert.Equal(t, respBody["result"].(map[string]any)["list"].([][]string)[0][3], resp.Result.List[0].Low)
+	assert.Equal(t, respBody["result"].(map[string]any)["list"].([][]string)[0][4], resp.Result.List[0].Close)
 }
 
 func TestV5Market_GetPremiumIndexPriceKline(t *testing.T) {
@@ -189,8 +189,8 @@ func TestV5Market_GetPremiumIndexPriceKline(t *testing.T) {
 	path := "/v5/market/premium-index-price-kline"
 	method := http.MethodGet
 	status := http.StatusOK
-	respBody := map[string]interface{}{
-		"result": map[string]interface{}{
+	respBody := map[string]any{
+		"result": map[string]any{
 			"category": "linear",
 			"symbol":   "BTCUSDT",
 			"list": [][]string{
@@ -219,12 +219,12 @@ func TestV5Market_GetPremiumIndexPriceKline(t *testing.T) {
 	require.NoError(t, err)
 
 	require.NotNil(t, resp)
-	assert.Equal(t, respBody["result"].(map[string]interface{})["symbol"], string(resp.Result.Symbol))
-	assert.Equal(t, respBody["result"].(map[string]interface{})["list"].([][]string)[0][0], resp.Result.List[0].StartTime)
-	assert.Equal(t, respBody["result"].(map[string]interface{})["list"].([][]string)[0][1], resp.Result.List[0].Open)
-	assert.Equal(t, respBody["result"].(map[string]interface{})["list"].([][]string)[0][2], resp.Result.List[0].High)
-	assert.Equal(t, respBody["result"].(map[string]interface{})["list"].([][]string)[0][3], resp.Result.List[0].Low)
-	assert.Equal(t, respBody["result"].(map[string]interface{})["list"].([][]string)[0][4], resp.Result.List[0].Close)
+	assert.Equal(t, respBody["result"].(map[string]any)["symbol"], string(resp.Result.Symbol))
+	assert.Equal(t, respBody["result"].(map[string]any)["list"].([][]string)[0][0], resp.Result.List[0].StartTime)
+	assert.Equal(t, respBody["result"].(map[string]any)["list"].([][]string)[0][1], resp.Result.List[0].Open)
+	assert.Equal(t, respBody["result"].(map[string]any)["list"].([][]string)[0][2], resp.Result.List[0].High)
+	assert.Equal(t, respBody["result"].(map[string]any)["list"].([][]string)[0][3], resp.Result.List[0].Low)
+	assert.Equal(t, respBody["result"].(map[string]any)["list"].([][]string)[0][4], resp.Result.List[0].Close)
 }
 
 func TestV5Market_GetInstrumentsInfo(t *testing.T) {
@@ -236,11 +236,11 @@ func TestV5Market_GetInstrumentsInfo(t *testing.T) {
 		path := "/v5/market/instruments-info"
 		method := http.MethodGet
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"category":       "linear",
 				"nextPageCursor": "",
-				"list": []map[string]interface{}{
+				"list": []map[string]any{
 					{
 						"symbol":              "10000NFTUSDT",
 						"symbolId":            5,
@@ -255,21 +255,21 @@ func TestV5Market_GetInstrumentsInfo(t *testing.T) {
 						"underlyingTicker":    "",
 						"tags":                []string{"crypto"},
 						"forbidUplWithdrawal": false,
-						"riskParameters": map[string]interface{}{
+						"riskParameters": map[string]any{
 							"priceLimitRatioX": "0.05",
 							"priceLimitRatioY": "0.05",
 						},
 						"isPreListing": true,
-						"preListingInfo": map[string]interface{}{
+						"preListingInfo": map[string]any{
 							"curAuctionPhase": "ContinuousTrading",
-							"phases": []map[string]interface{}{
+							"phases": []map[string]any{
 								{
 									"phase":     "CallAuction",
 									"startTime": "1735113600000",
 									"endTime":   "1735116600000",
 								},
 							},
-							"auctionFeeInfo": map[string]interface{}{
+							"auctionFeeInfo": map[string]any{
 								"auctionFeeRate": "0",
 								"takerFeeRate":   "0.001",
 								"makerFeeRate":   "0.0004",
@@ -285,17 +285,17 @@ func TestV5Market_GetInstrumentsInfo(t *testing.T) {
 						"deliveryTime":    "0",
 						"deliveryFeeRate": "",
 						"priceScale":      "6",
-						"leverageFilter": map[string]interface{}{
+						"leverageFilter": map[string]any{
 							"minLeverage":  "1",
 							"maxLeverage":  "12.50",
 							"leverageStep": "0.01",
 						},
-						"priceFilter": map[string]interface{}{
+						"priceFilter": map[string]any{
 							"minPrice": "0.000005",
 							"maxPrice": "9.999990",
 							"tickSize": "0.000005",
 						},
-						"lotSizeFilter": map[string]interface{}{
+						"lotSizeFilter": map[string]any{
 							"maxOrderQty":         "370000",
 							"minOrderQty":         "10",
 							"qtyStep":             "10",
@@ -335,11 +335,11 @@ func TestV5Market_GetInstrumentsInfo(t *testing.T) {
 		path := "/v5/market/instruments-info"
 		method := http.MethodGet
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"category":       "option",
 				"nextPageCursor": "0%2C500",
-				"list": []map[string]interface{}{
+				"list": []map[string]any{
 					{
 						"symbol":          "BTC-30JUN23-100000-C",
 						"symbolId":        5,
@@ -352,10 +352,10 @@ func TestV5Market_GetInstrumentsInfo(t *testing.T) {
 						"launchTime":      "1672905600000",
 						"deliveryTime":    "1688112000000",
 						"deliveryFeeRate": "0.00015",
-						"priceFilter": map[string]interface{}{
+						"priceFilter": map[string]any{
 							"minPrice": "5",
 							"maxPrice": "10000000",
-							"tickSizeStep": []map[string]interface{}{
+							"tickSizeStep": []map[string]any{
 								{
 									"min":      "0",
 									"max":      "",
@@ -364,7 +364,7 @@ func TestV5Market_GetInstrumentsInfo(t *testing.T) {
 							},
 							"tickSize": "5",
 						},
-						"lotSizeFilter": map[string]interface{}{
+						"lotSizeFilter": map[string]any{
 							"maxOrderQty": "10000",
 							"minOrderQty": "0.01",
 							"qtyStep":     "0.01",
@@ -398,17 +398,17 @@ func TestV5Market_GetInstrumentsInfo(t *testing.T) {
 		path := "/v5/market/instruments-info"
 		method := http.MethodGet
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"category": "spot",
-				"list": []map[string]interface{}{
+				"list": []map[string]any{
 					{
 						"symbol":           "BTCUSDT",
 						"symbolId":         5,
 						"symbolType":       "",
 						"xstockMultiplier": "",
 						"stTag":            "0",
-						"riskParameters": map[string]interface{}{
+						"riskParameters": map[string]any{
 							"priceLimitRatioX": "0.05",
 							"priceLimitRatioY": "0.05",
 						},
@@ -417,7 +417,7 @@ func TestV5Market_GetInstrumentsInfo(t *testing.T) {
 						"innovation":    "0",
 						"status":        "1",
 						"marginTrading": "utaOnly",
-						"lotSizeFilter": map[string]interface{}{
+						"lotSizeFilter": map[string]any{
 							"basePrecision":             "0.000001",
 							"quotePrecision":            "0.00000001",
 							"maxOrderQty":               "63.01197227",
@@ -428,7 +428,7 @@ func TestV5Market_GetInstrumentsInfo(t *testing.T) {
 							"minOrderAmt":               "1",
 							"maxOrderAmt":               "100000",
 						},
-						"priceFilter": map[string]interface{}{
+						"priceFilter": map[string]any{
 							"tickSize": "0.01",
 						},
 					},
@@ -463,16 +463,16 @@ func TestV5Market_GetOrderbook(t *testing.T) {
 	path := "/v5/market/orderbook"
 	method := http.MethodGet
 	status := http.StatusOK
-	respBody := map[string]interface{}{
-		"result": map[string]interface{}{
+	respBody := map[string]any{
+		"result": map[string]any{
 			"s": "BTCUSDT",
-			"a": [][]interface{}{
+			"a": [][]any{
 				{
 					"16638.64",
 					"0.008479",
 				},
 			},
-			"b": [][]interface{}{
+			"b": [][]any{
 				{
 					"16638.27",
 					"0.305749",
@@ -497,9 +497,9 @@ func TestV5Market_GetOrderbook(t *testing.T) {
 	require.NoError(t, err)
 
 	require.NotNil(t, resp)
-	assert.Equal(t, respBody["result"].(map[string]interface{})["s"], string(resp.Result.Symbol))
-	assert.Equal(t, respBody["result"].(map[string]interface{})["a"].([][]interface{})[0][0], string(resp.Result.Asks[0].Price))
-	assert.Equal(t, respBody["result"].(map[string]interface{})["b"].([][]interface{})[0][0], string(resp.Result.Bids[0].Price))
+	assert.Equal(t, respBody["result"].(map[string]any)["s"], string(resp.Result.Symbol))
+	assert.Equal(t, respBody["result"].(map[string]any)["a"].([][]any)[0][0], string(resp.Result.Asks[0].Price))
+	assert.Equal(t, respBody["result"].(map[string]any)["b"].([][]any)[0][0], string(resp.Result.Bids[0].Price))
 }
 
 func TestV5Market_GetTickers(t *testing.T) {
@@ -511,10 +511,10 @@ func TestV5Market_GetTickers(t *testing.T) {
 		path := "/v5/market/tickers"
 		method := http.MethodGet
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"category": "linear",
-				"list": []map[string]interface{}{
+				"list": []map[string]any{
 					{
 						"symbol":                  "BTCUSD",
 						"singleOpenInterest":      "",
@@ -579,10 +579,10 @@ func TestV5Market_GetTickers(t *testing.T) {
 		path := "/v5/market/tickers"
 		method := http.MethodGet
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"category": "option",
-				"list": []map[string]interface{}{
+				"list": []map[string]any{
 					{
 						"symbol":                 "BTC-30DEC22-18000-C",
 						"bid1Price":              "0",
@@ -638,10 +638,10 @@ func TestV5Market_GetTickers(t *testing.T) {
 		path := "/v5/market/tickers"
 		method := http.MethodGet
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"category": "spot",
-				"list": []map[string]interface{}{
+				"list": []map[string]any{
 					{
 						"symbol":        "BTCUSDT",
 						"bid1Price":     "20517.96",
@@ -688,10 +688,10 @@ func TestV5Market_GetFundingRateHistory(t *testing.T) {
 	path := "/v5/market/funding/history"
 	method := http.MethodGet
 	status := http.StatusOK
-	respBody := map[string]interface{}{
-		"result": map[string]interface{}{
+	respBody := map[string]any{
+		"result": map[string]any{
 			"category": "linear",
-			"list": []map[string]interface{}{
+			"list": []map[string]any{
 				{
 					"symbol":               "BTCUSDT",
 					"fundingRate":          "0.0001",
@@ -727,10 +727,10 @@ func TestV5Market_GetPublicTradingHistory(t *testing.T) {
 	path := "/v5/market/recent-trade"
 	method := http.MethodGet
 	status := http.StatusOK
-	respBody := map[string]interface{}{
-		"result": map[string]interface{}{
+	respBody := map[string]any{
+		"result": map[string]any{
 			"category": "linear",
-			"list": []map[string]interface{}{
+			"list": []map[string]any{
 				{
 					"execId":       "ab5c8ff6-79ae-508c-9f38-b6540b4ede73",
 					"symbol":       "BTCUSDT",
@@ -773,11 +773,11 @@ func TestV5Market_GetOpenInterest(t *testing.T) {
 	path := "/v5/market/open-interest"
 	method := http.MethodGet
 	status := http.StatusOK
-	respBody := map[string]interface{}{
-		"result": map[string]interface{}{
+	respBody := map[string]any{
+		"result": map[string]any{
 			"category": "linear",
 			"symbol":   "BTCUSDT",
-			"list": []map[string]interface{}{
+			"list": []map[string]any{
 				{
 					"openInterest":       "60928.34400000",
 					"singleOpenInterest": "31955346",
@@ -813,9 +813,9 @@ func TestV5Market_GetHistoricalVolatility(t *testing.T) {
 	path := "/v5/market/historical-volatility"
 	method := http.MethodGet
 	status := http.StatusOK
-	respBody := map[string]interface{}{
+	respBody := map[string]any{
 		"category": "option",
-		"result": []map[string]interface{}{
+		"result": []map[string]any{
 			{
 				"period": 7,
 				"value":  "0.67736876",
@@ -839,7 +839,7 @@ func TestV5Market_GetHistoricalVolatility(t *testing.T) {
 
 	require.NotNil(t, resp)
 	assert.Equal(t, respBody["category"], string(resp.Result.Category))
-	assert.Equal(t, respBody["result"].([]map[string]interface{})[0]["period"], resp.Result.List[0].Period)
+	assert.Equal(t, respBody["result"].([]map[string]any)[0]["period"], resp.Result.List[0].Period)
 }
 
 func TestV5Market_GetInsurance(t *testing.T) {
@@ -848,10 +848,10 @@ func TestV5Market_GetInsurance(t *testing.T) {
 	path := "/v5/market/insurance"
 	method := http.MethodGet
 	status := http.StatusOK
-	respBody := map[string]interface{}{
-		"result": map[string]interface{}{
+	respBody := map[string]any{
+		"result": map[string]any{
 			"updatedTime": "1682467200000",
-			"list": []map[string]interface{}{
+			"list": []map[string]any{
 				{
 					"coin":    "USDT",
 					"symbols": "MERLUSDT,10000000AIDOGEUSDT,ZEUSUSDT",
@@ -953,10 +953,10 @@ func TestV5Market_GetRiskLimit(t *testing.T) {
 	path := "/v5/market/risk-limit"
 	method := http.MethodGet
 	status := http.StatusOK
-	respBody := map[string]interface{}{
-		"result": map[string]interface{}{
+	respBody := map[string]any{
+		"result": map[string]any{
 			"category": "linear",
-			"list": []map[string]interface{}{
+			"list": []map[string]any{
 				{
 					"id":                1,
 					"symbol":            "BTCUSDT",
@@ -1015,7 +1015,7 @@ func TestV5Market_GetServerTime(t *testing.T) {
 			"time": 1796871467036
 		}`,
 		public: true,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Market().GetServerTime()
 			if err != nil {
 				return nil, err
@@ -1050,7 +1050,7 @@ func TestV5Market_GetNewDeliveryPrice(t *testing.T) {
 			"time": 1756110714178
 		}`,
 		public: true,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Market().GetNewDeliveryPrice(V5GetNewDeliveryPriceParam{
 				Category: CategoryV5Option,
 				BaseCoin: CoinBTC,
@@ -1092,14 +1092,14 @@ func TestV5Market_GetLongShortRatio(t *testing.T) {
 			"time": 1731567491688
 		}`,
 		public: true,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Market().GetLongShortRatio(V5GetLongShortRatioParam{
 				Category:  CategoryV5Linear,
 				Symbol:    SymbolV5BTCUSDT,
 				Period:    Period1h,
-				StartTime: testhelper.Ptr(int64(1696089600000)),
-				EndTime:   testhelper.Ptr(int64(1696262400000)),
-				Limit:     testhelper.Ptr(2),
+				StartTime: new(int64(1696089600000)),
+				EndTime:   new(int64(1696262400000)),
+				Limit:     new(2),
 			})
 			if err != nil {
 				return nil, err
@@ -1136,9 +1136,9 @@ func TestV5Market_GetAdlAlert(t *testing.T) {
 			"time": 1757734022014
 		}`,
 		public: true,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Market().GetAdlAlert(V5GetAdlAlertParam{
-				Symbol: testhelper.Ptr(SymbolV5BTCUSDT),
+				Symbol: new(SymbolV5BTCUSDT),
 			})
 			if err != nil {
 				return nil, err
@@ -1190,10 +1190,10 @@ func TestV5Market_GetCorporateAction(t *testing.T) {
 			"time": 1788300000000
 		}`,
 		public: true,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Market().GetCorporateAction(V5GetCorporateActionParam{
-				Category: testhelper.Ptr(CategoryV5Option),
-				BaseCoin: testhelper.Ptr(Coin("AAPL")),
+				Category: new(CategoryV5Option),
+				BaseCoin: new(Coin("AAPL")),
 			})
 			if err != nil {
 				return nil, err
@@ -1293,7 +1293,7 @@ func TestV5Market_GetFeeGroupInfo(t *testing.T) {
 			"time": 1787900967496
 		}`,
 		public: true,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Market().GetFeeGroupInfo(V5GetFeeGroupInfoParam{
 				ProductType: "contract",
 			})
@@ -1340,7 +1340,7 @@ func TestV5Market_GetIndexPriceComponents(t *testing.T) {
 			"time": 1758182745621
 		}`,
 		public: true,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Market().GetIndexPriceComponents(V5GetIndexPriceComponentsParam{
 				IndexName: "1000BTTUSDT",
 			})
@@ -1384,7 +1384,7 @@ func TestV5Market_GetInstrumentSummary(t *testing.T) {
 			"time": 1791944863432
 		}`,
 		public: true,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Market().GetInstrumentSummary(V5GetInstrumentSummaryParam{
 				Category: CategoryV5Linear,
 			})
@@ -1430,7 +1430,7 @@ func TestV5Market_GetOptionBaseCoins(t *testing.T) {
 			"time": 1790055708162
 		}`,
 		public: true,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Market().GetOptionBaseCoins(V5GetOptionBaseCoinsParam{
 				UnderlyingType: []int{0, 2},
 			})
@@ -1460,10 +1460,10 @@ func TestV5Market_GetOrderPriceLimit(t *testing.T) {
 			"time": 1750302285376
 		}`,
 		public: true,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Market().GetOrderPriceLimit(V5GetOrderPriceLimitParam{
 				Symbol:   SymbolV5BTCUSDT,
-				Category: testhelper.Ptr(CategoryV5Linear),
+				Category: new(CategoryV5Linear),
 			})
 			if err != nil {
 				return nil, err

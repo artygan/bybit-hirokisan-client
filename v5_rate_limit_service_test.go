@@ -27,7 +27,7 @@ func TestV5RateLimit_SetRateLimit(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1754894296913
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.RateLimit().SetRateLimit(V5SetRateLimitParam{
 				List: []V5SetRateLimitItem{
 					{
@@ -70,7 +70,7 @@ func TestV5RateLimit_GetRateLimit(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1754894341984
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.RateLimit().GetRateLimit(V5GetRateLimitParam{
 				UIDs: []string{"290118"},
 			})
@@ -107,7 +107,7 @@ func TestV5RateLimit_GetAllRateLimits(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1758857701702
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.RateLimit().GetAllRateLimits(V5GetAllRateLimitsParam{})
 			if err != nil {
 				return nil, err
@@ -143,7 +143,7 @@ func TestV5RateLimit_GetRateLimitCap(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1758857589872
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.RateLimit().GetRateLimitCap()
 			if err != nil {
 				return nil, err

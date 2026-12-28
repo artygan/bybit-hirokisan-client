@@ -21,11 +21,11 @@ func TestV5Position_GetPositionInfo(t *testing.T) {
 		path := "/v5/position/list"
 		method := http.MethodGet
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"category":       "linear",
 				"nextPageCursor": "",
-				"list": []map[string]interface{}{
+				"list": []map[string]any{
 					{
 						"symbol":                 "BTCUSDT",
 						"breakEvenPrice":         "93556.73034991",
@@ -101,11 +101,11 @@ func TestV5Position_GetPositionInfo(t *testing.T) {
 		path := "/v5/position/list"
 		method := http.MethodGet
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"category":       "linear",
 				"nextPageCursor": "",
-				"list": []map[string]interface{}{
+				"list": []map[string]any{
 					{
 						"symbol":         "BTCUSDT",
 						"leverage":       "2",
@@ -163,7 +163,7 @@ func TestV5Position_SetLeverage(t *testing.T) {
 		path := "/v5/position/set-leverage"
 		method := http.MethodPost
 		status := http.StatusOK
-		respBody := map[string]interface{}{
+		respBody := map[string]any{
 			"result": nil,
 		}
 		bytesBody, err := json.Marshal(respBody)
@@ -195,7 +195,7 @@ func TestV5Position_SetLeverage(t *testing.T) {
 		path := "/v5/position/set-leverage"
 		method := http.MethodPost
 		status := http.StatusOK
-		respBody := map[string]interface{}{
+		respBody := map[string]any{
 			"result": nil,
 		}
 		bytesBody, err := json.Marshal(respBody)
@@ -228,7 +228,7 @@ func TestV5Position_SetTradingStop(t *testing.T) {
 		path := "/v5/position/trading-stop"
 		method := http.MethodPost
 		status := http.StatusOK
-		respBody := map[string]interface{}{
+		respBody := map[string]any{
 			"result": nil,
 		}
 		bytesBody, err := json.Marshal(respBody)
@@ -262,7 +262,7 @@ func TestV5Position_SetTradingStop(t *testing.T) {
 		path := "/v5/position/trading-stop"
 		method := http.MethodPost
 		status := http.StatusOK
-		respBody := map[string]interface{}{
+		respBody := map[string]any{
 			"result": nil,
 		}
 		bytesBody, err := json.Marshal(respBody)
@@ -292,8 +292,8 @@ func TestV5Position_SetTpSlMode(t *testing.T) {
 		path := "/v5/position/set-tpsl-mode"
 		method := http.MethodPost
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"tpSlMode": "Full",
 			},
 		}
@@ -325,8 +325,8 @@ func TestV5Position_SetTpSlMode(t *testing.T) {
 		path := "/v5/position/set-tpsl-mode"
 		method := http.MethodPost
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"tpSlMode": "Full",
 			},
 		}
@@ -358,7 +358,7 @@ func TestV5Position_SwitchPositionMode(t *testing.T) {
 		path := "/v5/position/switch-mode"
 		method := http.MethodPost
 		status := http.StatusOK
-		respBody := map[string]interface{}{
+		respBody := map[string]any{
 			"result": nil,
 		}
 		bytesBody, err := json.Marshal(respBody)
@@ -390,7 +390,7 @@ func TestV5Position_SwitchPositionMode(t *testing.T) {
 		path := "/v5/position/switch-mode"
 		method := http.MethodPost
 		status := http.StatusOK
-		respBody := map[string]interface{}{
+		respBody := map[string]any{
 			"result": nil,
 		}
 		bytesBody, err := json.Marshal(respBody)
@@ -418,11 +418,11 @@ func TestV5Position_GetClosedPnL(t *testing.T) {
 		path := "/v5/position/closed-pnl"
 		method := http.MethodGet
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"category":       "linear",
 				"nextPageCursor": "bb9020dc-92e2-4216-becf-cf4be4dcc81a%3A1680525485073724079%2Cbb9020dc-92e2-4216-becf-cf4be4dcc81a%3A1680525485073724079",
-				"list": []map[string]interface{}{
+				"list": []map[string]any{
 					{
 						"symbol":        "BTCUSDT",
 						"orderId":       "bb9020dc-92e2-4216-becf-cf4be4dcc81a",
@@ -473,11 +473,11 @@ func TestV5Position_GetClosedPnL(t *testing.T) {
 		path := "/v5/position/closed-pnl"
 		method := http.MethodGet
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"category":       "linear",
 				"nextPageCursor": "bb9020dc-92e2-4216-becf-cf4be4dcc81a%3A1680525485073724079%2Cbb9020dc-92e2-4216-becf-cf4be4dcc81a%3A1680525485073724079",
-				"list": []map[string]interface{}{
+				"list": []map[string]any{
 					{
 						"symbol":        "BTCUSDT",
 						"orderId":       "bb9020dc-92e2-4216-becf-cf4be4dcc81a",
@@ -529,7 +529,7 @@ func TestV5Position_SwitchPositionMarginMode(t *testing.T) {
 		path := "/v5/position/switch-isolated"
 		method := http.MethodPost
 		status := http.StatusOK
-		respBody := map[string]interface{}{
+		respBody := map[string]any{
 			"result": nil,
 		}
 		bytesBody, err := json.Marshal(respBody)
@@ -562,7 +562,7 @@ func TestV5Position_SwitchPositionMarginMode(t *testing.T) {
 		path := "/v5/position/switch-isolated"
 		method := http.MethodPost
 		status := http.StatusOK
-		respBody := map[string]interface{}{
+		respBody := map[string]any{
 			"result": nil,
 		}
 		bytesBody, err := json.Marshal(respBody)
@@ -592,8 +592,8 @@ func TestV5Position_SetRiskLimit(t *testing.T) {
 		path := "/v5/position/set-risk-limit"
 		method := http.MethodPost
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"category":       "linear",
 				"riskId":         3,
 				"riskLimitValue": "6000000",
@@ -627,8 +627,8 @@ func TestV5Position_SetRiskLimit(t *testing.T) {
 		path := "/v5/position/set-risk-limit"
 		method := http.MethodPost
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"category":       "linear",
 				"riskId":         3,
 				"riskLimitValue": "6000000",
@@ -661,22 +661,22 @@ func TestV5Position_SetTradingStop_Request(t *testing.T) {
 	}{
 		{
 			name:  "trailing stop only",
-			param: V5SetTradingStopParam{Category: CategoryV5Linear, Symbol: SymbolV5BTCUSDT, TpslMode: TpSlModeFull, TrailingStop: testhelper.Ptr("100")},
+			param: V5SetTradingStopParam{Category: CategoryV5Linear, Symbol: SymbolV5BTCUSDT, TpslMode: TpSlModeFull, TrailingStop: new("100")},
 			want:  `{"category":"linear","symbol":"BTCUSDT","positionIdx":0,"tpslMode":"Full","trailingStop":"100"}`,
 		},
 		{
 			name:  "option",
-			param: V5SetTradingStopParam{Category: CategoryV5Option, Symbol: option, TpslMode: TpSlModeFull, TakeProfit: testhelper.Ptr("500")},
+			param: V5SetTradingStopParam{Category: CategoryV5Option, Symbol: option, TpslMode: TpSlModeFull, TakeProfit: new("500")},
 			want:  `{"category":"option","symbol":"BTC-26MAR27-100000-C-USDT","positionIdx":0,"tpslMode":"Full","takeProfit":"500"}`,
 		},
 		{
 			name:    "option does not support partial mode",
-			param:   V5SetTradingStopParam{Category: CategoryV5Option, Symbol: option, TpslMode: TpSlModePartial, TakeProfit: testhelper.Ptr("500")},
+			param:   V5SetTradingStopParam{Category: CategoryV5Option, Symbol: option, TpslMode: TpSlModePartial, TakeProfit: new("500")},
 			wantErr: "tpslMode",
 		},
 		{
 			name:    "tpslMode is required",
-			param:   V5SetTradingStopParam{Category: CategoryV5Linear, Symbol: SymbolV5BTCUSDT, TakeProfit: testhelper.Ptr("40000")},
+			param:   V5SetTradingStopParam{Category: CategoryV5Linear, Symbol: SymbolV5BTCUSDT, TakeProfit: new("40000")},
 			wantErr: "tpslMode is required",
 		},
 		{
@@ -686,7 +686,7 @@ func TestV5Position_SetTradingStop_Request(t *testing.T) {
 		},
 		{
 			name:    "spot is not supported",
-			param:   V5SetTradingStopParam{Category: CategoryV5Spot, Symbol: SymbolV5BTCUSDT, TpslMode: TpSlModeFull, TakeProfit: testhelper.Ptr("40000")},
+			param:   V5SetTradingStopParam{Category: CategoryV5Spot, Symbol: SymbolV5BTCUSDT, TpslMode: TpSlModeFull, TakeProfit: new("40000")},
 			wantErr: "category",
 		},
 	} {
@@ -740,12 +740,12 @@ func TestV5Position_AddMargin(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1684234363789
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Position().AddMargin(V5AddMarginParam{
 				Category:    CategoryV5Inverse,
 				Symbol:      SymbolV5ETHUSD,
 				Margin:      "0.01",
-				PositionIdx: testhelper.Ptr(PositionIdxOneWay),
+				PositionIdx: new(PositionIdxOneWay),
 			})
 			if err != nil {
 				return nil, err
@@ -767,7 +767,7 @@ func TestV5Position_SetAutoAddMargin(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1675255135069
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Position().SetAutoAddMargin(V5SetAutoAddMarginParam{
 				Category:      CategoryV5Linear,
 				Symbol:        SymbolV5BTCUSDT,
@@ -793,7 +793,7 @@ func TestV5Position_ConfirmPendingMmr(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1698051124588
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Position().ConfirmPendingMmr(V5ConfirmPendingMmrParam{
 				Category: CategoryV5Linear,
 				Symbol:   SymbolV5BTCUSDT,
@@ -851,10 +851,10 @@ func TestV5Position_GetClosedPositions(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1749736532193
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Position().GetClosedPositions(V5GetClosedPositionsParam{
 				Category: CategoryV5Option,
-				Limit:    testhelper.Ptr(1),
+				Limit:    new(1),
 			})
 			if err != nil {
 				return nil, err
@@ -878,7 +878,7 @@ func TestV5Position_MovePositions(t *testing.T) {
 				"rejectParty": ""
 			}
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Position().MovePositions(V5MovePositionsParam{
 				FromUID: "100307601",
 				ToUID:   "592324",
@@ -935,10 +935,10 @@ func TestV5Position_GetMoveHistory(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1697523024386
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Position().GetMoveHistory(V5GetMoveHistoryParam{
-				Status: testhelper.Ptr("Filled"),
-				Limit:  testhelper.Ptr(1),
+				Status: new("Filled"),
+				Limit:  new(1),
 			})
 			if err != nil {
 				return nil, err
@@ -976,10 +976,10 @@ func TestV5Position_GetSymbolInfo(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1781518340920
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Position().GetSymbolInfo(V5GetSymbolInfoParam{
 				Category: CategoryV5Linear,
-				Symbol:   testhelper.Ptr(SymbolV5BTCUSDT),
+				Symbol:   new(SymbolV5BTCUSDT),
 			})
 			if err != nil {
 				return nil, err

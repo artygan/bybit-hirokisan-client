@@ -18,11 +18,11 @@ func (s *V5WebsocketPrivateService) SubscribeWallet(
 		return nil, err
 	}
 	param := struct {
-		Op   string        `json:"op"`
-		Args []interface{} `json:"args"`
+		Op   string `json:"op"`
+		Args []any  `json:"args"`
 	}{
 		Op:   "subscribe",
-		Args: []interface{}{V5WebsocketPrivateTopicWallet},
+		Args: []any{V5WebsocketPrivateTopicWallet},
 	}
 	buf, err := json.Marshal(param)
 	if err != nil {
@@ -33,11 +33,11 @@ func (s *V5WebsocketPrivateService) SubscribeWallet(
 	}
 	return func() error {
 		param := struct {
-			Op   string        `json:"op"`
-			Args []interface{} `json:"args"`
+			Op   string `json:"op"`
+			Args []any  `json:"args"`
 		}{
 			Op:   "unsubscribe",
-			Args: []interface{}{V5WebsocketPrivateTopicWallet},
+			Args: []any{V5WebsocketPrivateTopicWallet},
 		}
 		buf, err := json.Marshal(param)
 		if err != nil {

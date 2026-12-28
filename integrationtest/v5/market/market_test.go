@@ -279,9 +279,9 @@ func TestGetLongShortRatio(t *testing.T) {
 		Category:  bybit.CategoryV5Linear,
 		Symbol:    bybit.SymbolV5BTCUSDT,
 		Period:    bybit.Period1h,
-		StartTime: testhelper.Ptr(int64(1696089600000)),
-		EndTime:   testhelper.Ptr(int64(1696262400000)),
-		Limit:     testhelper.Ptr(2),
+		StartTime: new(int64(1696089600000)),
+		EndTime:   new(int64(1696262400000)),
+		Limit:     new(2),
 	})
 	require.NoError(t, err)
 	{
@@ -294,7 +294,7 @@ func TestGetLongShortRatio(t *testing.T) {
 func TestGetAdlAlert(t *testing.T) {
 	client := bybit.NewTestClient()
 	res, err := client.V5().Market().GetAdlAlert(bybit.V5GetAdlAlertParam{
-		Symbol: testhelper.Ptr(bybit.SymbolV5BTCUSDT),
+		Symbol: new(bybit.SymbolV5BTCUSDT),
 	})
 	require.NoError(t, err)
 	{
@@ -307,7 +307,7 @@ func TestGetAdlAlert(t *testing.T) {
 func TestGetCorporateAction(t *testing.T) {
 	client := bybit.NewTestClient()
 	res, err := client.V5().Market().GetCorporateAction(bybit.V5GetCorporateActionParam{
-		Category: testhelper.Ptr(bybit.CategoryV5Linear),
+		Category: new(bybit.CategoryV5Linear),
 	})
 	require.NoError(t, err)
 	{
@@ -347,7 +347,7 @@ func TestGetInstrumentSummary(t *testing.T) {
 	client := bybit.NewTestClient()
 	res, err := client.V5().Market().GetInstrumentSummary(bybit.V5GetInstrumentSummaryParam{
 		Category: bybit.CategoryV5Linear,
-		Limit:    testhelper.Ptr(2),
+		Limit:    new(2),
 	})
 	require.NoError(t, err)
 	{
@@ -374,7 +374,7 @@ func TestGetOrderPriceLimit(t *testing.T) {
 	client := bybit.NewTestClient()
 	res, err := client.V5().Market().GetOrderPriceLimit(bybit.V5GetOrderPriceLimitParam{
 		Symbol:   bybit.SymbolV5BTCUSDT,
-		Category: testhelper.Ptr(bybit.CategoryV5Linear),
+		Category: new(bybit.CategoryV5Linear),
 	})
 	require.NoError(t, err)
 	{

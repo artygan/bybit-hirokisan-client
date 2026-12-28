@@ -25,7 +25,7 @@ func requestWithBody(t *testing.T, body string) error {
 	req, err := http.NewRequest(http.MethodGet, server.URL+path, nil)
 	require.NoError(t, err)
 
-	var got interface{}
+	var got any
 	return bybit.NewTestClient().WithBaseURL(server.URL).Request(req, &got)
 }
 
@@ -70,7 +70,7 @@ func TestClient(t *testing.T) {
 		client := bybit.NewTestClient().
 			WithBaseURL(server.URL)
 
-		var got interface{}
+		var got any
 
 		gotErr := client.Request(req, &got)
 		assert.ErrorIs(t, gotErr, bybit.ErrForbiddenRequest)
@@ -88,7 +88,7 @@ func TestClient(t *testing.T) {
 		client := bybit.NewTestClient().
 			WithBaseURL(server.URL)
 
-		var got interface{}
+		var got any
 
 		gotErr := client.Request(req, &got)
 		assert.ErrorIs(t, gotErr, bybit.ErrPathNotFound)
@@ -118,7 +118,7 @@ func TestClient_HTTPError(t *testing.T) {
 			req, err := http.NewRequest(http.MethodGet, server.URL+path, nil)
 			require.NoError(t, err)
 
-			var got interface{}
+			var got any
 			err = bybit.NewTestClient().WithBaseURL(server.URL).Request(req, &got)
 			require.Error(t, err)
 			if tt.want != nil {

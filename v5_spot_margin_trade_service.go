@@ -110,7 +110,7 @@ type V5SetSpotMarginLeverageParam struct {
 // V5SetSpotMarginLeverageResponse :
 type V5SetSpotMarginLeverageResponse struct {
 	CommonV5Response `json:",inline"`
-	Result           interface{} `json:"result"` // no content
+	Result           any `json:"result"` // no content
 }
 
 // SetLeverage : Set Leverage
@@ -807,7 +807,7 @@ type V5CancelFixedBorrowParam struct {
 // V5CancelFixedBorrowResponse :
 type V5CancelFixedBorrowResponse struct {
 	CommonV5Response `json:",inline"`
-	Result           interface{} `json:"result"` // no content
+	Result           any `json:"result"` // no content
 }
 
 // CancelFixedBorrow : Cancel Fixed-Rate Borrow Order

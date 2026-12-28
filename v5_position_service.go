@@ -134,7 +134,7 @@ type V5SetLeverageParam struct {
 // V5SetLeverageResponse :
 type V5SetLeverageResponse struct {
 	CommonV5Response `json:",inline"`
-	Result           interface{} `json:"result"`
+	Result           any `json:"result"`
 }
 
 // SetLeverage :
@@ -197,7 +197,7 @@ func (p V5SetTradingStopParam) validate() error {
 // V5SetTradingStopResponse :
 type V5SetTradingStopResponse struct {
 	CommonV5Response `json:",inline"`
-	Result           interface{} `json:"result"` // no content
+	Result           any `json:"result"` // no content
 }
 
 // SetTradingStop :
@@ -286,7 +286,7 @@ func (p V5SwitchPositionModeParam) validate() error {
 // V5SwitchPositionModeResponse :
 type V5SwitchPositionModeResponse struct {
 	CommonV5Response `json:",inline"`
-	Result           interface{} `json:"result"` // no content
+	Result           any `json:"result"` // no content
 }
 
 // SwitchPositionMode :
@@ -397,7 +397,7 @@ func (p V5SwitchPositionMarginModeParam) validate() error {
 // V5SwitchPositionMarginModeResponse :
 type V5SwitchPositionMarginModeResponse struct {
 	CommonV5Response `json:",inline"`
-	Result           interface{} `json:"result"` // no content
+	Result           any `json:"result"` // no content
 }
 
 // SwitchPositionMarginMode :
@@ -532,7 +532,7 @@ type V5SetAutoAddMarginParam struct {
 // V5SetAutoAddMarginResponse :
 type V5SetAutoAddMarginResponse struct {
 	CommonV5Response `json:",inline"`
-	Result           interface{} `json:"result"` // no content
+	Result           any `json:"result"` // no content
 }
 
 // SetAutoAddMargin : Set Auto Add Margin
@@ -560,7 +560,7 @@ type V5ConfirmPendingMmrParam struct {
 // V5ConfirmPendingMmrResponse :
 type V5ConfirmPendingMmrResponse struct {
 	CommonV5Response `json:",inline"`
-	Result           interface{} `json:"result"` // no content
+	Result           any `json:"result"` // no content
 }
 
 // ConfirmPendingMmr : Confirm New Risk Limit

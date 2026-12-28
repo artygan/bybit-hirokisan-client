@@ -81,7 +81,7 @@ type V5GetKlineItem struct {
 
 // UnmarshalJSON :
 func (l *V5GetKlineList) UnmarshalJSON(data []byte) error {
-	parsedData := [][]interface{}{}
+	parsedData := [][]any{}
 	if err := json.Unmarshal(data, &parsedData); err != nil {
 		return err
 	}
@@ -155,7 +155,7 @@ type V5GetMarkPriceKlineItem struct {
 
 // UnmarshalJSON :
 func (l *V5GetMarkPriceKlineList) UnmarshalJSON(data []byte) error {
-	parsedData := [][]interface{}{}
+	parsedData := [][]any{}
 	if err := json.Unmarshal(data, &parsedData); err != nil {
 		return err
 	}
@@ -231,7 +231,7 @@ type V5GetIndexPriceKlineItem struct {
 
 // UnmarshalJSON :
 func (l *V5GetIndexPriceKlineList) UnmarshalJSON(data []byte) error {
-	parsedData := [][]interface{}{}
+	parsedData := [][]any{}
 	if err := json.Unmarshal(data, &parsedData); err != nil {
 		return err
 	}
@@ -307,7 +307,7 @@ type V5GetPremiumIndexPriceKlineItem struct {
 
 // UnmarshalJSON :
 func (l *V5GetPremiumIndexPriceKlineList) UnmarshalJSON(data []byte) error {
-	parsedData := [][]interface{}{}
+	parsedData := [][]any{}
 	if err := json.Unmarshal(data, &parsedData); err != nil {
 		return err
 	}
@@ -628,7 +628,6 @@ func (b *V5GetOrderbookBidAsks) UnmarshalJSON(data []byte) error {
 	}
 	items := V5GetOrderbookBidAsks{}
 	for _, item := range parsedData {
-		item := item
 		if len(item) != 2 {
 			return errors.New("so far len(item) must be 2, please check it on documents")
 		}

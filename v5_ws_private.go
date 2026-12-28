@@ -183,7 +183,7 @@ func callV5PrivateTopicFunc[R any](
 }
 
 // parseResponse :
-func (s *V5WebsocketPrivateService) parseResponse(respBody []byte, response interface{}) error {
+func (s *V5WebsocketPrivateService) parseResponse(respBody []byte, response any) error {
 	if err := json.Unmarshal(respBody, &response); err != nil {
 		return err
 	}

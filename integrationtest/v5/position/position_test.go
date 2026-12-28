@@ -190,7 +190,7 @@ func TestGetClosedPositions(t *testing.T) {
 	client := bybit.NewTestClient().WithAuthFromEnv()
 	res, err := client.V5().Position().GetClosedPositions(bybit.V5GetClosedPositionsParam{
 		Category: bybit.CategoryV5Option,
-		Limit:    testhelper.Ptr(10),
+		Limit:    new(10),
 	})
 	require.NoError(t, err)
 	{
@@ -203,7 +203,7 @@ func TestGetClosedPositions(t *testing.T) {
 func TestGetMoveHistory(t *testing.T) {
 	client := bybit.NewTestClient().WithAuthFromEnv()
 	res, err := client.V5().Position().GetMoveHistory(bybit.V5GetMoveHistoryParam{
-		Limit: testhelper.Ptr(10),
+		Limit: new(10),
 	})
 	require.NoError(t, err)
 	{
@@ -217,7 +217,7 @@ func TestGetSymbolInfo(t *testing.T) {
 	client := bybit.NewTestClient().WithAuthFromEnv()
 	res, err := client.V5().Position().GetSymbolInfo(bybit.V5GetSymbolInfoParam{
 		Category: bybit.CategoryV5Linear,
-		Symbol:   testhelper.Ptr(bybit.SymbolV5BTCUSDT),
+		Symbol:   new(bybit.SymbolV5BTCUSDT),
 	})
 	require.NoError(t, err)
 	{

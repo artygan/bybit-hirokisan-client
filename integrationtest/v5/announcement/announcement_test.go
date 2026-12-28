@@ -14,7 +14,7 @@ func TestGetAnnouncements(t *testing.T) {
 	client := bybit.NewTestClient()
 	res, err := client.V5().Announcement().GetAnnouncements(bybit.V5GetAnnouncementsParam{
 		Locale: "en-US",
-		Limit:  testhelper.Ptr(1),
+		Limit:  new(1),
 	})
 	require.NoError(t, err)
 	{

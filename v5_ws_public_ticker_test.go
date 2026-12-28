@@ -11,10 +11,10 @@ import (
 
 func TestWebsocketV5Public_Ticker(t *testing.T) {
 	t.Run("linear", func(t *testing.T) {
-		respBody := map[string]interface{}{
+		respBody := map[string]any{
 			"topic": "tickers.BTCUSDT",
 			"type":  "snapshot",
-			"data": map[string]interface{}{
+			"data": map[string]any{
 				"symbol":            "BTCUSDT",
 				"tickDirection":     "PlusTick",
 				"price24hPcnt":      "0.017103",
@@ -75,10 +75,10 @@ func TestWebsocketV5Public_Ticker(t *testing.T) {
 	})
 
 	t.Run("option", func(t *testing.T) {
-		respBody := map[string]interface{}{
+		respBody := map[string]any{
 			"topic": "tickers.BTCUSDT",
 			"type":  "snapshot",
-			"data": map[string]interface{}{
+			"data": map[string]any{
 				"symbol":                 "BTC-6JAN23-17500-C",
 				"bidPrice":               "0",
 				"bidSize":                "0",
@@ -142,12 +142,12 @@ func TestWebsocketV5Public_Ticker(t *testing.T) {
 	})
 
 	t.Run("spot", func(t *testing.T) {
-		respBody := map[string]interface{}{
+		respBody := map[string]any{
 			"topic": "tickers.BTCUSDT",
 			"ts":    1673853746003,
 			"type":  "snapshot",
 			"cs":    2588407389,
-			"data": map[string]interface{}{
+			"data": map[string]any{
 				"symbol":        "BTCUSDT",
 				"lastPrice":     "21109.77",
 				"highPrice24h":  "21426.99",

@@ -61,7 +61,7 @@ type v5EndpointTest struct {
 	// public is true for endpoints that need no authentication.
 	public bool
 	// call returns the decoded result.
-	call func(V5ServiceI) (interface{}, error)
+	call func(V5ServiceI) (any, error)
 }
 
 func (tt v5EndpointTest) run(t *testing.T) {
@@ -90,7 +90,7 @@ func (tt v5EndpointTest) run(t *testing.T) {
 		}
 
 		var want struct {
-			Result interface{} `json:"result"`
+			Result any `json:"result"`
 		}
 		require.NoError(t, json.Unmarshal([]byte(tt.respBody), &want))
 		testhelper.Compare(t, want.Result, result)

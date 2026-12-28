@@ -15,9 +15,9 @@ func TestV5Account_GetWalletBalance(t *testing.T) {
 		path := "/v5/account/wallet-balance"
 		method := http.MethodGet
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
-				"list": []map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
+				"list": []map[string]any{
 					{
 						"totalEquity":                "18070.32797922",
 						"accountIMRate":              "0.0101",
@@ -34,7 +34,7 @@ func TestV5Account_GetWalletBalance(t *testing.T) {
 						"accountMMRateByMp":          "0",
 						"totalInitialMarginByMp":     "0",
 						"totalMaintenanceMarginByMp": "0",
-						"coin": []map[string]interface{}{
+						"coin": []map[string]any{
 							{
 								"availableToBorrow":   "2.5",
 								"bonus":               "0",
@@ -94,8 +94,8 @@ func TestV5Account_SetCollateralCoin(t *testing.T) {
 		path := "/v5/account/set-collateral-switch"
 		method := http.MethodPost
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{},
+		respBody := map[string]any{
+			"result": map[string]any{},
 		}
 
 		bytesBody, err := json.Marshal(respBody)
@@ -132,9 +132,9 @@ func TestV5Account_BatchSetCollateralCoin(t *testing.T) {
 		path := "/v5/account/set-collateral-switch-batch"
 		method := http.MethodPost
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
-				"list": []map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
+				"list": []map[string]any{
 					{
 						"coin":             "MATIC",
 						"collateralSwitch": "OFF",
@@ -183,9 +183,9 @@ func TestV5Account_GetCollateralInfo(t *testing.T) {
 		path := "/v5/account/collateral-info"
 		method := http.MethodGet
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
-				"list": []map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
+				"list": []map[string]any{
 					{
 						"availableToBorrow":   "3",
 						"freeBorrowingAmount": "",
@@ -230,8 +230,8 @@ func TestV5Account_GetAccountInfo(t *testing.T) {
 		path := "/v5/account/info"
 		method := http.MethodGet
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"marginMode":          "REGULAR_MARGIN",
 				"isMasterTrader":      false,
 				"spotHedgingStatus":   "OFF",
@@ -270,10 +270,10 @@ func TestV5Account_GetTransactionLog(t *testing.T) {
 		path := "/v5/account/transaction-log"
 		method := http.MethodGet
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"nextPageCursor": "133%3A1%2C133%3A1",
-				"list": []map[string]interface{}{
+				"list": []map[string]any{
 					{
 						"symbol":          "BTCUSDT",
 						"id":              "592324_XRPUSDT_161440249321",
@@ -326,10 +326,10 @@ func TestV5Account_GetTransactionLog(t *testing.T) {
 		path := "/v5/account/transaction-log"
 		method := http.MethodGet
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"nextPageCursor": "133%3A1%2C133%3A1",
-				"list": []map[string]interface{}{
+				"list": []map[string]any{
 					{
 						"symbol":          "BTCUSDT",
 						"category":        "linear",
@@ -393,7 +393,7 @@ func TestV5Account_GetFeeRate(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1676360412576
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Account().GetFeeRate(V5GetFeeRateParam{Category: CategoryV5Linear, Symbol: &symbol})
 			if err != nil {
 				return nil, err
@@ -415,7 +415,7 @@ func TestV5Account_SetMarginMode(t *testing.T) {
 				"reasons": []
 			}
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Account().SetMarginMode(V5SetMarginModeParam{
 				MarginMode: MarginModePortfolio,
 			})
@@ -437,7 +437,7 @@ func TestV5Account_SetSpotHedging(t *testing.T) {
 			"retMsg": "SUCCESS",
 			"result": {}
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Account().SetSpotHedging(V5SetSpotHedgingParam{
 				HedgingMode: "OFF",
 			})
@@ -461,7 +461,7 @@ func TestV5Account_SetDeltaNeutralMode(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1773113846355
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Account().SetDeltaNeutralMode(V5SetDeltaNeutralModeParam{
 				DeltaEnable: "1",
 			})
@@ -485,7 +485,7 @@ func TestV5Account_SetPriceLimitBehaviour(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1753255927952
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Account().SetPriceLimitBehaviour(V5SetPriceLimitBehaviourParam{
 				Category:     CategoryV5Spot,
 				ModifyEnable: true,
@@ -516,7 +516,7 @@ func TestV5Account_GetTradeBehaviour(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1773234932707
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Account().GetTradeBehaviour()
 			if err != nil {
 				return nil, err
@@ -547,7 +547,7 @@ func TestV5Account_UpgradeToUnifiedAccountPro(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1672125124195
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Account().UpgradeToUnifiedAccountPro()
 			if err != nil {
 				return nil, err
@@ -572,7 +572,7 @@ func TestV5Account_Borrow(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1756197991955
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Account().Borrow(V5BorrowParam{
 				Coin:   CoinBTC,
 				Amount: "0.01",
@@ -612,10 +612,10 @@ func TestV5Account_GetBorrowHistory(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1697442206478
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Account().GetBorrowHistory(V5GetBorrowHistoryParam{
-				Currency: testhelper.Ptr(CoinBTC),
-				Limit:    testhelper.Ptr(1),
+				Currency: new(CoinBTC),
+				Limit:    new(1),
 			})
 			if err != nil {
 				return nil, err
@@ -639,10 +639,10 @@ func TestV5Account_Repay(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1756295680801
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Account().Repay(V5RepayParam{
-				Coin:   testhelper.Ptr(CoinBTC),
-				Amount: testhelper.Ptr("0.01"),
+				Coin:   new(CoinBTC),
+				Amount: new("0.01"),
 			})
 			if err != nil {
 				return nil, err
@@ -675,9 +675,9 @@ func TestV5Account_QuickRepayment(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1701848610941
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Account().QuickRepayment(V5QuickRepaymentParam{
-				Coin: testhelper.Ptr(CoinUSDT),
+				Coin: new(CoinUSDT),
 			})
 			if err != nil {
 				return nil, err
@@ -701,10 +701,10 @@ func TestV5Account_RepayWithoutConversion(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1756295680801
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Account().RepayWithoutConversion(V5RepayWithoutConversionParam{
 				Coin:   CoinBTC,
-				Amount: testhelper.Ptr("0.01"),
+				Amount: new("0.01"),
 			})
 			if err != nil {
 				return nil, err
@@ -724,7 +724,7 @@ func TestV5Account_SetMMP(t *testing.T) {
 			"retMsg": "success",
 			"result": {}
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Account().SetMMP(V5SetMMPParam{
 				BaseCoin:     CoinETH,
 				Window:       "5000",
@@ -750,7 +750,7 @@ func TestV5Account_ResetMMP(t *testing.T) {
 			"retMsg": "success",
 			"result": {}
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Account().ResetMMP(V5ResetMMPParam{
 				BaseCoin: CoinETH,
 			})
@@ -788,7 +788,7 @@ func TestV5Account_GetMMPState(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1675843188984
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Account().GetMMPState(V5GetMMPStateParam{
 				BaseCoin: CoinBTC,
 			})
@@ -824,7 +824,7 @@ func TestV5Account_GetDCPInfo(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1717065531697
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Account().GetDCPInfo()
 			if err != nil {
 				return nil, err
@@ -847,7 +847,7 @@ func TestV5Account_GetSMPGroup(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1702363848539
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Account().GetSMPGroup()
 			if err != nil {
 				return nil, err
@@ -880,7 +880,7 @@ func TestV5Account_GetOptionAssetInfo(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1773230923533
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Account().GetOptionAssetInfo()
 			if err != nil {
 				return nil, err
@@ -932,9 +932,9 @@ func TestV5Account_GetPayInfo(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1774344990873
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Account().GetPayInfo(V5GetPayInfoParam{
-				Coin: testhelper.Ptr(CoinSOL),
+				Coin: new(CoinSOL),
 			})
 			if err != nil {
 				return nil, err
@@ -982,7 +982,7 @@ func TestV5Account_GetTradeInfoForAnalysis(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1773230927308
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Account().GetTradeInfoForAnalysis(V5GetTradeInfoForAnalysisParam{
 				Symbol: SymbolV5ETHUSDT,
 			})
@@ -1014,7 +1014,7 @@ func TestV5Account_GetTransferableAmount(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1739858984601
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Account().GetTransferableAmount(V5GetTransferableAmountParam{
 				Coins: []Coin{CoinBTC, CoinSOL, CoinETH, CoinXRP},
 			})
@@ -1057,12 +1057,12 @@ func TestV5RepayParam_validate(t *testing.T) {
 		param V5RepayParam
 		ok    bool
 	}{
-		"coin":                   {V5RepayParam{Coin: testhelper.Ptr(CoinBTC)}, true},
-		"coin and amount":        {V5RepayParam{Coin: testhelper.Ptr(CoinBTC), Amount: testhelper.Ptr("1")}, true},
-		"all liabilities":        {V5RepayParam{RepaymentType: testhelper.Ptr(RepaymentTypeV5All)}, true},
-		"amount without coin":    {V5RepayParam{Amount: testhelper.Ptr("1"), RepaymentType: testhelper.Ptr(RepaymentTypeV5All)}, false},
+		"coin":                   {V5RepayParam{Coin: new(CoinBTC)}, true},
+		"coin and amount":        {V5RepayParam{Coin: new(CoinBTC), Amount: new("1")}, true},
+		"all liabilities":        {V5RepayParam{RepaymentType: new(RepaymentTypeV5All)}, true},
+		"amount without coin":    {V5RepayParam{Amount: new("1"), RepaymentType: new(RepaymentTypeV5All)}, false},
 		"no coin and no type":    {V5RepayParam{}, false},
-		"no coin and wrong type": {V5RepayParam{RepaymentType: testhelper.Ptr(RepaymentTypeV5Fixed)}, false},
+		"no coin and wrong type": {V5RepayParam{RepaymentType: new(RepaymentTypeV5Fixed)}, false},
 	} {
 		t.Run(name, func(t *testing.T) {
 			if tt.ok {
@@ -1137,7 +1137,7 @@ func TestV5Account_GetInstrumentsInfo(t *testing.T) {
 
 		resp, err := NewTestClient().WithBaseURL(url).WithAuth("test", "test").V5().Account().GetInstrumentsInfo(V5GetAccountInstrumentsInfoParam{
 			Category: CategoryV5Linear,
-			Symbol:   testhelper.Ptr(SymbolV5("1000000BABYDOGEUSDT")),
+			Symbol:   new(SymbolV5("1000000BABYDOGEUSDT")),
 		})
 		require.NoError(t, err)
 
@@ -1226,9 +1226,9 @@ func TestV5Account_RequestDemoFunds(t *testing.T) {
 			]
 		}`,
 		respBody: `{"retCode": 0, "retMsg": "", "result": {}, "retExtInfo": {}, "time": 1711420489915}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.Account().RequestDemoFunds(V5RequestDemoFundsParam{
-				AdjustType: testhelper.Ptr(0),
+				AdjustType: new(0),
 				UtaDemoApplyMoney: []V5RequestDemoFundsItem{
 					{Coin: CoinUSDT, AmountStr: "109"},
 					{Coin: CoinETH, AmountStr: "1"},

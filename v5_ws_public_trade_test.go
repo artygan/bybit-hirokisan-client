@@ -10,11 +10,11 @@ import (
 )
 
 func TestWebsocketV5Public_Trade(t *testing.T) {
-	respBody := map[string]interface{}{
+	respBody := map[string]any{
 		"topic": "publicTrade.BTCUSDT",
 		"type":  "snapshot",
 		"ts":    1672304486868,
-		"data": []map[string]interface{}{
+		"data": []map[string]any{
 			{
 				"T":   1672304486865,
 				"s":   "BTCUSDT",

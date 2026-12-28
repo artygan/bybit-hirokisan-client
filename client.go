@@ -49,7 +49,7 @@ type Client struct {
 	syncTimeDeltaNanoSeconds int64
 }
 
-func (c *Client) debugf(format string, v ...interface{}) {
+func (c *Client) debugf(format string, v ...any) {
 	if c.debug {
 		c.logger.Printf(format, v...)
 	}
@@ -141,7 +141,7 @@ func (c *Client) WithReferer(referer string) *Client {
 }
 
 // Request :
-func (c *Client) Request(req *http.Request, dst interface{}) (err error) {
+func (c *Client) Request(req *http.Request, dst any) (err error) {
 	c.debugf("request: %v", req)
 	resp, err := c.httpClient.Do(req)
 	c.debugf("response: %v", resp)
@@ -283,7 +283,7 @@ func getV5SignatureForBodyRSA(
 	return base64.StdEncoding.EncodeToString(signature)
 }
 
-func (c *Client) getPublicly(path string, query url.Values, dst interface{}) error {
+func (c *Client) getPublicly(path string, query url.Values, dst any) error {
 	u, err := url.Parse(c.baseURL)
 	if err != nil {
 		return err
@@ -303,7 +303,7 @@ func (c *Client) getPublicly(path string, query url.Values, dst interface{}) err
 	return nil
 }
 
-func (c *Client) getV5Privately(path string, query url.Values, dst interface{}) error {
+func (c *Client) getV5Privately(path string, query url.Values, dst any) error {
 	if !c.hasAuth() {
 		return fmt.Errorf("this is private endpoint, please set api key and secret")
 	}
@@ -344,7 +344,7 @@ func (c *Client) getV5Privately(path string, query url.Values, dst interface{}) 
 	return nil
 }
 
-func (c *Client) postV5JSON(path string, body []byte, dst interface{}) error {
+func (c *Client) postV5JSON(path string, body []byte, dst any) error {
 	if !c.hasAuth() {
 		return fmt.Errorf("this is private endpoint, please set api key and secret")
 	}

@@ -842,7 +842,7 @@ func (p V5SetDisconnectCancelAllParam) validate() error {
 // V5SetDisconnectCancelAllResponse :
 type V5SetDisconnectCancelAllResponse struct {
 	CommonV5Response `json:",inline"`
-	Result           interface{} `json:"result"` // no content
+	Result           any `json:"result"` // no content
 }
 
 // SetDisconnectCancelAll : Set Disconnect Cancel All (DCP)

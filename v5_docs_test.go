@@ -24,7 +24,7 @@ const v5DocsDir = "docs/bybit/docs/v5"
 // this package. A field that is in an example but not in the type fails the test.
 var v5DocExamples = []struct {
 	page string
-	resp interface{}
+	resp any
 	// reshaped is for types that turn arrays into objects, so that the decoded value cannot be compared with the example
 	reshaped bool
 	// ignore lists the fields that are left out on purpose, by their path without indexes
@@ -232,12 +232,12 @@ var v5DocExamples = []struct {
 
 // v5DocTicker chooses the ticker type by the symbol of an example, as the messages have no category.
 type v5DocTicker struct {
-	Topic     string      `json:"topic"`
-	Type      string      `json:"type"`
-	TimeStamp int64       `json:"ts"`
-	CrossSeq  int64       `json:"cs"`
-	ID        string      `json:"id"`
-	Data      interface{} `json:"data"`
+	Topic     string `json:"topic"`
+	Type      string `json:"type"`
+	TimeStamp int64  `json:"ts"`
+	CrossSeq  int64  `json:"cs"`
+	ID        string `json:"id"`
+	Data      any    `json:"data"`
 }
 
 func (r *v5DocTicker) UnmarshalJSON(data []byte) error {
@@ -301,7 +301,7 @@ func TestV5DocsExamples(t *testing.T) {
 					require.NoError(t, json.Unmarshal(marshalJSON(t, filled), resp))
 				}
 
-				var got interface{}
+				var got any
 				require.NoError(t, json.Unmarshal(marshalJSON(t, flattenV5Result(t, resp)), &got))
 
 				var lost []string
@@ -323,7 +323,7 @@ var (
 )
 
 // readV5DocExamples returns the JSON documents of the response examples of a page.
-func readV5DocExamples(t *testing.T, page string) (examples []map[string]interface{}) {
+func readV5DocExamples(t *testing.T, page string) (examples []map[string]any) {
 	t.Helper()
 
 	content, err := os.ReadFile(filepath.Join(v5DocsDir, page+".mdx"))
@@ -342,7 +342,7 @@ func readV5DocExamples(t *testing.T, page string) (examples []map[string]interfa
 			source = strings.ReplaceAll(source, "，", ",") // full-width comma
 			decoder := json.NewDecoder(strings.NewReader(source))
 			for {
-				var example map[string]interface{}
+				var example map[string]any
 				if err := decoder.Decode(&example); errors.Is(err, io.EOF) {
 					break
 				} else {
@@ -357,14 +357,14 @@ func readV5DocExamples(t *testing.T, page string) (examples []map[string]interfa
 
 // flattenV5Result merges the pointers of a result whose shape depends on the category, such as LinearInverse and Spot,
 // back into one object.
-func flattenV5Result(t *testing.T, resp interface{}) interface{} {
+func flattenV5Result(t *testing.T, resp any) any {
 	t.Helper()
 
 	field := reflect.ValueOf(resp).Elem().FieldByName("Result")
 	if !field.IsValid() || field.Kind() != reflect.Struct || field.NumField() == 0 {
 		return resp
 	}
-	merged := map[string]interface{}{}
+	merged := map[string]any{}
 	for i := 0; i < field.NumField(); i++ {
 		if field.Field(i).Kind() != reflect.Pointer || field.Type().Field(i).Tag.Get("json") != "" {
 			return resp
@@ -373,20 +373,20 @@ func flattenV5Result(t *testing.T, resp interface{}) interface{} {
 			require.NoError(t, json.Unmarshal(marshalJSON(t, field.Field(i).Interface()), &merged))
 		}
 	}
-	return map[string]interface{}{"result": merged}
+	return map[string]any{"result": merged}
 }
 
 // fillEmptyJSON returns a copy of a JSON value without empty strings, zeros and false.
-func fillEmptyJSON(value interface{}) interface{} {
+func fillEmptyJSON(value any) any {
 	switch v := value.(type) {
-	case map[string]interface{}:
-		filled := make(map[string]interface{}, len(v))
+	case map[string]any:
+		filled := make(map[string]any, len(v))
 		for key, item := range v {
 			filled[key] = fillEmptyJSON(item)
 		}
 		return filled
-	case []interface{}:
-		filled := make([]interface{}, len(v))
+	case []any:
+		filled := make([]any, len(v))
 		for i, item := range v {
 			filled[i] = fillEmptyJSON(item)
 		}
@@ -406,10 +406,10 @@ func fillEmptyJSON(value interface{}) interface{} {
 }
 
 // diffJSON collects the paths of the fields of want that are missing or different in got.
-func diffJSON(path string, want, got interface{}, lost *[]string) {
+func diffJSON(path string, want, got any, lost *[]string) {
 	switch w := want.(type) {
-	case map[string]interface{}:
-		g, ok := got.(map[string]interface{})
+	case map[string]any:
+		g, ok := got.(map[string]any)
 		if !ok {
 			if len(w) != 0 {
 				*lost = append(*lost, path)
@@ -432,8 +432,8 @@ func diffJSON(path string, want, got interface{}, lost *[]string) {
 			}
 			diffJSON(strings.TrimPrefix(path+"."+key, "."), w[key], item, lost)
 		}
-	case []interface{}:
-		g, ok := got.([]interface{})
+	case []any:
+		g, ok := got.([]any)
 		if !ok || len(g) != len(w) {
 			if len(w) != 0 {
 				*lost = append(*lost, path)
@@ -465,7 +465,7 @@ func removeIgnored(paths, ignore []string) (rest []string) {
 	return rest
 }
 
-func marshalJSON(t *testing.T, value interface{}) []byte {
+func marshalJSON(t *testing.T, value any) []byte {
 	t.Helper()
 	body, err := json.Marshal(value)
 	require.NoError(t, err)

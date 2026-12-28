@@ -18,11 +18,11 @@ func (s *V5WebsocketPublicService) SubscribeAllLiquidation(
 		return nil, err
 	}
 	param := struct {
-		Op   string        `json:"op"`
-		Args []interface{} `json:"args"`
+		Op   string `json:"op"`
+		Args []any  `json:"args"`
 	}{
 		Op:   "subscribe",
-		Args: []interface{}{key.Topic()},
+		Args: []any{key.Topic()},
 	}
 	buf, err := json.Marshal(param)
 	if err != nil {
@@ -33,11 +33,11 @@ func (s *V5WebsocketPublicService) SubscribeAllLiquidation(
 	}
 	return func() error {
 		param := struct {
-			Op   string        `json:"op"`
-			Args []interface{} `json:"args"`
+			Op   string `json:"op"`
+			Args []any  `json:"args"`
 		}{
 			Op:   "unsubscribe",
-			Args: []interface{}{key.Topic()},
+			Args: []any{key.Topic()},
 		}
 		buf, err := json.Marshal(param)
 		if err != nil {

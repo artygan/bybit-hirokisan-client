@@ -14,8 +14,8 @@ func TestGetOrderHistory(t *testing.T) {
 	client := bybit.NewTestClient().WithAuthFromEnv()
 	res, err := client.V5().PreUpgrade().GetOrderHistory(bybit.V5GetPreUpgradeOrderHistoryParam{
 		Category:    bybit.CategoryV5Linear,
-		OrderStatus: testhelper.Ptr(bybit.OrderStatusFilled),
-		Limit:       testhelper.Ptr(1),
+		OrderStatus: new(bybit.OrderStatusFilled),
+		Limit:       new(1),
 	})
 	require.NoError(t, err)
 	{
@@ -29,9 +29,9 @@ func TestGetExecutionList(t *testing.T) {
 	client := bybit.NewTestClient().WithAuthFromEnv()
 	res, err := client.V5().PreUpgrade().GetExecutionList(bybit.V5GetPreUpgradeExecutionListParam{
 		Category: bybit.CategoryV5Linear,
-		Symbol:   testhelper.Ptr(bybit.SymbolV5BTCUSDT),
-		ExecType: testhelper.Ptr(bybit.ExecTypeV5Funding),
-		Limit:    testhelper.Ptr(1),
+		Symbol:   new(bybit.SymbolV5BTCUSDT),
+		ExecType: new(bybit.ExecTypeV5Funding),
+		Limit:    new(1),
 	})
 	require.NoError(t, err)
 	{
@@ -85,8 +85,8 @@ func TestGetSettlementRecord(t *testing.T) {
 	client := bybit.NewTestClient().WithAuthFromEnv()
 	res, err := client.V5().PreUpgrade().GetSettlementRecord(bybit.V5GetPreUpgradeSettlementRecordParam{
 		Category: bybit.CategoryV5Linear,
-		Symbol:   testhelper.Ptr(bybit.SymbolV5ETHPERP),
-		Limit:    testhelper.Ptr(1),
+		Symbol:   new(bybit.SymbolV5ETHPERP),
+		Limit:    new(1),
 	})
 	require.NoError(t, err)
 	{

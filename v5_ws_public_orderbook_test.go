@@ -10,11 +10,11 @@ import (
 )
 
 func TestWebsocketV5Public_OrderBook(t *testing.T) {
-	respBody := map[string]interface{}{
+	respBody := map[string]any{
 		"topic": "orderbook.1.BTCUSDT",
 		"type":  "snapshot",
 		"ts":    1677322353682,
-		"data": map[string]interface{}{
+		"data": map[string]any{
 			"s": "BTCUSDT",
 			"b": [][]string{
 				{

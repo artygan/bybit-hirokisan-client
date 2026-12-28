@@ -10,11 +10,11 @@ import (
 )
 
 func TestWebsocketV5Public_Kline(t *testing.T) {
-	respBody := map[string]interface{}{
+	respBody := map[string]any{
 		"topic": "kline.5.BTCUSDT",
 		"type":  "snapshot",
 		"ts":    1672324988882,
-		"data": []map[string]interface{}{
+		"data": []map[string]any{
 			{
 				"start":     1672324800000,
 				"end":       1672325099999,

@@ -3,8 +3,6 @@ package bybit
 import (
 	"net/http"
 	"testing"
-
-	"github.com/hirokisan/bybit/v2/testhelper"
 )
 
 func TestV5PreUpgrade_GetOrderHistory(t *testing.T) {
@@ -64,11 +62,11 @@ func TestV5PreUpgrade_GetOrderHistory(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1682576940540
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.PreUpgrade().GetOrderHistory(V5GetPreUpgradeOrderHistoryParam{
 				Category:    CategoryV5Linear,
-				OrderStatus: testhelper.Ptr(OrderStatusFilled),
-				Limit:       testhelper.Ptr(1),
+				OrderStatus: new(OrderStatusFilled),
+				Limit:       new(1),
 			})
 			if err != nil {
 				return nil, err
@@ -122,12 +120,12 @@ func TestV5PreUpgrade_GetExecutionList(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1682580752717
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.PreUpgrade().GetExecutionList(V5GetPreUpgradeExecutionListParam{
 				Category: CategoryV5Linear,
-				Symbol:   testhelper.Ptr(SymbolV5BTCUSDT),
-				ExecType: testhelper.Ptr(ExecTypeV5Funding),
-				Limit:    testhelper.Ptr(1),
+				Symbol:   new(SymbolV5BTCUSDT),
+				ExecType: new(ExecTypeV5Funding),
+				Limit:    new(1),
 			})
 			if err != nil {
 				return nil, err
@@ -173,7 +171,7 @@ func TestV5PreUpgrade_GetClosedPnL(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1682580912259
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.PreUpgrade().GetClosedPnL(V5GetPreUpgradeClosedPnLParam{
 				Category: CategoryV5Linear,
 				Symbol:   SymbolV5BTCUSDT,
@@ -223,7 +221,7 @@ func TestV5PreUpgrade_GetTransactionLog(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1686809006792
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.PreUpgrade().GetTransactionLog(V5GetPreUpgradeTransactionLogParam{
 				Category: CategoryV5Option,
 			})
@@ -262,7 +260,7 @@ func TestV5PreUpgrade_GetDeliveryRecord(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1686796328492
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.PreUpgrade().GetDeliveryRecord(V5GetPreUpgradeDeliveryRecordParam{
 				Category: CategoryV5Option,
 			})
@@ -300,11 +298,11 @@ func TestV5PreUpgrade_GetSettlementRecord(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1686809851749
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.PreUpgrade().GetSettlementRecord(V5GetPreUpgradeSettlementRecordParam{
 				Category: CategoryV5Linear,
-				Symbol:   testhelper.Ptr(SymbolV5ETHPERP),
-				Limit:    testhelper.Ptr(1),
+				Symbol:   new(SymbolV5ETHPERP),
+				Limit:    new(1),
 			})
 			if err != nil {
 				return nil, err

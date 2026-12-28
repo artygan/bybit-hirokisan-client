@@ -23,7 +23,7 @@ type v5WebsocketTradeRequest struct {
 	ReqID  string                `json:"reqId"`
 	Header map[string]string     `json:"header"`
 	Op     V5WebsocketTradeTopic `json:"op"`
-	Args   []interface{}         `json:"args"`
+	Args   []any                 `json:"args"`
 }
 
 // V5WebsocketTradeOption : optional setting of one order request
@@ -99,7 +99,7 @@ func (s *V5WebsocketTradeService) BatchCancelOrder(param V5BatchCancelOrderParam
 	return s.sendOrderRequest(V5WebsocketTradeTopicBatchCancelOrder, param, opts)
 }
 
-func (s *V5WebsocketTradeService) sendOrderRequest(op V5WebsocketTradeTopic, arg interface{}, opts []V5WebsocketTradeOption) error {
+func (s *V5WebsocketTradeService) sendOrderRequest(op V5WebsocketTradeTopic, arg any, opts []V5WebsocketTradeOption) error {
 	recvWindow := s.client.recvWindow
 	if recvWindow == 0 {
 		recvWindow = v5WebsocketTradeRecvWindow
@@ -111,7 +111,7 @@ func (s *V5WebsocketTradeService) sendOrderRequest(op V5WebsocketTradeTopic, arg
 			"X-BAPI-RECV-WINDOW": strconv.FormatInt(recvWindow.Milliseconds(), 10),
 		},
 		Op:   op,
-		Args: []interface{}{arg},
+		Args: []any{arg},
 	}
 	if s.client.referer != "" {
 		request.Header["Referer"] = s.client.referer

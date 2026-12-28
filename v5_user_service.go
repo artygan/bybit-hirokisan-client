@@ -405,7 +405,7 @@ func (s *V5UserService) UpdateSubUIDAPIKey(param V5UpdateSubUIDAPIKeyParam) (*V5
 // V5DeleteAPIKeyResponse :
 type V5DeleteAPIKeyResponse struct {
 	CommonV5Response `json:",inline"`
-	Result           interface{} `json:"result"` // no content
+	Result           any `json:"result"` // no content
 }
 
 // DeleteAPIKey : Delete Master API Key
@@ -428,7 +428,7 @@ type V5DeleteSubUIDAPIKeyParam struct {
 // V5DeleteSubUIDAPIKeyResponse :
 type V5DeleteSubUIDAPIKeyResponse struct {
 	CommonV5Response `json:",inline"`
-	Result           interface{} `json:"result"` // no content
+	Result           any `json:"result"` // no content
 }
 
 // DeleteSubUIDAPIKey : Delete Sub API Key
@@ -580,7 +580,7 @@ type V5DeleteSubUIDParam struct {
 // V5DeleteSubUIDResponse :
 type V5DeleteSubUIDResponse struct {
 	CommonV5Response `json:",inline"`
-	Result           interface{} `json:"result"` // no content
+	Result           any `json:"result"` // no content
 }
 
 // DeleteSubUID : Delete Sub UID
@@ -609,7 +609,7 @@ type V5FreezeSubUIDParam struct {
 // V5FreezeSubUIDResponse :
 type V5FreezeSubUIDResponse struct {
 	CommonV5Response `json:",inline"`
-	Result           interface{} `json:"result"` // no content
+	Result           any `json:"result"` // no content
 }
 
 // FreezeSubUID : Freeze Sub UID
@@ -684,7 +684,7 @@ func (p V5SignAgreementParam) validate() error {
 // V5SignAgreementResponse :
 type V5SignAgreementResponse struct {
 	CommonV5Response `json:",inline"`
-	Result           interface{} `json:"result"` // no content
+	Result           any `json:"result"` // no content
 }
 
 // SignAgreement : Sign Agreement

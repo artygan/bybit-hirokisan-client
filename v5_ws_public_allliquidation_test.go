@@ -10,7 +10,7 @@ import (
 )
 
 func TestWebsocketV5Public_AllLiquidation(t *testing.T) {
-	data := []map[string]interface{}{
+	data := []map[string]any{
 		{
 			"p": "25844.48",
 			"S": "Buy",
@@ -19,7 +19,7 @@ func TestWebsocketV5Public_AllLiquidation(t *testing.T) {
 			"T": 1673251091822,
 		},
 	}
-	respBody := map[string]interface{}{
+	respBody := map[string]any{
 		"topic": "allLiquidation.BTCUSDT",
 		"type":  "snapshot",
 		"ts":    1673251091822,

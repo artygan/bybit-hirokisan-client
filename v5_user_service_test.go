@@ -16,8 +16,8 @@ func TestV5User_CreateSubUID(t *testing.T) {
 		path := "/v5/user/create-sub-member"
 		method := http.MethodPost
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"uid":        "53888000",
 				"username":   "test0001",
 				"memberType": 1,
@@ -62,9 +62,9 @@ func TestV5User_GetSubUIDList(t *testing.T) {
 		path := "/v5/user/query-sub-members"
 		method := http.MethodGet
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
-				"subMembers": []map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
+				"subMembers": []map[string]any{
 					{
 						"uid":         "53888000",
 						"username":    "test0001",
@@ -110,23 +110,23 @@ func TestV5User_CreateSubUIDAPIKey(t *testing.T) {
 		path := "/v5/user/create-sub-api"
 		method := http.MethodPost
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"id":       "16651283",
 				"note":     "test api key",
 				"apiKey":   "XXXXXXXXXX",
 				"readOnly": 1,
 				"secret":   "YYYYYYYYYY",
-				"permissions": map[string]interface{}{
-					"ContractTrade":     []interface{}{"Order", "Position"},
-					"Spot":              []interface{}{"SpotTrade"},
-					"Wallet":            []interface{}{"AccountTransfer"},
-					"Options":           []interface{}{},
-					"Derivatives":       []interface{}{},
-					"CopyTrading":       []interface{}{},
-					"BlockTrade":        []interface{}{},
-					"Exchange":          []interface{}{},
-					"NFT":               []interface{}{},
+				"permissions": map[string]any{
+					"ContractTrade":     []any{"Order", "Position"},
+					"Spot":              []any{"SpotTrade"},
+					"Wallet":            []any{"AccountTransfer"},
+					"Options":           []any{},
+					"Derivatives":       []any{},
+					"CopyTrading":       []any{},
+					"BlockTrade":        []any{},
+					"Exchange":          []any{},
+					"NFT":               []any{},
 					"Earn":              []string{"Earn"},
 					"Affiliate":         []string{},
 					"FiatP2P":           []string{},
@@ -175,25 +175,25 @@ func TestV5User_GetAPIKey(t *testing.T) {
 		path := "/v5/user/query-api"
 		method := http.MethodGet
 		status := http.StatusOK
-		respBody := map[string]interface{}{
-			"result": map[string]interface{}{
+		respBody := map[string]any{
+			"result": map[string]any{
 				"id":       "16651472",
 				"note":     "testxxx",
 				"apiKey":   "opjSlSOzqIeXROT5rq",
 				"readOnly": 0,
 				"secret":   "",
-				"permissions": map[string]interface{}{
-					"ContractTrade": []interface{}{},
-					"Spot":          []interface{}{},
-					"Wallet": []interface{}{
+				"permissions": map[string]any{
+					"ContractTrade": []any{},
+					"Spot":          []any{},
+					"Wallet": []any{
 						"AccountTransfer",
 					},
-					"Options":           []interface{}{},
-					"Derivatives":       []interface{}{},
-					"CopyTrading":       []interface{}{},
-					"BlockTrade":        []interface{}{},
-					"Exchange":          []interface{}{},
-					"NFT":               []interface{}{},
+					"Options":           []any{},
+					"Derivatives":       []any{},
+					"CopyTrading":       []any{},
+					"BlockTrade":        []any{},
+					"Exchange":          []any{},
+					"NFT":               []any{},
 					"Earn":              []string{"Earn"},
 					"Affiliate":         []string{},
 					"FiatP2P":           []string{},
@@ -204,7 +204,7 @@ func TestV5User_GetAPIKey(t *testing.T) {
 					"Compliance":        []string{},
 					"FiatGlobalPay":     []string{},
 				},
-				"ips":           []interface{}{"*"},
+				"ips":           []any{"*"},
 				"type":          1,
 				"deadlineDay":   88,
 				"expiredAt":     "2023-05-15T03:13:24Z",
@@ -299,9 +299,9 @@ func TestV5User_UpdateAPIKey(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1676431795752
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.User().UpdateAPIKey(V5UpdateAPIKeyParam{
-				ReadOnly: testhelper.Ptr(0),
+				ReadOnly: new(0),
 				Permissions: &V5APIKeyPermissionsParam{
 					ContractTrade: []string{"Order", "Position"},
 					Spot:          []string{"SpotTrade"},
@@ -355,10 +355,10 @@ func TestV5User_UpdateSubUIDAPIKey(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1676431795752
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.User().UpdateSubUIDAPIKey(V5UpdateSubUIDAPIKeyParam{
-				APIKey:   testhelper.Ptr("xxxxxx"),
-				ReadOnly: testhelper.Ptr(1),
+				APIKey:   new("xxxxxx"),
+				ReadOnly: new(1),
 				Permissions: &V5APIKeyPermissionsParam{
 					Spot:       []string{"SpotTrade"},
 					FiatBitPay: []string{},
@@ -384,7 +384,7 @@ func TestV5User_DeleteAPIKey(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1676431577675
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.User().DeleteAPIKey()
 			if err != nil {
 				return nil, err
@@ -406,9 +406,9 @@ func TestV5User_DeleteSubUIDAPIKey(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1676431924719
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.User().DeleteSubUIDAPIKey(V5DeleteSubUIDAPIKeyParam{
-				APIKey: testhelper.Ptr("xxxxxx"),
+				APIKey: new("xxxxxx"),
 			})
 			if err != nil {
 				return nil, err
@@ -473,7 +473,7 @@ func TestV5User_GetSubUIDAPIKeys(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1676431795752
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.User().GetSubUIDAPIKeys(V5GetSubUIDAPIKeysParam{
 				SubMemberID: "100400345",
 			})
@@ -517,9 +517,9 @@ func TestV5User_GetSubMembers(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1760388041006
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.User().GetSubMembers(V5GetSubMembersParam{
-				PageSize: testhelper.Ptr(1),
+				PageSize: new(1),
 			})
 			if err != nil {
 				return nil, err
@@ -561,9 +561,9 @@ func TestV5User_GetEscrowSubMembers(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1739763788699
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.User().GetEscrowSubMembers(V5GetEscrowSubMembersParam{
-				PageSize: testhelper.Ptr(2),
+				PageSize: new(2),
 			})
 			if err != nil {
 				return nil, err
@@ -585,7 +585,7 @@ func TestV5User_DeleteSubUID(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1698907012962
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.User().DeleteSubUID(V5DeleteSubUIDParam{
 				SubMemberID: "112725187",
 			})
@@ -609,7 +609,7 @@ func TestV5User_FreezeSubUID(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1676430697553
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.User().FreezeSubUID(V5FreezeSubUIDParam{
 				Subuid: 53888001,
 				Frozen: 1,
@@ -644,7 +644,7 @@ func TestV5User_GetMemberType(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1686884974151
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.User().GetMemberType(V5GetMemberTypeParam{
 				MemberIDs: []string{"533285", "533286"},
 			})
@@ -668,10 +668,10 @@ func TestV5User_SignAgreement(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1772695037330
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.User().SignAgreement(V5SignAgreementParam{
 				Agree:      true,
-				CategoryV2: testhelper.Ptr(2),
+				CategoryV2: new(2),
 			})
 			if err != nil {
 				return nil, err
@@ -705,7 +705,7 @@ func TestV5User_GetReferralCodes(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1753286400000
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.User().GetReferralCodes()
 			if err != nil {
 				return nil, err
@@ -745,11 +745,11 @@ func TestV5User_GetFriendReferrals(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1772095760428
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.User().GetFriendReferrals(V5GetFriendReferralsParam{
-				Status: testhelper.Ptr(0),
-				Size:   testhelper.Ptr(5),
-				Cursor: testhelper.Ptr("6867"),
+				Status: new(0),
+				Size:   new(5),
+				Cursor: new("6867"),
 			})
 			if err != nil {
 				return nil, err
@@ -805,7 +805,7 @@ func TestV5User_GetAffiliateUserInfo(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1770197061282
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.User().GetAffiliateUserInfo(V5GetAffiliateUserInfoParam{
 				UID: "1513500",
 			})
@@ -829,7 +829,7 @@ func TestV5User_CreateDemoMember(t *testing.T) {
 			"retExtInfo": {},
 			"time": 1728460942776
 		}`,
-		call: func(s V5ServiceI) (interface{}, error) {
+		call: func(s V5ServiceI) (any, error) {
 			res, err := s.User().CreateDemoMember()
 			if err != nil {
 				return nil, err
@@ -844,14 +844,14 @@ func TestV5APIKeyPermissionsParam_MarshalJSON(t *testing.T) {
 	permissions := V5APIKeyPermissionsParam{Spot: []string{"SpotTrade"}, FiatBitPay: []string{}}
 	want := `{"Spot": ["SpotTrade"], "FiatBitPay": []}`
 
-	for _, v := range []interface{}{permissions, &permissions} {
+	for _, v := range []any{permissions, &permissions} {
 		got, err := json.Marshal(v)
 		require.NoError(t, err)
 		assert.JSONEq(t, want, string(got))
 	}
 
 	// Every field has to be sent under its own tag.
-	full, params := map[string]interface{}{}, reflect.New(reflect.TypeOf(permissions)).Elem()
+	full, params := map[string]any{}, reflect.New(reflect.TypeOf(permissions)).Elem()
 	for i := 0; i < params.NumField(); i++ {
 		tag := params.Type().Field(i).Tag.Get("json")
 		params.Field(i).Set(reflect.ValueOf([]string{tag}))
@@ -861,7 +861,7 @@ func TestV5APIKeyPermissionsParam_MarshalJSON(t *testing.T) {
 }
 
 func TestV5SignAgreementParam_validate(t *testing.T) {
-	assert.NoError(t, V5SignAgreementParam{Agree: true, Category: testhelper.Ptr(2)}.validate())
-	assert.NoError(t, V5SignAgreementParam{Agree: true, CategoryV2: testhelper.Ptr(1)}.validate())
+	assert.NoError(t, V5SignAgreementParam{Agree: true, Category: new(2)}.validate())
+	assert.NoError(t, V5SignAgreementParam{Agree: true, CategoryV2: new(1)}.validate())
 	assert.Error(t, V5SignAgreementParam{Agree: true}.validate())
 }

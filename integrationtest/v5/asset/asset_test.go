@@ -157,7 +157,7 @@ func TestGetAssetOverview(t *testing.T) {
 func TestGetTotalMembersAssets(t *testing.T) {
 	client := bybit.NewTestClient().WithAuthFromEnv()
 	res, err := client.V5().Asset().GetTotalMembersAssets(bybit.V5GetTotalMembersAssetsParam{
-		Coin: testhelper.Ptr(bybit.CoinBTC),
+		Coin: new(bybit.CoinBTC),
 	})
 	require.NoError(t, err)
 	{
@@ -170,7 +170,7 @@ func TestGetTotalMembersAssets(t *testing.T) {
 func TestGetPortfolioMarginInfo(t *testing.T) {
 	client := bybit.NewTestClient().WithAuthFromEnv()
 	res, err := client.V5().Asset().GetPortfolioMarginInfo(bybit.V5GetPortfolioMarginInfoParam{
-		BaseCoin: testhelper.Ptr(bybit.CoinBTC),
+		BaseCoin: new(bybit.CoinBTC),
 	})
 	require.NoError(t, err)
 	{
@@ -183,7 +183,7 @@ func TestGetPortfolioMarginInfo(t *testing.T) {
 func TestGetCoinGreeks(t *testing.T) {
 	client := bybit.NewTestClient().WithAuthFromEnv()
 	res, err := client.V5().Asset().GetCoinGreeks(bybit.V5GetCoinGreeksParam{
-		BaseCoin: testhelper.Ptr(bybit.CoinBTC),
+		BaseCoin: new(bybit.CoinBTC),
 	})
 	require.NoError(t, err)
 	{
@@ -196,7 +196,7 @@ func TestGetCoinGreeks(t *testing.T) {
 func TestGetFundingAccountHistory(t *testing.T) {
 	client := bybit.NewTestClient().WithAuthFromEnv()
 	res, err := client.V5().Asset().GetFundingAccountHistory(bybit.V5GetFundingAccountHistoryParam{
-		Limit: testhelper.Ptr(1),
+		Limit: new(1),
 	})
 	require.NoError(t, err)
 	{
@@ -210,7 +210,7 @@ func TestGetDeliveryRecord(t *testing.T) {
 	client := bybit.NewTestClient().WithAuthFromEnv()
 	res, err := client.V5().Asset().GetDeliveryRecord(bybit.V5GetDeliveryRecordParam{
 		Category: bybit.CategoryV5Option,
-		ExpDate:  testhelper.Ptr("29DEC22"),
+		ExpDate:  new("29DEC22"),
 	})
 	require.NoError(t, err)
 	{
@@ -275,7 +275,7 @@ func TestGetTransferableCoins(t *testing.T) {
 func TestGetWithdrawalAddresses(t *testing.T) {
 	client := bybit.NewTestClient().WithAuthFromEnv()
 	res, err := client.V5().Asset().GetWithdrawalAddresses(bybit.V5GetWithdrawalAddressesParam{
-		Limit: testhelper.Ptr(1),
+		Limit: new(1),
 	})
 	require.NoError(t, err)
 	{
@@ -313,7 +313,7 @@ func TestGetConvertCoins(t *testing.T) {
 	client := bybit.NewTestClient().WithAuthFromEnv()
 	res, err := client.V5().Asset().GetConvertCoins(bybit.V5GetConvertCoinsParam{
 		AccountType: bybit.ConvertAccountTypeV5Funding,
-		Side:        testhelper.Ptr(0),
+		Side:        new(0),
 	})
 	require.NoError(t, err)
 	{
@@ -326,7 +326,7 @@ func TestGetConvertCoins(t *testing.T) {
 func TestGetConvertHistory(t *testing.T) {
 	client := bybit.NewTestClient().WithAuthFromEnv()
 	res, err := client.V5().Asset().GetConvertHistory(bybit.V5GetConvertHistoryParam{
-		Limit: testhelper.Ptr(1),
+		Limit: new(1),
 	})
 	require.NoError(t, err)
 	{
@@ -339,7 +339,7 @@ func TestGetConvertHistory(t *testing.T) {
 func TestGetCoinExchangeRecords(t *testing.T) {
 	client := bybit.NewTestClient().WithAuthFromEnv()
 	res, err := client.V5().Asset().GetCoinExchangeRecords(bybit.V5GetCoinExchangeRecordsParam{
-		Limit: testhelper.Ptr(10),
+		Limit: new(10),
 	})
 	require.NoError(t, err)
 	{
@@ -353,7 +353,7 @@ func TestGetSmallBalanceCoins(t *testing.T) {
 	client := bybit.NewTestClient().WithAuthFromEnv()
 	res, err := client.V5().Asset().GetSmallBalanceCoins(bybit.V5GetSmallBalanceCoinsParam{
 		AccountType: bybit.ConvertAccountTypeV5Unified,
-		FromCoin:    testhelper.Ptr(bybit.CoinXRP),
+		FromCoin:    new(bybit.CoinXRP),
 	})
 	require.NoError(t, err)
 	{
@@ -366,7 +366,7 @@ func TestGetSmallBalanceCoins(t *testing.T) {
 func TestGetSmallBalanceHistory(t *testing.T) {
 	client := bybit.NewTestClient().WithAuthFromEnv()
 	res, err := client.V5().Asset().GetSmallBalanceHistory(bybit.V5GetSmallBalanceHistoryParam{
-		Size: testhelper.Ptr(1),
+		Size: new(1),
 	})
 	require.NoError(t, err)
 	{

@@ -11,11 +11,11 @@ import (
 
 func TestV5WebsocketPrivate_Wallet(t *testing.T) {
 	t.Run("for Unifield", func(t *testing.T) {
-		respBody := map[string]interface{}{
+		respBody := map[string]any{
 			"topic":        "wallet",
 			"id":           "75d86e42f18b23b9ad2c1f10eaffa8bb:18483ff242aca593:0:01",
 			"creationTime": 1677226839837,
-			"data": []map[string]interface{}{
+			"data": []map[string]any{
 				{
 					"accountIMRate":              "0.016",
 					"accountMMRate":              "0.003",
@@ -32,7 +32,7 @@ func TestV5WebsocketPrivate_Wallet(t *testing.T) {
 					"totalMaintenanceMarginByMp": "0",
 					"accountLTV":                 "0",
 					"accountType":                "UNIFIED",
-					"coin": []map[string]interface{}{
+					"coin": []map[string]any{
 						{
 							"coin":                "USDC",
 							"equity":              "200.62572554",

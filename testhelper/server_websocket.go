@@ -52,11 +52,11 @@ func WithWebsocketHandlerOption(
 }
 
 func makeWsProtocol(u string) string {
-	if strings.HasPrefix(u, "https") {
-		return "wss" + strings.TrimPrefix(u, "https")
+	if after, ok := strings.CutPrefix(u, "https"); ok {
+		return "wss" + after
 	}
-	if strings.HasPrefix(u, "http") {
-		return "ws" + strings.TrimPrefix(u, "http")
+	if after, ok := strings.CutPrefix(u, "http"); ok {
+		return "ws" + after
 	}
 	return u
 }

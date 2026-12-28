@@ -24,7 +24,7 @@ func TestGetState(t *testing.T) {
 func TestGetVIPMarginData(t *testing.T) {
 	client := bybit.NewTestClient()
 	res, err := client.V5().SpotMarginTrade().GetVIPMarginData(bybit.V5GetVIPMarginDataParam{
-		VipLevel: testhelper.Ptr("No VIP"),
+		VipLevel: new("No VIP"),
 	})
 	require.NoError(t, err)
 	{
@@ -37,7 +37,7 @@ func TestGetVIPMarginData(t *testing.T) {
 func TestGetCurrencyData(t *testing.T) {
 	client := bybit.NewTestClient().WithAuthFromEnv()
 	res, err := client.V5().SpotMarginTrade().GetCurrencyData(bybit.V5GetSpotMarginCurrencyDataParam{
-		Currency: testhelper.Ptr(bybit.CoinBTC),
+		Currency: new(bybit.CoinBTC),
 	})
 	require.NoError(t, err)
 	{
@@ -61,7 +61,7 @@ func TestGetCoinState(t *testing.T) {
 func TestGetTieredCollateralRatio(t *testing.T) {
 	client := bybit.NewTestClient()
 	res, err := client.V5().SpotMarginTrade().GetTieredCollateralRatio(bybit.V5GetTieredCollateralRatioParam{
-		Currency: testhelper.Ptr(bybit.CoinBTC),
+		Currency: new(bybit.CoinBTC),
 	})
 	require.NoError(t, err)
 	{
@@ -74,7 +74,7 @@ func TestGetTieredCollateralRatio(t *testing.T) {
 func TestGetPositionTiers(t *testing.T) {
 	client := bybit.NewTestClient().WithAuthFromEnv()
 	res, err := client.V5().SpotMarginTrade().GetPositionTiers(bybit.V5GetSpotMarginPositionTiersParam{
-		Currency: testhelper.Ptr(bybit.CoinBTC),
+		Currency: new(bybit.CoinBTC),
 	})
 	require.NoError(t, err)
 	{
@@ -88,9 +88,9 @@ func TestGetHistoricalInterestRate(t *testing.T) {
 	client := bybit.NewTestClient().WithAuthFromEnv()
 	res, err := client.V5().SpotMarginTrade().GetHistoricalInterestRate(bybit.V5GetHistoricalInterestRateParam{
 		Currency:  bybit.Coin("USDC"),
-		VipLevel:  testhelper.Ptr("No VIP"),
-		StartTime: testhelper.Ptr(int64(1721458800000)),
-		EndTime:   testhelper.Ptr(int64(1721469600000)),
+		VipLevel:  new("No VIP"),
+		StartTime: new(int64(1721458800000)),
+		EndTime:   new(int64(1721469600000)),
 	})
 	require.NoError(t, err)
 	{
@@ -142,7 +142,7 @@ func TestGetRepaymentAvailableAmount(t *testing.T) {
 func TestGetAutoRepayMode(t *testing.T) {
 	client := bybit.NewTestClient().WithAuthFromEnv()
 	res, err := client.V5().SpotMarginTrade().GetAutoRepayMode(bybit.V5GetAutoRepayModeParam{
-		Currency: testhelper.Ptr(bybit.CoinETH),
+		Currency: new(bybit.CoinETH),
 	})
 	require.NoError(t, err)
 	{
@@ -166,8 +166,8 @@ func TestGetTradeAutoRepay(t *testing.T) {
 func TestGetFixedBorrowContracts(t *testing.T) {
 	client := bybit.NewTestClient().WithAuthFromEnv()
 	res, err := client.V5().SpotMarginTrade().GetFixedBorrowContracts(bybit.V5GetFixedBorrowContractsParam{
-		OrderCurrency: testhelper.Ptr(bybit.CoinUSDT),
-		Limit:         testhelper.Ptr(10),
+		OrderCurrency: new(bybit.CoinUSDT),
+		Limit:         new(10),
 	})
 	require.NoError(t, err)
 	{
@@ -180,8 +180,8 @@ func TestGetFixedBorrowContracts(t *testing.T) {
 func TestGetFixedBorrowPenaltyInterest(t *testing.T) {
 	client := bybit.NewTestClient().WithAuthFromEnv()
 	res, err := client.V5().SpotMarginTrade().GetFixedBorrowPenaltyInterest(bybit.V5GetFixedBorrowPenaltyInterestParam{
-		OrderCurrency: testhelper.Ptr(bybit.CoinUSDT),
-		Limit:         testhelper.Ptr(10),
+		OrderCurrency: new(bybit.CoinUSDT),
+		Limit:         new(10),
 	})
 	require.NoError(t, err)
 	{
@@ -194,8 +194,8 @@ func TestGetFixedBorrowPenaltyInterest(t *testing.T) {
 func TestGetFixedBorrowOrders(t *testing.T) {
 	client := bybit.NewTestClient().WithAuthFromEnv()
 	res, err := client.V5().SpotMarginTrade().GetFixedBorrowOrders(bybit.V5GetFixedBorrowOrdersParam{
-		OrderCurrency: testhelper.Ptr(bybit.CoinETH),
-		Limit:         testhelper.Ptr(10),
+		OrderCurrency: new(bybit.CoinETH),
+		Limit:         new(10),
 	})
 	require.NoError(t, err)
 	{
@@ -209,8 +209,8 @@ func TestGetFixedBorrowQuotes(t *testing.T) {
 	client := bybit.NewTestClient().WithAuthFromEnv()
 	res, err := client.V5().SpotMarginTrade().GetFixedBorrowQuotes(bybit.V5GetFixedBorrowQuotesParam{
 		OrderCurrency: bybit.CoinETH,
-		OrderBy:       testhelper.Ptr("apy"),
-		Limit:         testhelper.Ptr(10),
+		OrderBy:       new("apy"),
+		Limit:         new(10),
 	})
 	require.NoError(t, err)
 	{

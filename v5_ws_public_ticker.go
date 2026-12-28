@@ -29,7 +29,7 @@ func (s *V5WebsocketPublicService) subscribeTickers(
 	keys []V5WebsocketPublicTickerParamKey,
 	f func(V5WebsocketPublicTickerResponse) error,
 ) (func() error, error) {
-	var args []interface{}
+	var args []any
 	for _, key := range keys {
 		if err := s.addParamTickerFunc(key, f); err != nil {
 			return nil, err
@@ -39,8 +39,8 @@ func (s *V5WebsocketPublicService) subscribeTickers(
 	}
 
 	param := struct {
-		Op   string        `json:"op"`
-		Args []interface{} `json:"args"`
+		Op   string `json:"op"`
+		Args []any  `json:"args"`
 	}{
 		Op:   "subscribe",
 		Args: args,
@@ -54,8 +54,8 @@ func (s *V5WebsocketPublicService) subscribeTickers(
 	}
 	return func() error {
 		param := struct {
-			Op   string        `json:"op"`
-			Args []interface{} `json:"args"`
+			Op   string `json:"op"`
+			Args []any  `json:"args"`
 		}{
 			Op:   "unsubscribe",
 			Args: args,

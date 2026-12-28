@@ -38,10 +38,10 @@ func checkV5ResponseBody(body []byte) error {
 
 // CommonV5Response :
 type CommonV5Response struct {
-	RetCode    int         `json:"retCode"`
-	RetMsg     string      `json:"retMsg"`
-	RetExtInfo interface{} `json:"retExtInfo"`
-	Time       int         `json:"time"`
+	RetCode    int    `json:"retCode"`
+	RetMsg     string `json:"retMsg"`
+	RetExtInfo any    `json:"retExtInfo"`
+	Time       int    `json:"time"`
 }
 
 // ErrorResponse :

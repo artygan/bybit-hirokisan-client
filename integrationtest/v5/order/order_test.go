@@ -227,8 +227,8 @@ func TestBatchOrders(t *testing.T) {
 	created, err := client.V5().Order().BatchCreateOrder(bybit.V5BatchCreateOrderParam{
 		Category: category,
 		Request: []bybit.V5BatchCreateOrderItem{
-			{Symbol: symbol, Side: bybit.SideBuy, OrderType: bybit.OrderTypeLimit, Qty: "0.01", Price: testhelper.Ptr("10000")},
-			{Symbol: symbol, Side: bybit.SideBuy, OrderType: bybit.OrderTypeLimit, Qty: "0.01", Price: testhelper.Ptr("9000")},
+			{Symbol: symbol, Side: bybit.SideBuy, OrderType: bybit.OrderTypeLimit, Qty: "0.01", Price: new("10000")},
+			{Symbol: symbol, Side: bybit.SideBuy, OrderType: bybit.OrderTypeLimit, Qty: "0.01", Price: new("9000")},
 		},
 	})
 	require.NoError(t, err)
@@ -243,8 +243,8 @@ func TestBatchOrders(t *testing.T) {
 	amended, err := client.V5().Order().BatchAmendOrder(bybit.V5BatchAmendOrderParam{
 		Category: category,
 		Request: []bybit.V5BatchAmendOrderItem{
-			{Symbol: symbol, OrderID: &created.Result.List[0].OrderID, Price: testhelper.Ptr("8000")},
-			{Symbol: symbol, OrderID: &created.Result.List[1].OrderID, Price: testhelper.Ptr("7000")},
+			{Symbol: symbol, OrderID: &created.Result.List[0].OrderID, Price: new("8000")},
+			{Symbol: symbol, OrderID: &created.Result.List[1].OrderID, Price: new("7000")},
 		},
 	})
 	require.NoError(t, err)
@@ -279,7 +279,7 @@ func TestPreCheckOrder(t *testing.T) {
 		Side:      bybit.SideBuy,
 		OrderType: bybit.OrderTypeLimit,
 		Qty:       "0.01",
-		Price:     testhelper.Ptr("10000"),
+		Price:     new("10000"),
 	})
 	require.NoError(t, err)
 	{
