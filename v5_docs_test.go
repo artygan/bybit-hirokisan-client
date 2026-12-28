@@ -366,7 +366,7 @@ func flattenV5Result(t *testing.T, resp interface{}) interface{} {
 	}
 	merged := map[string]interface{}{}
 	for i := 0; i < field.NumField(); i++ {
-		if field.Field(i).Kind() != reflect.Ptr || field.Type().Field(i).Tag.Get("json") != "" {
+		if field.Field(i).Kind() != reflect.Pointer || field.Type().Field(i).Tag.Get("json") != "" {
 			return resp
 		}
 		if !field.Field(i).IsNil() {

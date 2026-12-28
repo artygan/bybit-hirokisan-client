@@ -1,17 +1,19 @@
-issues:
-  exclude-dirs:
-    - sandbox
-linters-settings:
-  revive:
-    rules:
-      - name: if-return
-        severity: warning
-        disabled: true
+version: "2"
 linters:
   enable:
-    - errcheck
-    - staticcheck
-    - govet
-    - unused
-    - gosimple
     - revive
+  settings:
+    revive:
+      rules:
+        - name: if-return
+          severity: warning
+          disabled: true
+  exclusions:
+    generated: lax
+    presets:
+      - comments
+      - common-false-positives
+      - legacy
+      - std-error-handling
+    paths:
+      - sandbox

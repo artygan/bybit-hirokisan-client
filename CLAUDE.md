@@ -12,10 +12,10 @@ go test -run 'TestV5Order_CreateOrder/success$' .    # single test / subtest
 make lint                                            # golangci-lint run
 ```
 
-`.golangci.yml` is in v1 format and CI pins golangci-lint v1.61 with Go 1.23. A v2 binary fails with `unsupported version of the configuration`; use v1.61 instead of migrating the config:
+`.golangci.yml` is in v2 format and CI pins golangci-lint v2.16 with Go 1.27. A v1 binary can not read the config, and a binary built with an older Go refuses the module. Without a suitable local binary:
 
 ```bash
-GOTOOLCHAIN=go1.23.12 go run github.com/golangci/golangci-lint/cmd/golangci-lint@v1.61.0 run
+go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0 run
 ```
 
 ### Bybit API docs

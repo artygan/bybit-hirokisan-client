@@ -6,6 +6,8 @@ This release brings the V5 API in line with the Bybit documentation of December 
 
 ### Breaking changes
 
+The module requires Go 1.27 or later.
+
 Removed, use `V5()` instead:
 
 - All previous generations of the REST API with their types and enums: `Future()`, `Derivative()` and `Spot()` of `Client`.
