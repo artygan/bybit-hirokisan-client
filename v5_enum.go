@@ -327,6 +327,8 @@ const (
 	// Classic: Funding Account
 	// UTA: 	Funding Account
 	AccountTypeV5FUND = AccountTypeV5("FUND")
+	// AccountTypeV5EARN : earn account, for SetDepositAccount only
+	AccountTypeV5EARN = AccountTypeV5("EARN")
 )
 
 // WithdrawAccountTypeV5 : wallet to withdraw from
@@ -898,4 +900,71 @@ const (
 	RepaymentTypeV5Fixed = RepaymentTypeV5("FIXED")
 	// RepaymentTypeV5Flexible : floating rate only
 	RepaymentTypeV5Flexible = RepaymentTypeV5("FLEXIBLE")
+)
+
+// AssetAccountTypeV5 : account in the asset overview
+type AssetAccountTypeV5 string
+
+const (
+	// AssetAccountTypeV5Funding :
+	AssetAccountTypeV5Funding = AssetAccountTypeV5("FundingAccount")
+	// AssetAccountTypeV5Unified :
+	AssetAccountTypeV5Unified = AssetAccountTypeV5("UnifiedTradingAccount")
+	// AssetAccountTypeV5Earn :
+	AssetAccountTypeV5Earn = AssetAccountTypeV5("Earn")
+	// AssetAccountTypeV5TradingBot :
+	AssetAccountTypeV5TradingBot = AssetAccountTypeV5("TradingBot")
+	// AssetAccountTypeV5CopyTrading :
+	AssetAccountTypeV5CopyTrading = AssetAccountTypeV5("CopyTrading")
+	// AssetAccountTypeV5CryptoLoans :
+	AssetAccountTypeV5CryptoLoans = AssetAccountTypeV5("CryptoLoans")
+	// AssetAccountTypeV5CryptoLoansLegacy :
+	AssetAccountTypeV5CryptoLoansLegacy = AssetAccountTypeV5("CryptoLoans_legacy")
+	// AssetAccountTypeV5PayLater : the response example of Bybit has "BybitPayLater" instead
+	AssetAccountTypeV5PayLater = AssetAccountTypeV5("PayLater")
+	// AssetAccountTypeV5Launchpool :
+	AssetAccountTypeV5Launchpool = AssetAccountTypeV5("Launchpool")
+	// AssetAccountTypeV5TradFi :
+	AssetAccountTypeV5TradFi = AssetAccountTypeV5("TradFi")
+	// AssetAccountTypeV5MarginStakedSOL :
+	AssetAccountTypeV5MarginStakedSOL = AssetAccountTypeV5("MarginStakedSOL")
+	// AssetAccountTypeV5Alpha :
+	AssetAccountTypeV5Alpha = AssetAccountTypeV5("Alpha")
+)
+
+// ConvertAccountTypeV5 : wallet of a coin conversion
+type ConvertAccountTypeV5 string
+
+const (
+	// ConvertAccountTypeV5Unified : unified trading account
+	ConvertAccountTypeV5Unified = ConvertAccountTypeV5("eb_convert_uta")
+	// ConvertAccountTypeV5Funding : funding account
+	ConvertAccountTypeV5Funding = ConvertAccountTypeV5("eb_convert_funding")
+
+	// The following types exist in the conversion history only.
+
+	// ConvertAccountTypeV5WebFunding : crypto conversion via web or app
+	ConvertAccountTypeV5WebFunding = ConvertAccountTypeV5("funding")
+	// ConvertAccountTypeV5WebFundingFiat : fiat conversion via web or app
+	ConvertAccountTypeV5WebFundingFiat = ConvertAccountTypeV5("funding_fiat")
+	// ConvertAccountTypeV5WebFundingFBTC : FBTC to BTC conversion via web or app
+	ConvertAccountTypeV5WebFundingFBTC = ConvertAccountTypeV5("funding_fbtc_convert")
+	// ConvertAccountTypeV5WebFundingBlockTrade : block trade conversion via web or app
+	ConvertAccountTypeV5WebFundingBlockTrade = ConvertAccountTypeV5("funding_block_trade")
+)
+
+// ConvertStatusV5 : status of a coin conversion
+type ConvertStatusV5 string
+
+const (
+	// ConvertStatusV5Init :
+	ConvertStatusV5Init = ConvertStatusV5("init")
+	// ConvertStatusV5Processing :
+	ConvertStatusV5Processing = ConvertStatusV5("processing")
+	// ConvertStatusV5Success :
+	ConvertStatusV5Success = ConvertStatusV5("success")
+	// ConvertStatusV5Failure :
+	ConvertStatusV5Failure = ConvertStatusV5("failure")
+	// ConvertStatusV5PartialFulfillment : small balance conversions only
+	ConvertStatusV5PartialFulfillment = ConvertStatusV5("partial_fulfillment")
 )
