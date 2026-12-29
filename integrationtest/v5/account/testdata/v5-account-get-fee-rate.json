@@ -1,0 +1,12 @@
+{
+  "category": "string",
+  "list": [
+    {
+      "baseCoin": "string",
+      "makerFeeRate": "string",
+      "rpiMakerFeeRate": "string",
+      "symbol": "string",
+      "takerFeeRate": "string"
+    }
+  ]
+}

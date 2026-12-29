@@ -1,4 +1,23 @@
 {
-  "total": 0,
-  "list": []
+  "list": [
+    {
+      "dateTimestamp": "number",
+      "description": "string",
+      "endDataTimestamp": "number",
+      "endDateTimestamp": "number",
+      "publishTime": "number",
+      "startDataTimestamp": "number",
+      "startDateTimestamp": "number",
+      "tags": [
+        "string"
+      ],
+      "title": "string",
+      "type": {
+        "key": "string",
+        "title": "string"
+      },
+      "url": "string"
+    }
+  ],
+  "total": "number"
 }

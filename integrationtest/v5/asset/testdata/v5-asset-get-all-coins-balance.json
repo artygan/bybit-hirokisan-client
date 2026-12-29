@@ -1,12 +1,12 @@
 {
-  "memberId": "146940",
-  "accountType": "UNIFIED",
+  "accountType": "string",
   "balance": [
     {
-      "coin": "BTC",
-      "transferBalance": "1.16327264",
-      "walletBalance": "1.16327264",
-      "bonus": ""
+      "bonus": "string",
+      "coin": "string",
+      "transferBalance": "string",
+      "walletBalance": "string"
     }
-  ]
+  ],
+  "memberId": "string"
 }

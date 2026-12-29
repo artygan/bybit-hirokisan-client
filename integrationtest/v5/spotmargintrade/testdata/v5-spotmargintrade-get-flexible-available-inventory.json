@@ -1,0 +1,5 @@
+{
+  "availableInventory": "string",
+  "currency": "string",
+  "updateTime": "string"
+}

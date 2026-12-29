@@ -1,0 +1,8 @@
+{
+  "data": [
+    {
+      "autoRepayMode": "string",
+      "currency": "string"
+    }
+  ]
+}

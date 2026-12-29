@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- `DemoBaseURL` and `DemoWebsocketBaseURL`: the hosts of demo trading.
+- `V5GetExecutionListItem`: `MarketUnit`.
+- `V5GetOrder`: `ActivationPrice`, `TrailingValue` and `TrailingPercentage`, which Bybit sends for open orders.
+- The integration tests run against demo trading instead of testnet. They check the structure of the responses instead of the values and cover 12 more endpoints and 10 more WebSocket subscriptions.
+
 ## v2.41.0
 
 ### Breaking changes

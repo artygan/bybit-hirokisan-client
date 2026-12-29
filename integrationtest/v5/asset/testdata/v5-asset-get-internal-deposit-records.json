@@ -1,4 +1,4 @@
 {
-  "rows": [],
-  "nextPageCursor": ""
+  "nextPageCursor": "string",
+  "rows": []
 }

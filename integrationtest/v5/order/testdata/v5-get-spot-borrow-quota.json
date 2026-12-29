@@ -1,0 +1,9 @@
+{
+  "borrowCoin": "string",
+  "maxTradeAmount": "string",
+  "maxTradeQty": "string",
+  "side": "string",
+  "spotMaxTradeAmount": "string",
+  "spotMaxTradeQty": "string",
+  "symbol": "string"
+}

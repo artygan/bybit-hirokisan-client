@@ -1,0 +1,42 @@
+{
+  "creationTime": "number",
+  "data": [
+    {
+      "blockTradeId": "string",
+      "category": "string",
+      "closedSize": "string",
+      "createType": "string",
+      "execFee": "string",
+      "execId": "string",
+      "execPnl": "string",
+      "execPrice": "string",
+      "execQty": "string",
+      "execTime": "string",
+      "execType": "string",
+      "execValue": "string",
+      "extraFees": [],
+      "feeCurrency": "string",
+      "feeRate": "string",
+      "indexPrice": "string",
+      "isLeverage": "string",
+      "isMaker": "bool",
+      "leavesQty": "string",
+      "markIv": "string",
+      "markPrice": "string",
+      "marketUnit": "string",
+      "orderId": "string",
+      "orderLinkId": "string",
+      "orderPrice": "string",
+      "orderQty": "string",
+      "orderType": "string",
+      "seq": "number",
+      "side": "string",
+      "stopOrderType": "string",
+      "symbol": "string",
+      "tradeIv": "string",
+      "underlyingPrice": "string"
+    }
+  ],
+  "id": "string",
+  "topic": "string"
+}

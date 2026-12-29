@@ -1,4 +1,4 @@
-//go:build integrationtestv5order
+//go:build integrationtest
 
 package integrationtestv5order
 
@@ -7,11 +7,12 @@ import (
 
 	"github.com/artygan/bybit-hirokisan-client/v2"
 	"github.com/artygan/bybit-hirokisan-client/v2/integrationtest/testhelper"
+	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
 func TestCreateOrder(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	price := "10000.0"
 	res, err := client.V5().Order().CreateOrder(bybit.V5CreateOrderParam{
 		Category:  bybit.CategoryV5Spot,
@@ -22,6 +23,16 @@ func TestCreateOrder(t *testing.T) {
 		Price:     &price,
 	})
 	require.NoError(t, err)
+
+	t.Cleanup(func() {
+		_, err := client.V5().Order().CancelOrder(bybit.V5CancelOrderParam{
+			Category: bybit.CategoryV5Spot,
+			Symbol:   bybit.SymbolV5BTCUSDT,
+			OrderID:  &res.Result.OrderID,
+		})
+		assert.NoError(t, err)
+	})
+
 	{
 		goldenFilename := "./testdata/v5-create-order.json"
 		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
@@ -30,7 +41,7 @@ func TestCreateOrder(t *testing.T) {
 }
 
 func TestAmendOrder(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 
 	category := bybit.CategoryV5Linear
 	symbol := bybit.SymbolV5BTCUSDT
@@ -81,7 +92,7 @@ func TestAmendOrder(t *testing.T) {
 }
 
 func TestCancelOrder(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 
 	var orderID string
 
@@ -116,7 +127,7 @@ func TestCancelOrder(t *testing.T) {
 }
 
 func TestGetOpenOrders(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 
 	var orderID string
 
@@ -159,30 +170,16 @@ func TestGetOpenOrders(t *testing.T) {
 }
 
 func TestGetHistoryOrders(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
-
-	var orderID string
-
-	category := bybit.CategoryV5Spot
+	client := testhelper.NewClient(t)
 	symbol := bybit.SymbolV5BTCUSDT
-	{
-		price := "10000.0"
-		res, err := client.V5().Order().CreateOrder(bybit.V5CreateOrderParam{
-			Category:  category,
-			Symbol:    symbol,
-			Side:      bybit.SideBuy,
-			OrderType: bybit.OrderTypeLimit,
-			Qty:       "0.01",
-			Price:     &price,
-		})
-		require.NoError(t, err)
 
-		orderID = res.Result.OrderID
-	}
+	// Demo trading keeps only the filled orders in the history, not the cancelled ones.
+	testhelper.OpenPosition(t, client, "0.01")
 
 	res, err := client.V5().Order().GetHistoryOrders(bybit.V5GetHistoryOrdersParam{
-		Category: category,
+		Category: bybit.CategoryV5Linear,
 		Symbol:   &symbol,
+		Limit:    new(1),
 	})
 	require.NoError(t, err)
 	{
@@ -190,19 +187,10 @@ func TestGetHistoryOrders(t *testing.T) {
 		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
 		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
 	}
-
-	{
-		_, err := client.V5().Order().CancelOrder(bybit.V5CancelOrderParam{
-			Category: category,
-			Symbol:   symbol,
-			OrderID:  &orderID,
-		})
-		require.NoError(t, err)
-	}
 }
 
 func TestCancelAllOrders(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	category := bybit.CategoryV5Spot
 	symbol := bybit.SymbolV5BTCUSDT
 	{
@@ -230,7 +218,7 @@ func TestCancelAllOrders(t *testing.T) {
 }
 
 func TestBatchOrders(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	category := bybit.CategoryV5Linear
 	symbol := bybit.SymbolV5BTCUSDT
 
@@ -282,7 +270,7 @@ func TestBatchOrders(t *testing.T) {
 }
 
 func TestPreCheckOrder(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().Order().PreCheckOrder(bybit.V5CreateOrderParam{
 		Category:  bybit.CategoryV5Linear,
 		Symbol:    bybit.SymbolV5BTCUSDT,
@@ -300,7 +288,7 @@ func TestPreCheckOrder(t *testing.T) {
 }
 
 func TestGetSpotBorrowQuota(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().Order().GetSpotBorrowQuota(bybit.V5GetSpotBorrowQuotaParam{
 		Category: bybit.CategoryV5Spot,
 		Symbol:   bybit.SymbolV5BTCUSDT,

@@ -1,0 +1,5 @@
+{
+  "effectiveLeverage": "string",
+  "spotLeverage": "string",
+  "spotMarginMode": "string"
+}

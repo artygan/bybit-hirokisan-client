@@ -1,0 +1,13 @@
+{
+  "assetPnlRange": [],
+  "wallet": {
+    "accountIM": "string",
+    "accountIMRate": "string",
+    "accountMM": "string",
+    "accountMMRate": "string",
+    "availableBalance": "string",
+    "cashBalance": "string",
+    "equity": "string",
+    "marginBalance": "string"
+  }
+}

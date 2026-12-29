@@ -1,0 +1,36 @@
+{
+  "cs": "number",
+  "data": {
+    "LinearInverse": {
+      "ask1Price": "string",
+      "ask1Size": "string",
+      "bid1Price": "string",
+      "bid1Size": "string",
+      "fundingCap": "string",
+      "fundingIntervalHour": "string",
+      "fundingRate": "string",
+      "highPrice24h": "string",
+      "indexPrice": "string",
+      "lastPrice": "string",
+      "lowPrice24h": "string",
+      "markPrice": "string",
+      "nextFundingTime": "string",
+      "openInterest": "string",
+      "openInterestValue": "string",
+      "prevPrice1h": "string",
+      "prevPrice24h": "string",
+      "price24hPcnt": "string",
+      "singleOpenInterest": "string",
+      "singleOpenInterestValue": "string",
+      "symbol": "string",
+      "tickDirection": "string",
+      "turnover24h": "string",
+      "volume24h": "string"
+    },
+    "Option": "any",
+    "Spot": "any"
+  },
+  "topic": "string",
+  "ts": "number",
+  "type": "string"
+}

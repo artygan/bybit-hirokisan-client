@@ -1,0 +1,11 @@
+{
+  "category": "string",
+  "list": [
+    {
+      "leverage": "string",
+      "positionIdx": "number",
+      "side": "string",
+      "symbol": "string"
+    }
+  ]
+}

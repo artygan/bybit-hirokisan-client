@@ -1,0 +1,18 @@
+{
+  "vipCoinList": [
+    {
+      "list": [
+        {
+          "borrowable": "bool",
+          "collateralRatio": "string",
+          "currency": "string",
+          "hourlyBorrowRate": "string",
+          "liquidationOrder": "string",
+          "marginCollateral": "bool",
+          "maxBorrowingAmount": "string"
+        }
+      ],
+      "vipLevel": "string"
+    }
+  ]
+}

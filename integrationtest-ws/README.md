@@ -2,13 +2,15 @@
 
 There are tests so that we can get to know the changes of bybit websocket response.
 
-Before run test, export testnet api key and secret
+The private topics are tested on [demo trading](https://bybit-exchange.github.io/docs/v5/demo): the tests open and close a small position to get a message. The public topics come from mainnet, demo trading has no public stream.
+
+Before run test, export api key and secret of demo trading
 ```console
 $ export BYBIT_TEST_KEY=xxx
 $ export BYBIT_TEST_SECRET=xxx
 ```
 
-Also be sure to prepare assets on your testnet wallet
+Also be sure to have USDT on the demo account
 
 Test with updating golden file
 ```console

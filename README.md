@@ -51,6 +51,7 @@ wsClient := bybit.NewWebsocketClient().WithBaseURL(bybit.KazakhstanWebsocketBase
 | --- | --- | --- |
 | Mainnet, also Brazil and Argentina | `MainNetBaseURL`, `MainNetBaseURL2` | `WebsocketBaseURL`, `WebsocketBaseURL2` |
 | Testnet | `TestNetBaseURL` | `TestWebsocketBaseURL` |
+| Demo trading of mainnet, with its own API keys | `DemoBaseURL` | `DemoWebsocketBaseURL`, private topics only |
 | Turkey | `TurkeyBaseURL` | `TurkeyWebsocketBaseURL` |
 | Kazakhstan | `KazakhstanBaseURL` | `KazakhstanWebsocketBaseURL` |
 | EU | `EUBaseURL` | `EUWebsocketBaseURL` |

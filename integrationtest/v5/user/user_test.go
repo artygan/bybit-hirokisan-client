@@ -1,4 +1,4 @@
-//go:build integrationtestv5user
+//go:build integrationtest
 
 package integrationtestv5user
 
@@ -11,7 +11,7 @@ import (
 )
 
 func TestGetAPIKey(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().User().GetAPIKey()
 	require.NoError(t, err)
 	{
@@ -22,10 +22,11 @@ func TestGetAPIKey(t *testing.T) {
 }
 
 func TestGetSubMembers(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().User().GetSubMembers(bybit.V5GetSubMembersParam{
 		PageSize: new(1),
 	})
+	testhelper.SkipNotInDemo(t, err)
 	require.NoError(t, err)
 	{
 		goldenFilename := "./testdata/v5-user-get-sub-members.json"
@@ -35,8 +36,9 @@ func TestGetSubMembers(t *testing.T) {
 }
 
 func TestGetMemberType(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().User().GetMemberType(bybit.V5GetMemberTypeParam{})
+	testhelper.SkipNotInDemo(t, err)
 	require.NoError(t, err)
 	{
 		goldenFilename := "./testdata/v5-user-get-member-type.json"
@@ -46,8 +48,9 @@ func TestGetMemberType(t *testing.T) {
 }
 
 func TestGetReferralCodes(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().User().GetReferralCodes()
+	testhelper.SkipNotInDemo(t, err)
 	require.NoError(t, err)
 	{
 		goldenFilename := "./testdata/v5-user-get-referral-codes.json"
@@ -57,10 +60,11 @@ func TestGetReferralCodes(t *testing.T) {
 }
 
 func TestGetFriendReferrals(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().User().GetFriendReferrals(bybit.V5GetFriendReferralsParam{
 		Size: new(1),
 	})
+	testhelper.SkipNotInDemo(t, err)
 	require.NoError(t, err)
 	{
 		goldenFilename := "./testdata/v5-user-get-friend-referrals.json"

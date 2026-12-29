@@ -1,4 +1,4 @@
-//go:build integrationtestv5ratelimit
+//go:build integrationtest
 
 package integrationtestv5ratelimit
 
@@ -11,8 +11,9 @@ import (
 )
 
 func TestGetAllRateLimits(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().RateLimit().GetAllRateLimits(bybit.V5GetAllRateLimitsParam{})
+	testhelper.SkipNotInDemo(t, err)
 	require.NoError(t, err)
 	{
 		goldenFilename := "./testdata/v5-ratelimit-get-all-rate-limits.json"
@@ -22,8 +23,9 @@ func TestGetAllRateLimits(t *testing.T) {
 }
 
 func TestGetRateLimitCap(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().RateLimit().GetRateLimitCap()
+	testhelper.SkipNotInDemo(t, err)
 	require.NoError(t, err)
 	{
 		goldenFilename := "./testdata/v5-ratelimit-get-rate-limit-cap.json"

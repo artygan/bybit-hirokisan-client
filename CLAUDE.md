@@ -29,17 +29,17 @@ make docs-update               # move to the latest upstream commit, then commit
 
 ### Integration tests
 
-`integrationtest/` (REST) and `integrationtest-ws/` (WebSocket) hit the real Bybit **testnet** and create/cancel real testnet orders. Each directory has its own build tag, so `make test` never compiles them. Run from the directory:
+`integrationtest/` (REST) and `integrationtest-ws/` (WebSocket) hit Bybit **demo trading** (`DemoBaseURL`, virtual funds) and create real demo orders and positions; public WebSocket topics come from mainnet. The key must be created in the demo trading mode of mainnet. Clients come from the `testhelper` packages, not from `NewTestClient()`, which is still testnet. In a test of an endpoint that is not in `docs/bybit/docs/v5/demo.mdx` call `testhelper.SkipNotInDemo(t, err)` before the error check. `testhelper.Compare` goes right after the request it checks: it compares the structure with the golden file and the raw response with the decoded one, so a field unknown to the client fails the test. All of them have the build tag `integrationtest`, so `make test` never compiles them. They share one account: to run several directories at once use `go test -p 1`. Run from the directory:
 
 ```bash
 cd integrationtest/v5/market
 export BYBIT_TEST_KEY=xxx BYBIT_TEST_SECRET=xxx
 make test
 make test-spec BYBIT_TEST_METHOD=TestGetKline
-make test BYBIT_TEST_UPDATED=true                    # rewrite testdata/*.json golden files
+make test BYBIT_TEST_UPDATED=true                    # record testdata/*.json: the structure, not the values
 ```
 
-After changing exported names, compile-check them without network access: `go vet -tags=integrationtestv5market ./...` (the tag is in the first line of each test file). `make lint` covers them too: add the tag of a new directory to `run.build-tags` in `.golangci.yml`.
+After changing exported names, compile-check them without network access: `go vet -tags=integrationtest ./...`. `make lint` covers them too, a new directory included: start its test files with `//go:build integrationtest`.
 
 ## Architecture
 
@@ -67,7 +67,7 @@ Everything public lives in the single root package `bybit`; file name prefixes d
 
 - Each topic has its own file with `SubscribeXxx` (returns an unsubscribe func), response types and a param key of a `paramXxxMap` of callbacks. `Run()` reads one message, `judgeTopic` picks the topic, and the callback is looked up by `resp.Key()`. New topics use the generic `subscribeV5Topic` and `callV5TopicFunc` from `v5_ws_topic.go`; older public topics and wallet still have their own add/remove/retrieve functions.
 - `judgeTopic` compares topics by prefix in the order of `v5WebsocketPublicTopics` / `v5WebsocketPrivateTopics`, so a longer name goes first (`orderbook.full` before `orderbook`). A rejected subscription or auth is an error from `Run()`.
-- `order`, `position`, `execution` and `execution.fast` also have topics per category (`SubscribeXxxByCategory`). The docs do not say which topic name their messages carry, so a message with the general name falls back to the category callback.
+- `order`, `position`, `execution` and `execution.fast` also have topics per category (`SubscribeXxxByCategory`). The docs do not say which topic name their messages carry: demo trading sends the name with the category, and a message with the general name falls back to the category callback.
 - Any error from `Run()` ends the `Start` loop and closes the connection — including an error returned by a user callback, or `ErrFuncNotFound` for a message arriving after unsubscribe. There is no reconnect; callers handle it through `ErrHandler`.
 - `mu` guards connection writes only, not the callback maps, so subscribe before `Start`.
 - Private needs `Subscribe()` (auth) before any `SubscribeXxx`; Trade needs `Login()`. Trade methods only send a request; results come to the func set with `HandleResponse` before `Start`, and a rejected order does not end `Run()`.
@@ -85,7 +85,7 @@ Everything public lives in the single root package `bybit`; file name prefixes d
 ### Adding a V5 endpoint
 
 1. Add the method to the service interface, with `V5XxxParam`, `V5XxxResponse` (embeds `CommonV5Response`) and `V5XxxResult` next to it in `v5_<group>_service.go`; enums go in `v5_enum.go`.
-2. Add the unit test, and an integration test with a golden file if testnet can serve it.
+2. Add the unit test, and an integration test with a golden file if demo trading can serve it.
 3. Add the endpoint to the "Implemented" list in `README.md` and the change to `CHANGELOG.md`.
 
 A new WebSocket topic additionally touches the service interface, struct map, topic constant, ordered topic list and `Run` in `v5_ws_public.go` / `v5_ws_private.go`, and the map initialisation in `v5_client_web_socket_service.go`.

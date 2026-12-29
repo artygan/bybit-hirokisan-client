@@ -1,48 +1,55 @@
 {
-  "id": "214087",
-  "note": "full3",
-  "apiKey": "TrswBXTLDVhxqkfDEI",
-  "readOnly": 0,
-  "secret": "",
+  "affiliateID": "number",
+  "apiKey": "string",
+  "createdAt": "string",
+  "deadlineDay": "number",
+  "expiredAt": "string",
+  "id": "string",
+  "inviterID": "number",
+  "ips": [
+    "string"
+  ],
+  "isFixApi": "bool",
+  "isMaster": "bool",
+  "kycLevel": "string",
+  "kycRegion": "string",
+  "mktMakerLevel": "string",
+  "note": "string",
+  "parentUid": "string",
   "permissions": {
+    "Affiliate": [],
+    "BitCard": "any",
+    "BlockTrade": [],
+    "ByXPost": "any",
+    "Compliance": "any",
     "ContractTrade": [
-      "Order",
-      "Position"
+      "string"
+    ],
+    "CopyTrading": [],
+    "Derivatives": [
+      "string"
+    ],
+    "Earn": "any",
+    "Exchange": [],
+    "FiatBitPay": "any",
+    "FiatConvertBroker": "any",
+    "FiatGlobalPay": "any",
+    "FiatP2P": "any",
+    "NFT": [],
+    "Options": [
+      "string"
     ],
     "Spot": [
-      "SpotTrade"
+      "string"
     ],
-    "Wallet": [
-      "AccountTransfer",
-      "SubMemberTransfer"
-    ],
-    "Options": [
-      "OptionsTrade"
-    ],
-    "Derivatives": [
-      "DerivativesTrade"
-    ],
-    "CopyTrading": [
-      "CopyTrading"
-    ],
-    "BlockTrade": [],
-    "Exchange": [
-      "ExchangeHistory"
-    ],
-    "NFT": []
+    "Wallet": []
   },
-  "ips": [
-    "*"
-  ],
-  "type": 1,
-  "deadlineDay": 63,
-  "expiredAt": "2023-04-23T05:52:24Z",
-  "createdAt": "2022-06-20T13:26:50Z",
-  "unified": 0,
-  "uta": 1,
-  "userID": 146940,
-  "inviterID": 0,
-  "vipLevel": "No VIP",
-  "mktMakerLevel": "0",
-  "affiliateID": 0
+  "readOnly": "number",
+  "rsaPublicKey": "string",
+  "secret": "string",
+  "type": "number",
+  "unified": "number",
+  "userID": "number",
+  "uta": "number",
+  "vipLevel": "string"
 }

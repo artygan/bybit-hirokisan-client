@@ -1,4 +1,4 @@
-//go:build integrationtestv5spotmargintrade
+//go:build integrationtest
 
 package integrationtestv5spotmargintrade
 
@@ -11,7 +11,7 @@ import (
 )
 
 func TestGetState(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().SpotMarginTrade().GetState()
 	require.NoError(t, err)
 	{
@@ -22,7 +22,7 @@ func TestGetState(t *testing.T) {
 }
 
 func TestGetVIPMarginData(t *testing.T) {
-	client := bybit.NewTestClient()
+	client := testhelper.NewPublicClient()
 	res, err := client.V5().SpotMarginTrade().GetVIPMarginData(bybit.V5GetVIPMarginDataParam{
 		VipLevel: new("No VIP"),
 	})
@@ -35,7 +35,7 @@ func TestGetVIPMarginData(t *testing.T) {
 }
 
 func TestGetCurrencyData(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().SpotMarginTrade().GetCurrencyData(bybit.V5GetSpotMarginCurrencyDataParam{
 		Currency: new(bybit.CoinBTC),
 	})
@@ -48,7 +48,7 @@ func TestGetCurrencyData(t *testing.T) {
 }
 
 func TestGetCoinState(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().SpotMarginTrade().GetCoinState(bybit.V5GetSpotMarginCoinStateParam{})
 	require.NoError(t, err)
 	{
@@ -59,7 +59,7 @@ func TestGetCoinState(t *testing.T) {
 }
 
 func TestGetTieredCollateralRatio(t *testing.T) {
-	client := bybit.NewTestClient()
+	client := testhelper.NewPublicClient()
 	res, err := client.V5().SpotMarginTrade().GetTieredCollateralRatio(bybit.V5GetTieredCollateralRatioParam{
 		Currency: new(bybit.CoinBTC),
 	})
@@ -72,10 +72,11 @@ func TestGetTieredCollateralRatio(t *testing.T) {
 }
 
 func TestGetPositionTiers(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().SpotMarginTrade().GetPositionTiers(bybit.V5GetSpotMarginPositionTiersParam{
 		Currency: new(bybit.CoinBTC),
 	})
+	testhelper.SkipNotInDemo(t, err)
 	require.NoError(t, err)
 	{
 		goldenFilename := "./testdata/v5-spotmargintrade-get-position-tiers.json"
@@ -85,13 +86,14 @@ func TestGetPositionTiers(t *testing.T) {
 }
 
 func TestGetHistoricalInterestRate(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().SpotMarginTrade().GetHistoricalInterestRate(bybit.V5GetHistoricalInterestRateParam{
 		Currency:  bybit.Coin("USDC"),
 		VipLevel:  new("No VIP"),
 		StartTime: new(int64(1721458800000)),
 		EndTime:   new(int64(1721469600000)),
 	})
+	testhelper.SkipNotInDemo(t, err)
 	require.NoError(t, err)
 	{
 		goldenFilename := "./testdata/v5-spotmargintrade-get-historical-interest-rate.json"
@@ -101,10 +103,11 @@ func TestGetHistoricalInterestRate(t *testing.T) {
 }
 
 func TestGetLiability(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().SpotMarginTrade().GetLiability(bybit.V5GetSpotMarginLiabilityParam{
 		Currency: bybit.CoinBTC,
 	})
+	testhelper.SkipNotInDemo(t, err)
 	require.NoError(t, err)
 	{
 		goldenFilename := "./testdata/v5-spotmargintrade-get-liability.json"
@@ -114,7 +117,7 @@ func TestGetLiability(t *testing.T) {
 }
 
 func TestGetMaxBorrowable(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().SpotMarginTrade().GetMaxBorrowable(bybit.V5GetMaxBorrowableParam{
 		Currency: bybit.CoinBTC,
 	})
@@ -127,7 +130,7 @@ func TestGetMaxBorrowable(t *testing.T) {
 }
 
 func TestGetRepaymentAvailableAmount(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().SpotMarginTrade().GetRepaymentAvailableAmount(bybit.V5GetRepaymentAvailableAmountParam{
 		Currency: bybit.CoinBTC,
 	})
@@ -140,7 +143,7 @@ func TestGetRepaymentAvailableAmount(t *testing.T) {
 }
 
 func TestGetAutoRepayMode(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().SpotMarginTrade().GetAutoRepayMode(bybit.V5GetAutoRepayModeParam{
 		Currency: new(bybit.CoinETH),
 	})
@@ -153,7 +156,7 @@ func TestGetAutoRepayMode(t *testing.T) {
 }
 
 func TestGetTradeAutoRepay(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().SpotMarginTrade().GetTradeAutoRepay()
 	require.NoError(t, err)
 	{
@@ -164,11 +167,12 @@ func TestGetTradeAutoRepay(t *testing.T) {
 }
 
 func TestGetFixedBorrowContracts(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().SpotMarginTrade().GetFixedBorrowContracts(bybit.V5GetFixedBorrowContractsParam{
 		OrderCurrency: new(bybit.CoinUSDT),
 		Limit:         new(10),
 	})
+	testhelper.SkipNotInDemo(t, err)
 	require.NoError(t, err)
 	{
 		goldenFilename := "./testdata/v5-spotmargintrade-get-fixed-borrow-contracts.json"
@@ -178,11 +182,12 @@ func TestGetFixedBorrowContracts(t *testing.T) {
 }
 
 func TestGetFixedBorrowPenaltyInterest(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().SpotMarginTrade().GetFixedBorrowPenaltyInterest(bybit.V5GetFixedBorrowPenaltyInterestParam{
 		OrderCurrency: new(bybit.CoinUSDT),
 		Limit:         new(10),
 	})
+	testhelper.SkipNotInDemo(t, err)
 	require.NoError(t, err)
 	{
 		goldenFilename := "./testdata/v5-spotmargintrade-get-fixed-borrow-penalty-interest.json"
@@ -192,11 +197,12 @@ func TestGetFixedBorrowPenaltyInterest(t *testing.T) {
 }
 
 func TestGetFixedBorrowOrders(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().SpotMarginTrade().GetFixedBorrowOrders(bybit.V5GetFixedBorrowOrdersParam{
 		OrderCurrency: new(bybit.CoinETH),
 		Limit:         new(10),
 	})
+	testhelper.SkipNotInDemo(t, err)
 	require.NoError(t, err)
 	{
 		goldenFilename := "./testdata/v5-spotmargintrade-get-fixed-borrow-orders.json"
@@ -206,12 +212,13 @@ func TestGetFixedBorrowOrders(t *testing.T) {
 }
 
 func TestGetFixedBorrowQuotes(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().SpotMarginTrade().GetFixedBorrowQuotes(bybit.V5GetFixedBorrowQuotesParam{
 		OrderCurrency: bybit.CoinETH,
 		OrderBy:       new("apy"),
 		Limit:         new(10),
 	})
+	testhelper.SkipNotInDemo(t, err)
 	require.NoError(t, err)
 	{
 		goldenFilename := "./testdata/v5-spotmargintrade-get-fixed-borrow-quotes.json"
@@ -221,12 +228,13 @@ func TestGetFixedBorrowQuotes(t *testing.T) {
 }
 
 func TestGetFixedAvailableInventory(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().SpotMarginTrade().GetFixedAvailableInventory(bybit.V5GetFixedAvailableInventoryParam{
 		Currency:   bybit.CoinUSDT,
 		Term:       "7",
 		AnnualRate: "0.02",
 	})
+	testhelper.SkipNotInDemo(t, err)
 	require.NoError(t, err)
 	{
 		goldenFilename := "./testdata/v5-spotmargintrade-get-fixed-available-inventory.json"
@@ -236,13 +244,53 @@ func TestGetFixedAvailableInventory(t *testing.T) {
 }
 
 func TestGetFlexibleAvailableInventory(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().SpotMarginTrade().GetFlexibleAvailableInventory(bybit.V5GetFlexibleAvailableInventoryParam{
 		Currency: bybit.CoinBTC,
 	})
 	require.NoError(t, err)
 	{
 		goldenFilename := "./testdata/v5-spotmargintrade-get-flexible-available-inventory.json"
+		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+	}
+}
+
+func TestSwitchMode(t *testing.T) {
+	client := testhelper.NewClient(t)
+
+	state, err := client.V5().SpotMarginTrade().GetState()
+	require.NoError(t, err)
+
+	// The current mode is set again, so that the test does not change the account.
+	res, err := client.V5().SpotMarginTrade().SwitchMode(bybit.V5SwitchSpotMarginModeParam{
+		SpotMarginMode: state.Result.SpotMarginMode,
+	})
+	require.NoError(t, err)
+	{
+		goldenFilename := "./testdata/v5-spotmargintrade-switch-mode.json"
+		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+	}
+}
+
+func TestSetLeverage(t *testing.T) {
+	client := testhelper.NewClient(t)
+
+	state, err := client.V5().SpotMarginTrade().GetState()
+	require.NoError(t, err)
+
+	if state.Result.SpotLeverage == "" {
+		t.Skip("the spot margin trade is turned off")
+	}
+
+	// The current leverage is set again, so that the test does not change the account.
+	res, err := client.V5().SpotMarginTrade().SetLeverage(bybit.V5SetSpotMarginLeverageParam{
+		Leverage: state.Result.SpotLeverage,
+	})
+	require.NoError(t, err)
+	{
+		goldenFilename := "./testdata/v5-spotmargintrade-set-leverage.json"
 		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
 		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
 	}

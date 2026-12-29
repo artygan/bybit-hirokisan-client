@@ -1,4 +1,4 @@
-//go:build integrationtestv5announcement
+//go:build integrationtest
 
 package integrationtestv5announcement
 
@@ -11,7 +11,7 @@ import (
 )
 
 func TestGetAnnouncements(t *testing.T) {
-	client := bybit.NewTestClient()
+	client := testhelper.NewPublicClient()
 	res, err := client.V5().Announcement().GetAnnouncements(bybit.V5GetAnnouncementsParam{
 		Locale: "en-US",
 		Limit:  new(1),

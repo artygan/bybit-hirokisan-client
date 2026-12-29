@@ -1,9 +1,9 @@
 {
-  "topic": "priceLimit.BTCUSDT",
-  "ts": 1798481489864,
   "data": {
-    "symbol": "BTCUSDT",
-    "buyLmt": "48776.70",
-    "sellLmt": "47811.00"
-  }
+    "buyLmt": "string",
+    "sellLmt": "string",
+    "symbol": "string"
+  },
+  "topic": "string",
+  "ts": "number"
 }

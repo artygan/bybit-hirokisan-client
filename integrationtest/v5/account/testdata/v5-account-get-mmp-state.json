@@ -1,0 +1,15 @@
+{
+  "result": [
+    {
+      "baseCoin": "string",
+      "deltaLimit": "string",
+      "frozenPeriod": "string",
+      "mmpEnabled": "bool",
+      "mmpFrozen": "bool",
+      "mmpFrozenUntil": "string",
+      "qtyLimit": "string",
+      "vegaLimit": "string",
+      "window": "string"
+    }
+  ]
+}

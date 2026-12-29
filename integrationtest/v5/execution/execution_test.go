@@ -1,4 +1,4 @@
-//go:build integrationtestv5execution
+//go:build integrationtest
 
 package integrationtestv5execution
 
@@ -11,7 +11,7 @@ import (
 )
 
 func TestGetexecutionList(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	symbol := bybit.SymbolV5BTCUSDT
 	limit := 1
 	res, err := client.V5().Execution().GetExecutionList(bybit.V5GetExecutionParam{

@@ -1,5 +1,10 @@
 {
-  "marginMode": "REGULAR_MARGIN",
-  "updatedTime": "1676725151000",
-  "unifiedMarginStatus": 3
+  "dcpStatus": "string",
+  "isMasterTrader": "bool",
+  "marginMode": "string",
+  "smpGroup": "number",
+  "spotHedgingStatus": "string",
+  "timeWindow": "number",
+  "unifiedMarginStatus": "number",
+  "updatedTime": "string"
 }

@@ -1,0 +1,19 @@
+{
+  "data": [
+    {
+      "BT": "bool",
+      "L": "string",
+      "RPI": "bool",
+      "S": "string",
+      "T": "number",
+      "i": "string",
+      "p": "string",
+      "s": "string",
+      "seq": "number",
+      "v": "string"
+    }
+  ],
+  "topic": "string",
+  "ts": "number",
+  "type": "string"
+}

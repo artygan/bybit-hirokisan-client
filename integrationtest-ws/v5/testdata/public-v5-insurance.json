@@ -1,97 +1,13 @@
 {
-  "topic": "insurance.inverse",
-  "type": "snapshot",
-  "ts": 1798481484000,
   "data": [
     {
-      "coin": "XLM",
-      "symbols": "XLMUSD",
-      "balance": "52200",
-      "updateTime": "1798481484000"
-    },
-    {
-      "coin": "ADA",
-      "symbols": "ADAUSD",
-      "balance": "-5392493272.7526079",
-      "updateTime": "1798481484000"
-    },
-    {
-      "coin": "UNI",
-      "symbols": "UNIUSD",
-      "balance": "1700",
-      "updateTime": "1798481484000"
-    },
-    {
-      "coin": "SUI",
-      "symbols": "SUIUSD",
-      "balance": "4889.98401579",
-      "updateTime": "1798481484000"
-    },
-    {
-      "coin": "APE",
-      "symbols": "APEUSD",
-      "balance": "100000",
-      "updateTime": "1798481484000"
-    },
-    {
-      "coin": "AVAX",
-      "symbols": "AVAXUSD",
-      "balance": "714.90009034",
-      "updateTime": "1798481484000"
-    },
-    {
-      "coin": "AAVE",
-      "symbols": "AAVEUSD",
-      "balance": "112.44547525",
-      "updateTime": "1798481484000"
-    },
-    {
-      "coin": "LTC",
-      "symbols": "LTCUSD",
-      "balance": "-26849431.10987651",
-      "updateTime": "1798481484000"
-    },
-    {
-      "coin": "DOT",
-      "symbols": "DOTUSD",
-      "balance": "-618497.70733744",
-      "updateTime": "1798481484000"
-    },
-    {
-      "coin": "SOL",
-      "symbols": "SOLUSD",
-      "balance": "-7832290.98079316",
-      "updateTime": "1798481484000"
-    },
-    {
-      "coin": "LINK",
-      "symbols": "LINKUSD",
-      "balance": "-842074.93979971",
-      "updateTime": "1798481484000"
-    },
-    {
-      "coin": "MNT",
-      "symbols": "MNTUSD",
-      "balance": "19528.93299781",
-      "updateTime": "1798481484000"
-    },
-    {
-      "coin": "DOGE",
-      "symbols": "DOGEUSD",
-      "balance": "1573977.15073527",
-      "updateTime": "1798481484000"
-    },
-    {
-      "coin": "BCH",
-      "symbols": "BCHUSD",
-      "balance": "99.86288253",
-      "updateTime": "1798481484000"
-    },
-    {
-      "coin": "HYPE",
-      "symbols": "HYPEUSD",
-      "balance": "500",
-      "updateTime": "1798481484000"
+      "balance": "string",
+      "coin": "string",
+      "symbols": "string",
+      "updateTime": "string"
     }
-  ]
+  ],
+  "topic": "string",
+  "ts": "number",
+  "type": "string"
 }

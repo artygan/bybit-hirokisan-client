@@ -1,0 +1,6 @@
+{
+  "availableWithdrawal": "string",
+  "availableWithdrawalMap": {
+    "*": "string"
+  }
+}

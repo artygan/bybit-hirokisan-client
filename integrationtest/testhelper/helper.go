@@ -3,7 +3,7 @@ package testhelper
 import (
 	"encoding/json"
 	"errors"
-	"fmt"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"testing"
@@ -12,7 +12,8 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-// Compare :
+// Compare checks the decoded result of the last request, got: the client must not lose anything of the response, and
+// the structure must be that of the golden file. The values are not compared with the golden file.
 func Compare(
 	t *testing.T,
 	goldenFilename string,
@@ -20,18 +21,50 @@ func Compare(
 ) {
 	t.Helper()
 
-	switch _, err := os.Stat(goldenFilename); {
-	case err == nil:
-		want, err := os.ReadFile(goldenFilename)
-		require.NoError(t, err)
+	decoded, err := decode(got)
+	require.NoError(t, err)
 
-		assert.JSONEq(t, string(want), string(got))
-	case errors.Is(err, os.ErrNotExist):
-		// noop
-	default:
-		t.Log(string(got))
-		t.Error(fmt.Errorf("unexpected error happened: %w", err))
+	if len(lastResult) != 0 {
+		raw, err := decode(lastResult)
+		require.NoError(t, err)
+		assert.Empty(t, firstItems(lostData(raw, decoded)), "the client loses a part of the response")
 	}
+
+	CompareShape(t, goldenFilename, got)
+}
+
+// CompareShape checks only the structure of got against the golden file.
+func CompareShape(
+	t *testing.T,
+	goldenFilename string,
+	got []byte,
+) {
+	t.Helper()
+
+	if updating() {
+		return
+	}
+
+	golden, err := os.ReadFile(goldenFilename)
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Errorf("no golden file %s, record it with BYBIT_TEST_UPDATED=true", goldenFilename)
+		return
+	}
+
+	require.NoError(t, err)
+
+	want, err := decode(golden)
+	require.NoError(t, err)
+
+	decoded, err := decode(got)
+	require.NoError(t, err)
+
+	assert.Empty(t, diffShapes("", want, shapeOf(decoded)), "the structure is not that of %s", goldenFilename)
+}
+
+// firstItems keeps the message of a failed test readable: a broken list loses the same fields in each item.
+func firstItems(items []string) []string {
+	return items[:min(20, len(items))]
 }
 
 // SaveToFile :
@@ -49,26 +82,31 @@ func ConvertToJSON(src any) []byte {
 	return res
 }
 
-// UpdateFile :
+func updating() bool {
+	return os.Getenv("BYBIT_TEST_UPDATED") == "true"
+}
+
+// UpdateFile writes the structure of b to the golden file if BYBIT_TEST_UPDATED is true. What is unknown this time,
+// such as the items of an empty list, is taken from the previous golden file.
 func UpdateFile(t *testing.T, filename string, b []byte) {
 	t.Helper()
 
-	var updated bool
-
-	updatedString, ok := os.LookupEnv("BYBIT_TEST_UPDATED")
-	if ok && updatedString == "true" {
-		updated = true
+	if !updating() {
+		return
 	}
 
-	if updated {
-		require.NoError(t, SaveToFile(filename, b))
-		t.Log("golden file updated")
-	}
-}
+	decoded, err := decode(b)
+	require.NoError(t, err)
 
-// Ptr returns a pointer to v, for the optional request params.
-//
-//go:fix inline
-func Ptr[T any](v T) *T {
-	return new(v)
+	shape := shapeOf(decoded)
+
+	if golden, err := os.ReadFile(filename); err == nil {
+		previous, err := decode(golden)
+		require.NoError(t, err)
+
+		shape = fillUnknown(shape, previous)
+	}
+
+	require.NoError(t, SaveToFile(filename, append(ConvertToJSON(shape), '\n')))
+	t.Log("golden file updated")
 }

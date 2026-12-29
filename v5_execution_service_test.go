@@ -39,6 +39,7 @@ func TestV5ExecutionService_GetExecutionList(t *testing.T) {
 						"execFeeV2":       "",
 						"seq":             4688002127,
 						"extraFees":       "",
+						"marketUnit":      "",
 						"execId":          "execId",
 						"execPrice":       "23089.30",
 						"execQty":         "0.001",

@@ -1,0 +1,20 @@
+{
+  "avgBuyExecPrice": "string",
+  "avgSellExecPrice": "string",
+  "baseCoin": "string",
+  "maxMarginVersion": "number",
+  "netExecQty": "string",
+  "settleCoin": "string",
+  "sumBuyExecFee": "string",
+  "sumBuyExecQty": "string",
+  "sumBuyExecValue": "string",
+  "sumBuyOrderQty": "string",
+  "sumExecQty": "string",
+  "sumExecValue": "string",
+  "sumPriceList": "any",
+  "sumSellExecFee": "string",
+  "sumSellExecQty": "string",
+  "sumSellExecValue": "string",
+  "sumSellOrderQty": "string",
+  "symbolRnl": "string"
+}

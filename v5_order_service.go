@@ -319,9 +319,12 @@ type V5GetOrder struct {
 	SmpGroup              string                `json:"smpGroup"`
 	SmpOrderID            string                `json:"smpOrderId"`
 	CumFeeDetail          V5CumFeeDetail        `json:"cumFeeDetail"`
-	ExtraFees             string                `json:"extraFees,omitempty"`      // Order history only
-	RpiTakerAccess        bool                  `json:"rpiTakerAccess,omitempty"` // Order history only
-	RpiMatchedQty         string                `json:"rpiMatchedQty,omitempty"`  // Order history only
+	ActivationPrice       string                `json:"activationPrice,omitempty"`    // Open orders only, not documented
+	TrailingValue         string                `json:"trailingValue,omitempty"`      // Open orders only, not documented
+	TrailingPercentage    string                `json:"trailingPercentage,omitempty"` // Open orders only, not documented
+	ExtraFees             string                `json:"extraFees,omitempty"`          // Order history only
+	RpiTakerAccess        bool                  `json:"rpiTakerAccess,omitempty"`     // Order history only
+	RpiMatchedQty         string                `json:"rpiMatchedQty,omitempty"`      // Order history only
 }
 
 // GetOpenOrders :

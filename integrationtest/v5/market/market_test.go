@@ -1,4 +1,4 @@
-//go:build integrationtestv5market
+//go:build integrationtest
 
 package integrationtestv5market
 
@@ -11,7 +11,7 @@ import (
 )
 
 func TestGetKline(t *testing.T) {
-	client := bybit.NewTestClient()
+	client := testhelper.NewPublicClient()
 	res, err := client.V5().Market().GetKline(bybit.V5GetKlineParam{
 		Category: bybit.CategoryV5Spot,
 		Symbol:   bybit.SymbolV5BTCUSDT,
@@ -26,7 +26,7 @@ func TestGetKline(t *testing.T) {
 }
 
 func TestGetMarkPriceKline(t *testing.T) {
-	client := bybit.NewTestClient()
+	client := testhelper.NewPublicClient()
 	res, err := client.V5().Market().GetMarkPriceKline(bybit.V5GetMarkPriceKlineParam{
 		Category: bybit.CategoryV5Linear,
 		Symbol:   bybit.SymbolV5BTCUSDT,
@@ -41,7 +41,7 @@ func TestGetMarkPriceKline(t *testing.T) {
 }
 
 func TestGetIndexPriceKline(t *testing.T) {
-	client := bybit.NewTestClient()
+	client := testhelper.NewPublicClient()
 	res, err := client.V5().Market().GetIndexPriceKline(bybit.V5GetIndexPriceKlineParam{
 		Category: bybit.CategoryV5Linear,
 		Symbol:   bybit.SymbolV5BTCUSDT,
@@ -56,7 +56,7 @@ func TestGetIndexPriceKline(t *testing.T) {
 }
 
 func TestGetPremiumIndexPriceKline(t *testing.T) {
-	client := bybit.NewTestClient()
+	client := testhelper.NewPublicClient()
 	res, err := client.V5().Market().GetPremiumIndexPriceKline(bybit.V5GetPremiumIndexPriceKlineParam{
 		Category: bybit.CategoryV5Linear,
 		Symbol:   bybit.SymbolV5BTCUSDT,
@@ -71,7 +71,7 @@ func TestGetPremiumIndexPriceKline(t *testing.T) {
 }
 
 func TestGetInstrumentsInfo(t *testing.T) {
-	client := bybit.NewTestClient()
+	client := testhelper.NewPublicClient()
 	{
 		res, err := client.V5().Market().GetInstrumentsInfo(bybit.V5GetInstrumentsInfoParam{
 			Category: bybit.CategoryV5Linear,
@@ -108,7 +108,7 @@ func TestGetInstrumentsInfo(t *testing.T) {
 }
 
 func TestGetOrderbook(t *testing.T) {
-	client := bybit.NewTestClient()
+	client := testhelper.NewPublicClient()
 	res, err := client.V5().Market().GetOrderbook(bybit.V5GetOrderbookParam{
 		Category: bybit.CategoryV5Spot,
 		Symbol:   bybit.SymbolV5BTCUSDT,
@@ -122,7 +122,7 @@ func TestGetOrderbook(t *testing.T) {
 }
 
 func TestGetTickers(t *testing.T) {
-	client := bybit.NewTestClient()
+	client := testhelper.NewPublicClient()
 	{
 		res, err := client.V5().Market().GetTickers(bybit.V5GetTickersParam{
 			Category: bybit.CategoryV5Linear,
@@ -161,7 +161,7 @@ func TestGetTickers(t *testing.T) {
 }
 
 func TestGetFundingRateHistory(t *testing.T) {
-	client := bybit.NewTestClient()
+	client := testhelper.NewPublicClient()
 	limit := 5
 	res, err := client.V5().Market().GetFundingRateHistory(bybit.V5GetFundingRateHistoryParam{
 		Category: bybit.CategoryV5Linear,
@@ -177,7 +177,7 @@ func TestGetFundingRateHistory(t *testing.T) {
 }
 
 func TestGetPublicTradingHistory(t *testing.T) {
-	client := bybit.NewTestClient()
+	client := testhelper.NewPublicClient()
 	limit := 5
 	res, err := client.V5().Market().GetPublicTradingHistory(bybit.V5GetPublicTradingHistoryParam{
 		Category: bybit.CategoryV5Linear,
@@ -193,7 +193,7 @@ func TestGetPublicTradingHistory(t *testing.T) {
 }
 
 func TestGetOpenInterest(t *testing.T) {
-	client := bybit.NewTestClient()
+	client := testhelper.NewPublicClient()
 	limit := 5
 	res, err := client.V5().Market().GetOpenInterest(bybit.V5GetOpenInterestParam{
 		Category:     bybit.CategoryV5Linear,
@@ -210,9 +210,10 @@ func TestGetOpenInterest(t *testing.T) {
 }
 
 func TestGetHistoricalVolatility(t *testing.T) {
-	client := bybit.NewTestClient()
+	client := testhelper.NewPublicClient()
 	res, err := client.V5().Market().GetHistoricalVolatility(bybit.V5GetHistoricalVolatilityParam{
-		Category: bybit.CategoryV5Option,
+		Category:  bybit.CategoryV5Option,
+		QuoteCoin: new(bybit.CoinUSDT), // there is no data for the default USD
 	})
 	require.NoError(t, err)
 	{
@@ -223,7 +224,7 @@ func TestGetHistoricalVolatility(t *testing.T) {
 }
 
 func TestGetInsurance(t *testing.T) {
-	client := bybit.NewTestClient()
+	client := testhelper.NewPublicClient()
 	res, err := client.V5().Market().GetInsurance(bybit.V5GetInsuranceParam{})
 	require.NoError(t, err)
 	{
@@ -234,7 +235,7 @@ func TestGetInsurance(t *testing.T) {
 }
 
 func TestGetRiskLimit(t *testing.T) {
-	client := bybit.NewTestClient()
+	client := testhelper.NewPublicClient()
 	symbol := bybit.SymbolV5BTCUSDT
 	res, err := client.V5().Market().GetRiskLimit(bybit.V5GetRiskLimitParam{
 		Category: bybit.CategoryV5Linear,
@@ -249,7 +250,7 @@ func TestGetRiskLimit(t *testing.T) {
 }
 
 func TestGetServerTime(t *testing.T) {
-	client := bybit.NewTestClient()
+	client := testhelper.NewPublicClient()
 	res, err := client.V5().Market().GetServerTime()
 	require.NoError(t, err)
 	{
@@ -260,7 +261,7 @@ func TestGetServerTime(t *testing.T) {
 }
 
 func TestGetNewDeliveryPrice(t *testing.T) {
-	client := bybit.NewTestClient()
+	client := testhelper.NewPublicClient()
 	res, err := client.V5().Market().GetNewDeliveryPrice(bybit.V5GetNewDeliveryPriceParam{
 		Category: bybit.CategoryV5Option,
 		BaseCoin: bybit.CoinBTC,
@@ -274,7 +275,7 @@ func TestGetNewDeliveryPrice(t *testing.T) {
 }
 
 func TestGetLongShortRatio(t *testing.T) {
-	client := bybit.NewTestClient()
+	client := testhelper.NewPublicClient()
 	res, err := client.V5().Market().GetLongShortRatio(bybit.V5GetLongShortRatioParam{
 		Category:  bybit.CategoryV5Linear,
 		Symbol:    bybit.SymbolV5BTCUSDT,
@@ -292,7 +293,7 @@ func TestGetLongShortRatio(t *testing.T) {
 }
 
 func TestGetAdlAlert(t *testing.T) {
-	client := bybit.NewTestClient()
+	client := testhelper.NewPublicClient()
 	res, err := client.V5().Market().GetAdlAlert(bybit.V5GetAdlAlertParam{
 		Symbol: new(bybit.SymbolV5BTCUSDT),
 	})
@@ -305,7 +306,7 @@ func TestGetAdlAlert(t *testing.T) {
 }
 
 func TestGetCorporateAction(t *testing.T) {
-	client := bybit.NewTestClient()
+	client := testhelper.NewPublicClient()
 	res, err := client.V5().Market().GetCorporateAction(bybit.V5GetCorporateActionParam{
 		Category: new(bybit.CategoryV5Linear),
 	})
@@ -318,7 +319,7 @@ func TestGetCorporateAction(t *testing.T) {
 }
 
 func TestGetFeeGroupInfo(t *testing.T) {
-	client := bybit.NewTestClient()
+	client := testhelper.NewPublicClient()
 	res, err := client.V5().Market().GetFeeGroupInfo(bybit.V5GetFeeGroupInfoParam{
 		ProductType: "contract",
 	})
@@ -331,7 +332,7 @@ func TestGetFeeGroupInfo(t *testing.T) {
 }
 
 func TestGetIndexPriceComponents(t *testing.T) {
-	client := bybit.NewTestClient()
+	client := testhelper.NewPublicClient()
 	res, err := client.V5().Market().GetIndexPriceComponents(bybit.V5GetIndexPriceComponentsParam{
 		IndexName: "1000BTTUSDT",
 	})
@@ -344,7 +345,7 @@ func TestGetIndexPriceComponents(t *testing.T) {
 }
 
 func TestGetInstrumentSummary(t *testing.T) {
-	client := bybit.NewTestClient()
+	client := testhelper.NewPublicClient()
 	res, err := client.V5().Market().GetInstrumentSummary(bybit.V5GetInstrumentSummaryParam{
 		Category: bybit.CategoryV5Linear,
 		Limit:    new(2),
@@ -358,7 +359,7 @@ func TestGetInstrumentSummary(t *testing.T) {
 }
 
 func TestGetOptionBaseCoins(t *testing.T) {
-	client := bybit.NewTestClient()
+	client := testhelper.NewPublicClient()
 	res, err := client.V5().Market().GetOptionBaseCoins(bybit.V5GetOptionBaseCoinsParam{
 		UnderlyingType: []int{0, 2},
 	})
@@ -371,7 +372,7 @@ func TestGetOptionBaseCoins(t *testing.T) {
 }
 
 func TestGetOrderPriceLimit(t *testing.T) {
-	client := bybit.NewTestClient()
+	client := testhelper.NewPublicClient()
 	res, err := client.V5().Market().GetOrderPriceLimit(bybit.V5GetOrderPriceLimitParam{
 		Symbol:   bybit.SymbolV5BTCUSDT,
 		Category: new(bybit.CategoryV5Linear),
@@ -385,7 +386,7 @@ func TestGetOrderPriceLimit(t *testing.T) {
 }
 
 func TestGetFullOrderbook(t *testing.T) {
-	client := bybit.NewTestClient()
+	client := testhelper.NewPublicClient()
 	res, err := client.V5().Market().GetFullOrderbook(bybit.V5GetFullOrderbookParam{
 		Category: bybit.CategoryV5Linear,
 		Symbol:   bybit.SymbolV5BTCUSDT,

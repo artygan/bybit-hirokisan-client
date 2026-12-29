@@ -1,0 +1,22 @@
+{
+  "borrowInfo": {
+    "assetFrozen": "string",
+    "availableBalance": "string",
+    "borrowSize": "string",
+    "borrowValue": "string",
+    "coin": "string"
+  },
+  "collateralInfo": {
+    "collateralList": [
+      {
+        "assetFrozen": "string",
+        "availableSize": "string",
+        "availableValue": "string",
+        "borrowSize": "string",
+        "coin": "string",
+        "coinScale": "number",
+        "spotHedgeAmount": "string"
+      }
+    ]
+  }
+}

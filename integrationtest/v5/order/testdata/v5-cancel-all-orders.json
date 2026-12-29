@@ -1,11 +1,13 @@
 {
   "LinearInverseOption": {
-    "list": {
-      "orderId": "",
-      "orderLinkId": ""
-    }
+    "list": [
+      {
+        "orderId": "string",
+        "orderLinkId": "string"
+      }
+    ]
   },
   "Spot": {
-    "success": "1"
+    "success": "string"
   }
 }

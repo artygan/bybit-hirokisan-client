@@ -1,0 +1,16 @@
+{
+  "list": [
+    {
+      "currency": "string",
+      "fixedInterestRateAccuracy": "string",
+      "fixedManualBorrowAccuracy": "string",
+      "fixedManualBorrowable": "bool",
+      "flexibleManualBorrowAccuracy": "string",
+      "flexibleManualBorrowable": "bool",
+      "maxFixedInterestRate": "string",
+      "minFixedInterestRate": "string",
+      "minFixedManualBorrowQty": "string",
+      "minFlexibleManualBorrowQty": "string"
+    }
+  ]
+}

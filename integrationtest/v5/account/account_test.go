@@ -1,4 +1,4 @@
-//go:build integrationtestv5account
+//go:build integrationtest
 
 package integrationtestv5account
 
@@ -11,7 +11,7 @@ import (
 )
 
 func TestGetWalletBalance(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().Account().GetWalletBalance(bybit.AccountTypeV5UNIFIED, nil)
 	require.NoError(t, err)
 	{
@@ -22,7 +22,7 @@ func TestGetWalletBalance(t *testing.T) {
 }
 
 func TestGetAccountInfo(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().Account().GetAccountInfo()
 	require.NoError(t, err)
 	{
@@ -33,7 +33,7 @@ func TestGetAccountInfo(t *testing.T) {
 }
 
 func TestGetTransactionLog(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	limit := 1
 	res, err := client.V5().Account().GetTransactionLog(bybit.V5GetTransactionLogParam{
 		Limit: &limit,
@@ -47,7 +47,7 @@ func TestGetTransactionLog(t *testing.T) {
 }
 
 func TestGetCollateralInfo(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	currency := "BTC"
 	res, err := client.V5().Account().GetCollateralInfo(bybit.V5GetCollateralInfoParam{
 		Currency: &currency,
@@ -61,7 +61,7 @@ func TestGetCollateralInfo(t *testing.T) {
 }
 
 func TestSetCollateralCoin(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().Account().SetCollateralCoin(bybit.V5SetCollateralCoinParam{
 		Coin:             bybit.CoinBTC,
 		CollateralSwitch: bybit.CollateralSwitchV5On,
@@ -75,7 +75,7 @@ func TestSetCollateralCoin(t *testing.T) {
 }
 
 func TestBatchSetCollateralCoin(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().Account().BatchSetCollateralCoin(bybit.V5BatchSetCollateralCoinParam{
 		Request: []bybit.V5BatchSetCollateralCoinListItem{
 			{Coin: bybit.CoinMATIC, CollateralSwitch: bybit.CollateralSwitchV5Off},
@@ -84,6 +84,7 @@ func TestBatchSetCollateralCoin(t *testing.T) {
 			{Coin: bybit.CoinSOL, CollateralSwitch: bybit.CollateralSwitchV5Off},
 		},
 	})
+	testhelper.SkipNotInDemo(t, err)
 	require.NoError(t, err)
 	{
 		goldenFilename := "./testdata/v5-account-set-collateral-coin-batch.json"
@@ -93,7 +94,7 @@ func TestBatchSetCollateralCoin(t *testing.T) {
 }
 
 func TestSetMarginMode(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().Account().SetMarginMode(bybit.V5SetMarginModeParam{
 		MarginMode: bybit.MarginModeRegular, // the default one, the mode applies to the whole account
 	})
@@ -106,7 +107,7 @@ func TestSetMarginMode(t *testing.T) {
 }
 
 func TestGetTradeBehaviour(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().Account().GetTradeBehaviour()
 	require.NoError(t, err)
 	{
@@ -117,7 +118,7 @@ func TestGetTradeBehaviour(t *testing.T) {
 }
 
 func TestGetBorrowHistory(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().Account().GetBorrowHistory(bybit.V5GetBorrowHistoryParam{
 		Currency: new(bybit.CoinBTC),
 		Limit:    new(1),
@@ -131,7 +132,7 @@ func TestGetBorrowHistory(t *testing.T) {
 }
 
 func TestGetMMPState(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().Account().GetMMPState(bybit.V5GetMMPStateParam{
 		BaseCoin: bybit.CoinBTC,
 	})
@@ -144,8 +145,9 @@ func TestGetMMPState(t *testing.T) {
 }
 
 func TestGetDCPInfo(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().Account().GetDCPInfo()
+	testhelper.SkipNotInDemo(t, err)
 	require.NoError(t, err)
 	{
 		goldenFilename := "./testdata/v5-account-get-dcp-info.json"
@@ -155,8 +157,9 @@ func TestGetDCPInfo(t *testing.T) {
 }
 
 func TestGetSMPGroup(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().Account().GetSMPGroup()
+	testhelper.SkipNotInDemo(t, err)
 	require.NoError(t, err)
 	{
 		goldenFilename := "./testdata/v5-account-get-smp-group.json"
@@ -166,7 +169,7 @@ func TestGetSMPGroup(t *testing.T) {
 }
 
 func TestGetOptionAssetInfo(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().Account().GetOptionAssetInfo()
 	require.NoError(t, err)
 	{
@@ -177,7 +180,7 @@ func TestGetOptionAssetInfo(t *testing.T) {
 }
 
 func TestGetPayInfo(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().Account().GetPayInfo(bybit.V5GetPayInfoParam{})
 	require.NoError(t, err)
 	{
@@ -188,7 +191,7 @@ func TestGetPayInfo(t *testing.T) {
 }
 
 func TestGetTradeInfoForAnalysis(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().Account().GetTradeInfoForAnalysis(bybit.V5GetTradeInfoForAnalysisParam{
 		Symbol: bybit.SymbolV5BTCUSDT,
 	})
@@ -201,7 +204,7 @@ func TestGetTradeInfoForAnalysis(t *testing.T) {
 }
 
 func TestGetTransferableAmount(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().Account().GetTransferableAmount(bybit.V5GetTransferableAmountParam{
 		Coins: []bybit.Coin{bybit.CoinBTC, bybit.CoinSOL, bybit.CoinETH, bybit.CoinXRP},
 	})
@@ -214,14 +217,92 @@ func TestGetTransferableAmount(t *testing.T) {
 }
 
 func TestGetInstrumentsInfo(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().Account().GetInstrumentsInfo(bybit.V5GetAccountInstrumentsInfoParam{
 		Category: bybit.CategoryV5Linear,
 		Symbol:   new(bybit.SymbolV5BTCUSDT),
 	})
+	testhelper.SkipNotInDemo(t, err)
 	require.NoError(t, err)
 	{
 		goldenFilename := "./testdata/v5-account-get-instruments-info.json"
+		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+	}
+}
+
+func TestGetFeeRate(t *testing.T) {
+	client := testhelper.NewClient(t)
+	res, err := client.V5().Account().GetFeeRate(bybit.V5GetFeeRateParam{
+		Category: bybit.CategoryV5Spot, // demo trading answers 10001 for linear and inverse
+		Symbol:   new(bybit.SymbolV5BTCUSDT),
+	})
+	require.NoError(t, err)
+	{
+		goldenFilename := "./testdata/v5-account-get-fee-rate.json"
+		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+	}
+}
+
+func TestSetSpotHedging(t *testing.T) {
+	client := testhelper.NewClient(t)
+
+	info, err := client.V5().Account().GetAccountInfo()
+	require.NoError(t, err)
+
+	// The current mode is set again, so that the test does not change the account.
+	res, err := client.V5().Account().SetSpotHedging(bybit.V5SetSpotHedgingParam{
+		HedgingMode: info.Result.SpotHedgingStatus,
+	})
+	require.NoError(t, err)
+	{
+		goldenFilename := "./testdata/v5-account-set-spot-hedging.json"
+		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+	}
+}
+
+func TestSetDeltaNeutralMode(t *testing.T) {
+	client := testhelper.NewClient(t)
+	res, err := client.V5().Account().SetDeltaNeutralMode(bybit.V5SetDeltaNeutralModeParam{
+		DeltaEnable: "0", // the default one, it is turned on only for VIP accounts
+	})
+	require.NoError(t, err)
+	{
+		goldenFilename := "./testdata/v5-account-set-delta-neutral-mode.json"
+		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+	}
+}
+
+func TestSetPriceLimitBehaviour(t *testing.T) {
+	client := testhelper.NewClient(t)
+
+	behaviour, err := client.V5().Account().GetTradeBehaviour()
+	require.NoError(t, err)
+
+	// The current value is set again, so that the test does not change the account.
+	res, err := client.V5().Account().SetPriceLimitBehaviour(bybit.V5SetPriceLimitBehaviourParam{
+		Category:     bybit.CategoryV5Spot,
+		ModifyEnable: behaviour.Result.LpaSpot,
+	})
+	require.NoError(t, err)
+	{
+		goldenFilename := "./testdata/v5-account-set-price-limit-behaviour.json"
+		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
+	}
+}
+
+func TestRequestDemoFunds(t *testing.T) {
+	client := testhelper.NewClient(t)
+	res, err := client.V5().Account().RequestDemoFunds(bybit.V5RequestDemoFundsParam{
+		UtaDemoApplyMoney: []bybit.V5RequestDemoFundsItem{{Coin: bybit.CoinUSDT, AmountStr: "1"}},
+	})
+	require.NoError(t, err)
+	{
+		goldenFilename := "./testdata/v5-account-request-demo-funds.json"
 		testhelper.Compare(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
 		testhelper.UpdateFile(t, goldenFilename, testhelper.ConvertToJSON(res.Result))
 	}

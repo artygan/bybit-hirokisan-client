@@ -1,0 +1,11 @@
+{
+  "orderStatus": "string",
+  "resultCode": "string",
+  "retMsg": "string",
+  "utaDemoApplyMoneyConfig": [
+    {
+      "amountStr": "string",
+      "coin": "string"
+    }
+  ]
+}

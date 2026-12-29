@@ -1,0 +1,14 @@
+{
+  "list": [
+    {
+      "collateralRatioList": [
+        {
+          "collateralRatio": "string",
+          "maxQty": "string",
+          "minQty": "string"
+        }
+      ],
+      "currency": "string"
+    }
+  ]
+}

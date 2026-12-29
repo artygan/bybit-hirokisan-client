@@ -1,19 +1,8 @@
 version: "2"
 run:
-  # Each directory of integration tests has its own tag, a new one has to be added here.
+  # All the integration tests have this tag.
   build-tags:
-    - integrationtestv5account
-    - integrationtestv5announcement
-    - integrationtestv5asset
-    - integrationtestv5execution
-    - integrationtestv5market
-    - integrationtestv5order
-    - integrationtestv5position
-    - integrationtestv5preupgrade
-    - integrationtestv5ratelimit
-    - integrationtestv5spotmargintrade
-    - integrationtestv5user
-    - integrationtestwsv5
+    - integrationtest
 linters:
   enable:
     - durationcheck

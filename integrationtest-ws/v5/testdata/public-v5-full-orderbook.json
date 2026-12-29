@@ -1,47 +1,23 @@
 {
-  "topic": "orderbook.full.BTCUSDT",
-  "type": "delta",
-  "ts": 1798481484972,
+  "cts": "number",
   "data": {
-    "s": "BTCUSDT",
-    "b": [
-      {
-        "price": "48270.5",
-        "size": "0.208"
-      },
-      {
-        "price": "48270.4",
-        "size": "0.154"
-      },
-      {
-        "price": "48270.3",
-        "size": "0.114"
-      }
-    ],
     "a": [
       {
-        "price": "48270.7",
-        "size": "0.208"
-      },
-      {
-        "price": "48270.9",
-        "size": "0.114"
-      },
-      {
-        "price": "48271.1",
-        "size": "0.063"
-      },
-      {
-        "price": "48271.2",
-        "size": "0.047"
-      },
-      {
-        "price": "48271.3",
-        "size": "0.035"
+        "price": "string",
+        "size": "string"
       }
     ],
-    "u": 1945358,
-    "seq": 9703935114
+    "b": [
+      {
+        "price": "string",
+        "size": "string"
+      }
+    ],
+    "s": "string",
+    "seq": "number",
+    "u": "number"
   },
-  "cts": 1798481484957
+  "topic": "string",
+  "ts": "number",
+  "type": "string"
 }

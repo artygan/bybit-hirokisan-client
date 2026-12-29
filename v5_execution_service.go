@@ -73,6 +73,7 @@ type V5GetExecutionListItem struct {
 	ExecFeeV2       string       `json:"execFeeV2"` // Fee of the spot leg, for execType FutureSpread only
 	Seq             int64        `json:"seq"`
 	ExtraFees       string       `json:"extraFees"`
+	MarketUnit      MarketUnit   `json:"marketUnit"`
 }
 
 func (s *V5ExecutionService) GetExecutionList(param V5GetExecutionParam) (*V5GetExecutionListResponse, error) {

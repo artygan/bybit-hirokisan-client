@@ -1,0 +1,8 @@
+{
+  "deltaEnable": "bool",
+  "fmsef": "bool",
+  "lpaPerp": "bool",
+  "lpaSpot": "bool",
+  "smpType": "number",
+  "smsef": "bool"
+}

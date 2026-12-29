@@ -1,4 +1,4 @@
-//go:build integrationtestv5preupgrade
+//go:build integrationtest
 
 package integrationtestv5preupgrade
 
@@ -11,12 +11,13 @@ import (
 )
 
 func TestGetOrderHistory(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().PreUpgrade().GetOrderHistory(bybit.V5GetPreUpgradeOrderHistoryParam{
 		Category:    bybit.CategoryV5Linear,
 		OrderStatus: new(bybit.OrderStatusFilled),
 		Limit:       new(1),
 	})
+	testhelper.SkipNotInDemo(t, err)
 	require.NoError(t, err)
 	{
 		goldenFilename := "./testdata/v5-preupgrade-get-order-history.json"
@@ -26,13 +27,14 @@ func TestGetOrderHistory(t *testing.T) {
 }
 
 func TestGetExecutionList(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().PreUpgrade().GetExecutionList(bybit.V5GetPreUpgradeExecutionListParam{
 		Category: bybit.CategoryV5Linear,
 		Symbol:   new(bybit.SymbolV5BTCUSDT),
 		ExecType: new(bybit.ExecTypeV5Funding),
 		Limit:    new(1),
 	})
+	testhelper.SkipNotInDemo(t, err)
 	require.NoError(t, err)
 	{
 		goldenFilename := "./testdata/v5-preupgrade-get-execution-list.json"
@@ -42,11 +44,12 @@ func TestGetExecutionList(t *testing.T) {
 }
 
 func TestGetClosedPnL(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().PreUpgrade().GetClosedPnL(bybit.V5GetPreUpgradeClosedPnLParam{
 		Category: bybit.CategoryV5Linear,
 		Symbol:   bybit.SymbolV5BTCUSDT,
 	})
+	testhelper.SkipNotInDemo(t, err)
 	require.NoError(t, err)
 	{
 		goldenFilename := "./testdata/v5-preupgrade-get-closed-pn-l.json"
@@ -56,7 +59,7 @@ func TestGetClosedPnL(t *testing.T) {
 }
 
 func TestGetTransactionLog(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().PreUpgrade().GetTransactionLog(bybit.V5GetPreUpgradeTransactionLogParam{
 		Category: bybit.CategoryV5Option,
 	})
@@ -69,7 +72,7 @@ func TestGetTransactionLog(t *testing.T) {
 }
 
 func TestGetDeliveryRecord(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().PreUpgrade().GetDeliveryRecord(bybit.V5GetPreUpgradeDeliveryRecordParam{
 		Category: bybit.CategoryV5Option,
 	})
@@ -82,7 +85,7 @@ func TestGetDeliveryRecord(t *testing.T) {
 }
 
 func TestGetSettlementRecord(t *testing.T) {
-	client := bybit.NewTestClient().WithAuthFromEnv()
+	client := testhelper.NewClient(t)
 	res, err := client.V5().PreUpgrade().GetSettlementRecord(bybit.V5GetPreUpgradeSettlementRecordParam{
 		Category: bybit.CategoryV5Linear,
 		Symbol:   new(bybit.SymbolV5ETHPERP),

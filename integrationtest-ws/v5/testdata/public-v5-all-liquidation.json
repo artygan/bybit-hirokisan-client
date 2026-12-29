@@ -1,0 +1,14 @@
+{
+  "data": [
+    {
+      "S": "string",
+      "T": "number",
+      "p": "string",
+      "s": "string",
+      "v": "string"
+    }
+  ],
+  "topic": "string",
+  "ts": "number",
+  "type": "string"
+}

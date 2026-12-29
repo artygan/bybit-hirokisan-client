@@ -6,6 +6,11 @@ package bybit
 // Pass them to Client.WithBaseURL and WebSocketClient.WithBaseURL. For testnet see TestNetBaseURL and
 // TestWebsocketBaseURL.
 const (
+	// DemoBaseURL : demo trading of mainnet, it needs an API key created in the demo trading mode
+	DemoBaseURL = "https://api-demo.bybit.com"
+	// DemoWebsocketBaseURL : only the private topics, the public ones are at WebsocketBaseURL
+	DemoWebsocketBaseURL = "wss://stream-demo.bybit.com"
+
 	// TurkeyBaseURL : www.bybit.tr
 	TurkeyBaseURL = "https://api.bybit.tr"
 	// TurkeyWebsocketBaseURL :
