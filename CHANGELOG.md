@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v2.42.0
 
 - `DemoBaseURL` and `DemoWebsocketBaseURL`: the hosts of demo trading.
 - `V5GetExecutionListItem`: `MarketUnit`.
